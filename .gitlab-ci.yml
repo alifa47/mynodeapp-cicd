@@ -16,7 +16,7 @@ run_test:
 build_image:
   stage: build
   script:
-    -  "Building the docker image..."
+    - echo "Building the docker image..."
     - echo "Taggin the docker image "
 
 push_image:
