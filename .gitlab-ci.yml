@@ -16,17 +16,22 @@ run_test:
 build_image:
   stage: build
   script:
-    - echo "Building the docker image..."
+    -  "Building the docker image..."
     - echo "Taggin the docker image "
 
 push_image:
   stage: build
+  needs: 
+    - build_image
   script:
     - echo "Loggin into docker registry ..."
     - echo " Pushing docker imate to the registry..."
 
 deploy_image:
   stage: deploy
+  needs: 
+    - build_image
+    - push_image
   script:
     - echo "deploying a new docker image..to server..."
   
