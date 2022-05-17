@@ -1,4 +1,11 @@
+stages:
+  - test
+  - build
+  - deploy
+
+
 run_test:
+  stage: test
   before_script:
     - echo "Preparing test data"
   script:
@@ -7,11 +14,20 @@ run_test:
     - echo " cleaning up temporary files ..."
 
 build_image:
+  stage: build
   script:
     - echo "Building the docker image..."
     - echo "Taggin the docker image "
 
 push_image:
+  stage: build
   script:
     - echo "Loggin into docker registry ..."
     - echo " Pushing docker imate to the registry..."
+
+deploy_image:
+  stage: deploy
+  script:
+    - echo "deploying a new docker image..to server..."
+  
+
