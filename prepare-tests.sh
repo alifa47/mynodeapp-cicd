@@ -1,4 +1,3 @@
-pwd
 ls
 mkdir test-data
-ls - la
+ls
