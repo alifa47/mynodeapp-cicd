@@ -1,6 +1,6 @@
 workflow:
   rules:
-    - if: $CI_COMMIT_BRANCH != "main"
+    - if: $CI_COMMIT_BRANCH != "main" && SCI_PIPELINE_SOURCE != "merge_request"
       when: never
     - when: always
 
@@ -22,12 +22,16 @@ run_test:
     - echo " cleaning up temporary files ..."
 
 build_image:
+  only:
+    - main
   stage: build
   script:
     - echo "Building the docker image..."
     - echo "Taggin the docker image "
 
 push_image:
+  only:
+    - main
   stage: build
   needs: 
     - build_image
@@ -36,6 +40,8 @@ push_image:
     - echo " Pushing docker imate to the registry..."
 
 deploy_image:
+  only:
+    - main
   stage: deploy
   needs: 
     - build_image
