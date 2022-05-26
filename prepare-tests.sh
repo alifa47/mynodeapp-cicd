@@ -1,5 +1,3 @@
-pwd
 ls
-mkdir "test-data"
-echo "##########################"
+mkdir test-data
 ls
