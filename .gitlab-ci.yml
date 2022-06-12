@@ -1,4 +1,19 @@
-run_test:
+stages:
+    - test
+    - build
+    - deploy
+
+run_unit_test:
+    stage: test
+    before_script:
+        - echo "Preparing test data ..."
+    script:
+        - echo "Running test..."
+    after_script:
+        - echo "Cleaning up data..."
+
+run_lint_test:
+    stage: test
     before_script:
         - echo "Preparing test data ..."
     script:
@@ -7,11 +22,18 @@ run_test:
         - echo "Cleaning up data..."
 
 build_image:
+    stage: build
     script:
         - wrong-command "Building image..."
         - echo "Tagging docker image..."
 
 push_image:
+    stage: build
     script:
         - echo "Logging into docker registry.."
         - echo "Pushing image to registry..."
+
+deploy_image:
+    stage: deploy
+    script:
+        - echo "Deploying new docker image to dev server..."
