@@ -1,15 +1,19 @@
+echo "Current Directory..."
 pwd
 ls
 mkdir new-test-data
 cd new-test-data
-echo "listing all files"
+echo "Current Directory..."
+pwd
+echo "Listing all files..."
 cat >> some.txt << 'END'
-Hello from new text file
+Hello Andrew, from new text file
 END
-echo "listing all files"
+echo "Listing all files, again..."
 ls
-echo "displaying text"
+echo "Displaying text.."
 cat some.txt
 rm -r some.txt
 cd ..
+echo "Current Directory..."
 pwd
