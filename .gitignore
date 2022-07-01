@@ -3,7 +3,7 @@ app/node_modules
 *.DS_Store
 *tgz
 junit.xml
-pipelne-code
+pipeline-code
 docker-compose.yaml
 Dockerfile
 FINAL.gitlab-ci.yml
