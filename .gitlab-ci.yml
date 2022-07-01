@@ -1,6 +1,6 @@
 run_tests:
   before_script:
-    - echp "before_script"
+    - echo "before_script"
   script:
     - echo "Running test..."
   after_script:
