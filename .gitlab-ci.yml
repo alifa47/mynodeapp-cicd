@@ -1,0 +1,17 @@
+run_tests:
+  before_script:
+    - echp "before_script"
+  script:
+    - echo "Running test..."
+  after_script:
+    - echo "after_script"  
+
+build_image:
+  script: 
+    - echo "Bulding image"
+    - echo "Tagging image"
+
+push_image:
+  script:
+    - echo "Logging into registry"
+    - echo "Pushing docker image to registry" 
