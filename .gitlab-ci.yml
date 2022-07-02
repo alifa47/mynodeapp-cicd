@@ -1,4 +1,19 @@
+stages:
+  - test
+  - build
+  - deploy
+
+run_unit_tests:
+  stage: test
+  before_script:
+    - echo "BEFORE SCRIPT"
+  script:
+    - echo "RUNNING SCRIPT"
+  after_script:
+    - echo "AFTER SCRIPT" 
+
 run_tests:
+  stage: test
   before_script:
     - echo "BEFORE SCRIPT"
   script:
@@ -7,12 +22,20 @@ run_tests:
     - echo "AFTER SCRIPT"  
 
 build_image:
+  stage: build
   script: 
     - echo "Bulding image"
     - echo "Tagging image"
 
 push_image:
+  stage: build
   script:
     - echo "Logging into registry"
     - echo "Pushing docker image to registry" 
+
+deploy:
+  stage: deploy
+  script:
+    - echo "DEPLOY"  
+
 
