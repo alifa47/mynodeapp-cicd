@@ -5,60 +5,12 @@ workflow:
       when: never
     - when: always  
 
-stages:
-  - test
-  - build
-  - deploy
-
-variables:
-  image_repository: registry.gitlab.com/sashasup1312/mynodeapp-cicd-project
-  image_tag: v1.0  
-
 run_unit_tests:
-  tags:
-    - nana-runner
-  stage: test
-  before_script:
-    - echo "BEFORE SCRIPT"
-  script:
-    - echo "RUNNING SCRIPT"
-  after_script:
-    - echo "AFTER SCRIPT" 
-
-run_tests:
   image: node:17-alpine3.14
   tags:
     - nana-docker
-  stage: test
   before_script:
-    - echo "BEFORE SCRIPT"
+    - cd app
+    - npm install
   script:
-    - echo "RUNNING SCRIPT $MICRO_SERVICE_NAME"
-    - npm version
-  after_script:
-    - echo "AFTER SCRIPT"  
-
-build_image:
-  only:
-    - main
-  stage: build
-  script: 
-    - echo "Bulding image"
-    - echo "Tagging image  $image_repository:$image_tag"
-
-push_image:
-  only:
-    - main
-  stage: build
-  needs:
-    - build_image
-  script:
-    - echo "Logging into registry $image_repository"
-    - echo "Pushing docker image to registry $image_repository" 
-
-deploy:
-  stage: deploy
-  script:
-    - echo "DEPLOY $DEPLOYMENT_ENV using the following config file $PROP_FILE"  
-    - cat $PROP_FILE
-
+    - npm test    
