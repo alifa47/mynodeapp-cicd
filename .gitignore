@@ -5,6 +5,6 @@ app/node_modules
 junit.xml
 pipeline-code
 docker-compose.yaml
-Dockerfile
+
 FINAL.gitlab-ci.yml
 prepare-tests.sh
