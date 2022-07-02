@@ -16,7 +16,8 @@ variables:
   image_tag: v1.0  
 
 run_unit_tests:
-  image: node:17-alpine
+  tags:
+    - nana-runner
   stage: test
   before_script:
     - echo "BEFORE SCRIPT"
