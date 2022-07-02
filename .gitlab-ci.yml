@@ -48,6 +48,6 @@ push_image:
 deploy:
   stage: deploy
   script:
-    - echo "DEPLOY $DEPLOYMENT_ENV"  
-
+    - echo "DEPLOY $DEPLOYMENT_ENV using the following config file $PROP_FILE"  
+    -cat $PROP_FILE
 
