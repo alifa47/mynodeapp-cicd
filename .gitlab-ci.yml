@@ -1,4 +1,4 @@
-image: node:17-apline
+image: node:17-alpine
 
 workflow:
   rules:
