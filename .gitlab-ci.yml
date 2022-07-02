@@ -9,8 +9,14 @@ run_unit_tests:
     - echo "BEFORE SCRIPT"
   script:
     - echo "RUNNING SCRIPT"
+    - ls
+    - pwd
+    - mkdir test-data
+    - ls
   after_script:
     - echo "AFTER SCRIPT" 
+    - rm -rf test-data
+    - ls
 
 run_tests:
   stage: test
