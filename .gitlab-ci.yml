@@ -9,6 +9,10 @@ stages:
   - build
   - deploy
 
+variables:
+  image_repository: registry.gitlab.com/sashasup1312/mynodeapp-cicd-project
+  image_tag: v1.0  
+
 run_unit_tests:
   stage: test
   before_script:
@@ -33,7 +37,7 @@ build_image:
   stage: build
   script: 
     - echo "Bulding image"
-    - echo "Tagging image"
+    - echo "Tagging image  $image_repository:$image_tag"
 
 push_image:
   only:
@@ -42,8 +46,8 @@ push_image:
   needs:
     - build_image
   script:
-    - echo "Logging into registry"
-    - echo "Pushing docker image to registry" 
+    - echo "Logging into registry $image_repository"
+    - echo "Pushing docker image to registry $image_repository" 
 
 deploy:
   stage: deploy
