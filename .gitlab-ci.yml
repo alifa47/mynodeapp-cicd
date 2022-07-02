@@ -1,10 +1,10 @@
 run_tests:
   before_script:
-    - echo "before_script"
+    - echo "BEFORE SCRIPT"
   script:
-    - echo "Running test..."
+    - echo "RUNNING SCRIPT"
   after_script:
-    - echo "after_script"  
+    - echo "AFTER SCRIPT"  
 
 build_image:
   script: 
