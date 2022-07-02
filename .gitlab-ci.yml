@@ -21,18 +21,20 @@ run_unit_tests:
   before_script:
     - echo "BEFORE SCRIPT"
   script:
-    - echo "RUNNING SCRIPT $MICRO_SERVICE_NAME "
+    - echo "RUNNING SCRIPT"
   after_script:
     - echo "AFTER SCRIPT" 
 
 run_tests:
+  image: node:17-alpine3.14
   tags:
-    - nana-runner
+    - nana-docker
   stage: test
   before_script:
     - echo "BEFORE SCRIPT"
   script:
-    - echo "RUNNING SCRIPT"
+    - echo "RUNNING SCRIPT $MICRO_SERVICE_NAME"
+    - npm version
   after_script:
     - echo "AFTER SCRIPT"  
 
