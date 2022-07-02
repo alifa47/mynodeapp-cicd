@@ -27,6 +27,8 @@ run_unit_tests:
     - echo "AFTER SCRIPT" 
 
 run_tests:
+  tags:
+    - nana-runner
   stage: test
   before_script:
     - echo "BEFORE SCRIPT"
