@@ -14,7 +14,7 @@ run_unit_tests:
   before_script:
     - echo "BEFORE SCRIPT"
   script:
-    - echo "RUNNING SCRIPT"
+    - echo "RUNNING SCRIPT $MICRO_SERVICE_NAME "
   after_script:
     - echo "AFTER SCRIPT" 
 
@@ -48,6 +48,6 @@ push_image:
 deploy:
   stage: deploy
   script:
-    - echo "DEPLOY"  
+    - echo "DEPLOY $DEPLOYMENT_ENV"  
 
 
