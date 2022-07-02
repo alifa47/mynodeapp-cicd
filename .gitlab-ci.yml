@@ -9,11 +9,8 @@ run_unit_tests:
     - echo "BEFORE SCRIPT"
   script:
     - echo "RUNNING SCRIPT"
-    - bash script.sh
   after_script:
     - echo "AFTER SCRIPT" 
-    - rm -rf test-data
-    - ls
 
 run_tests:
   stage: test
