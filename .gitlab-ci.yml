@@ -9,10 +9,7 @@ run_unit_tests:
     - echo "BEFORE SCRIPT"
   script:
     - echo "RUNNING SCRIPT"
-    - ls
-    - pwd
-    - mkdir test-data
-    - ls
+    - bash script.sh
   after_script:
     - echo "AFTER SCRIPT" 
     - rm -rf test-data
