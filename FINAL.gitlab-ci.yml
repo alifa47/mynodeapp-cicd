@@ -15,3 +15,4 @@ run_unit_tests:
     - npm install 
   script:
     - npm test
+    - echo "success"
