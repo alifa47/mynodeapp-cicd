@@ -4,6 +4,7 @@ workflow:
       when: never
     - when: always
 
+
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
   DEV_SERVER_HOST: 35.180.46.122
