@@ -16,4 +16,8 @@ run_unit_tests:
   script:
     - npm test
     - echo "success"
+  artifacts:
+    when: always
+    reports:
+      junit: app/junit.xml
 
