@@ -18,6 +18,8 @@ run_unit_tests:
     - echo "success"
   artifacts:
     when: always
+    paths:
+      - app/junit.xml
     reports:
       junit: app/junit.xml
 
