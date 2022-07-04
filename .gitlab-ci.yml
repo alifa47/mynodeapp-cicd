@@ -5,6 +5,7 @@ workflow:
     - when: always
     
 ## Since we are using npm commands, we also need to have those npm commands available inside our docker continaer. So we are gonna use an image that has npm commands inside it(node:17-alpine-14)
+## paths: app/junit.xml -> This gives us the artifacts in a specific folder, it is a good practice when we have multiple different reports
 run_unit_tests:
   image: node:17-alpine3.14
   tags:
