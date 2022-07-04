@@ -6,7 +6,7 @@ workflow:
     
 ## Since we are using npm commands, we also need to have those npm commands available inside our docker continaer. So we are gonna use an image that has npm commands inside it(node:17-alpine-14)
 run_unit-tests:
-  image: node:17-alpine-14
+  image: node:17-alpine-3.14
   tags:
     - ec2
     - docker
