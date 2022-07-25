@@ -16,7 +16,7 @@ run_unit_test:
     - chmod +x prepare-tests.sh
     - ./prepare-tests.sh
   script:
-    - echo "Running unit test..."
+    - echo "Running unit test for $MICRO_SERVICE_NAME ..."
   after_script:
     - echo "Cleaning up temporary files..."
     - rm -r test-data
@@ -54,4 +54,4 @@ deploy_image:
     - main
   stage: deploy
   script:
-    - echo "Deployment new image to docker dev server"
+    - echo "Deployment new image to docker dev server in $DEPLOYMENT_ENVIRONMENT."
