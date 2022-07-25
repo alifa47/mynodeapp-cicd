@@ -31,6 +31,9 @@ run_unit_test:
     - npm version
 
 run_lint_test:
+  tags:
+    - local
+    - macos
   stage: test
   before_script:
     - echo "Preparing test data..."
