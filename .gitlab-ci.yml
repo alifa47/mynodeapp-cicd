@@ -18,9 +18,9 @@ variables:
 run_unit_test:
   tags:
     - ec2
-    - aws
+    - docker
     - remote
-  #image: node:18-alpine3.15
+  image: node:18-alpine3.15
   stage: test
   before_script:
     - echo "Preparing test data..."
@@ -36,8 +36,9 @@ run_unit_test:
 
 run_lint_test:
   tags:
-    - local
-    - macos
+    - ec2
+    - shell
+    - remote
   stage: test
   before_script:
     - echo "Preparing test data..."
@@ -60,9 +61,8 @@ build_image:
 
 push_image:
   tags:
-    - ec2
-    - aws
-    - remote
+    - local
+    - macos
   only:
     - main
   stage: build
@@ -74,9 +74,8 @@ push_image:
 
 deploy_image:
   tags:
-    - ec2
-    - aws
-    - remote
+    - local
+    - macos
   only:
     - main
   stage: deploy
