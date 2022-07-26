@@ -46,6 +46,10 @@ run_lint_test:
     - echo "Cleaning up temporary files..."
 
 build_image:
+  tags:
+    - ec2
+    - aws
+    - remote
   only:
     - main
   stage: build
@@ -54,6 +58,10 @@ build_image:
     - echo "Tagging the docker image $image_repository:$image_tags"
 
 push_image:
+  tags:
+    - ec2
+    - aws
+    - remote
   only:
     - main
   stage: build
@@ -64,6 +72,10 @@ push_image:
     - echo "Pushing docker image $image_repository:$image_tags to registry..."
 
 deploy_image:
+  tags:
+    - ec2
+    - aws
+    - remote
   only:
     - main
   stage: deploy
