@@ -8,7 +8,7 @@ workflow:
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
   IMAGE_TAG: "1.1"
-  DEV_END_POINT: "ec2-18-193-76-81.eu-central-1.compute.amazonaws.com"
+  DEV_END_POINT: "http://ec2-18-193-76-81.eu-central-1.compute.amazonaws.com:3000"
   DEV_SRV_HOST: "18.193.76.81"
 
 stages:
@@ -70,4 +70,5 @@ deploy_to_dev:
         docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG"
   environment:
     name: development
-    url: http://$DEV_ENDPOINT:3000/
+    url: $DEV_ENDPOINT
+
