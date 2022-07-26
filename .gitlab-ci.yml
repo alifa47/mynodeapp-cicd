@@ -35,7 +35,7 @@ build_image:
     - shell
     - remote
   script:
-    - docker build -t registry.gitlab.com/orsius/mynodeapp-cicd-project:1.0 .
+    - docker build -t registry.gitlab.com/orsius/mynodeapp-cicd-project/microservice/payment:1.0 .
 
 push_image:
   stage: build
@@ -47,4 +47,4 @@ push_image:
     - if [ -z ${CI_REGISTRY_USER+x} ]; then echo "CI_REGISTRY_USER is unset"; else echo "CI_REGISTRY_USER is set to '$CI_REGISTRY_USER'"; fi
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com
   script:
-    - docker push registry.gitlab.com/orsius/mynodeapp-cicd-project:1.0
+    - docker push registry.gitlab.com/orsius/mynodeapp-cicd-project/microservice/payment:1.0
