@@ -50,7 +50,7 @@ run_lint_test:
 build_image:
   tags:
     - ec2
-    - aws
+    - shell
     - remote
   only:
     - main
