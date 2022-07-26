@@ -67,7 +67,8 @@ deploy_to_dev:
   script: 
     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$DEV_SRV_HOST "
         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com &&
-        docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG"
+        docker-compose -f docker-compose.yaml down &&
+        docker-compose -f docker-compose.yaml up -d "
   environment:
     name: development
     url: $DEV_ENDPOINT
