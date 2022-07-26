@@ -17,9 +17,10 @@ variables:
 
 run_unit_test:
   tags:
-    - local
-    - macos
-  image: node:18-alpine3.15
+    - ec2
+    - aws
+    - remote
+  #image: node:18-alpine3.15
   stage: test
   before_script:
     - echo "Preparing test data..."
