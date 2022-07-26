@@ -5,9 +5,15 @@ workflow:
       when: never
     - when: always
 
+variables:
+  IMAGE_NAME: $CI_REGISTRY_IMAGE
+  IMAGE_TAG: "1.1"
+  DEV_SRV_HOST: "ec2-18-193-76-81.eu-central-1.compute.amazonaws.com"
+
 stages:
   - test
   - build
+  - deploy
 
 run_unit_test:
   stage: test
@@ -35,7 +41,7 @@ build_image:
     - shell
     - remote
   script:
-    - docker build -t registry.gitlab.com/orsius/mynodeapp-cicd-project/microservice/$MICRO_SERVICE:1.0 .
+    - docker build -t $IMAGE_NAME:$IMAGE_TAG .
 
 push_image:
   stage: build
@@ -47,4 +53,15 @@ push_image:
     - if [ -z ${CI_REGISTRY_USER+x} ]; then echo "CI_REGISTRY_USER is unset"; else echo "CI_REGISTRY_USER is set to '$CI_REGISTRY_USER'"; fi
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com
   script:
-    - docker push registry.gitlab.com/orsius/mynodeapp-cicd-project/microservice/$MICRO_SERVICE:1.0
+    - docker push $IMAGE_NAME:$IMAGE_TAG
+
+deploy_to_dev:
+  stage: deploy
+  tags:
+    - ec2
+    - shell
+    - remote
+  script: 
+    - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@DEV_SRV_HOST "
+        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com &&
+        docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG"
