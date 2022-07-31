@@ -9,8 +9,8 @@ run_unit_test:
     - echo "Preparing test data..."
   script:
     - echo "Runnging unit tests..."
-    - chmod +x prepare-test.sh
-    - ./prepare-test.sh
+    - chmod +x prepare-tests.sh
+    - ./prepare-tests.sh
   after_script:
     - echo "Clearing up temporary files.."
     - rm -r test-data
