@@ -18,6 +18,12 @@ build_image:
     - echo "Building the docker image..."
     - echo "Tagging the docker image..."
 
+build_to_push:
+  stage: build
+  script: 
+    - echo "Getting set to push..."
+    - echo "Confirming connectivity..."    
+
 push_image:
   stage: deploy
   script: 
