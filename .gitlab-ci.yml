@@ -8,7 +8,7 @@ run_tests:
   before_script:
     - echo "Preparing test data..."
   script:
-    - "Running tests now..."
+    - echo "Running tests now..."
   after_script:
     - echo "Cleaning up temporary files..."
 
