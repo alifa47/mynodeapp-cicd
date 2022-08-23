@@ -20,6 +20,8 @@ build_image:
 
 build_to_push:
   stage: build
+  needs:
+    - build_image
   script: 
     - echo "Getting set to push..."
     - echo "Confirming connectivity..."    
