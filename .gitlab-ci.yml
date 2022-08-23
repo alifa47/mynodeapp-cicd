@@ -1,17 +1,25 @@
+stages:
+  - test
+  - build
+  - deploy
+
 run_tests:
+  stage: test
   before_script:
     - echo "Preparing test data..."
   script:
-    - wrong "Running tests now..."
+    - "Running tests now..."
   after_script:
     - echo "Cleaning up temporary files..."
 
 build_image:
+  stage: build
   script: 
     - echo "Building the docker image..."
     - echo "Tagging the docker image..."
 
 push_image:
+  stage: deploy
   script: 
     - echo "Logging into docker registry..."
     - echo "Pushing docker image to registry..."
