@@ -1,0 +1,36 @@
+stages:
+  - test:
+  - build:
+  - push:
+
+run-unit-test:
+  stage: test
+  before_script:
+    - echo "Do some preparations"
+
+  script:
+    - echo "Running unit test...."
+
+  after_script:
+    - echo "cleaning up temporary files"
+run-lint-test:
+  stage: test
+  before_script:
+    - echo "Do some preparations"
+
+  script:
+    - echo "Running lint test...."
+
+  after_script:
+    - echo "cleaning up temporary files"
+
+build-image:
+  stage: build
+  script:
+    - echo "building docker image"
+    - echo "tagging docker image"
+push-image:
+  stage: build
+  script:
+    - echo "logging into docker registry"
+    - echo "pushing the docker image into the registry"
