@@ -3,7 +3,6 @@ stages:
   - build
   - deploy
 
-
 run_unit_test:
   stage: test
   before_script:
@@ -12,7 +11,6 @@ run_unit_test:
     - echo "Running test..."
   after_script:
     - echo "Cleaning up temorary files...."
-
 run_lint_test:
   stage: test
   before_script:
@@ -33,7 +31,7 @@ push_image:
     script:
       - echo "Logging into docker redistry..."
       - echo "Pushing docker image to registry"
-
 deploy_image:
-  stage: deploy
+    stage: deploy
+    script:
     - echo "Deploying new docker image to the dev server..."
