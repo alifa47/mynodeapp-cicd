@@ -57,4 +57,4 @@ deploy_image:
     - main
   stage: deploy
   script: 
-    - echo "Deploying new docker image to dev server..."
+    - echo "Deploying new docker image to DEV environment using the folowwing configuration file - $PROPERTIES_FILE..."
