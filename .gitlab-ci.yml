@@ -1,0 +1,17 @@
+run_test:
+  before_script:
+    - echo "Preparing test data..."
+  script:
+    - echo "Running test..."
+  after_script:
+    - echo "Cleaning up temorary files...."
+
+  build_image:
+    script:
+      - echo "Building the docker image...."
+      - echo "Tagging the docker image"
+
+  pudh_image:
+    script:
+      - echo "Logging into docker redistry..."
+      - echo "Pushing docker image to registry"
