@@ -6,12 +6,12 @@ run_test:
   after_script:
     - echo "Cleaning up temorary files...."
 
-  build_image:
+build_image:
     script:
       - echo "Building the docker image...."
       - echo "Tagging the docker image"
 
-  push_image:
+push_image:
     script:
       - echo "Logging into docker redistry..."
       - echo "Pushing docker image to registry"
