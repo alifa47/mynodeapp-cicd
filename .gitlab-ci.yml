@@ -14,7 +14,7 @@ run_unit_test:
     - echo "Running test..."
   after_script:
     - echo "Cleaning up temorary files...."
-    - rm -r test-date
+    - rm -r test-data
     - ls
 
 run_lint_test:
