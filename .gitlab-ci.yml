@@ -7,6 +7,7 @@ run_unit_test:
   stage: test
   before_script:
     - echo "Preparing test data..."
+    - ./prep-test.sh
   script:
     - echo "Running test..."
   after_script:
