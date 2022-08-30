@@ -1,0 +1,17 @@
+run_tests:
+  before_script:
+    - echo "Preparing..."
+  script:
+    - echo "Running tests..."
+  after_script:
+    - echo "Cleaning..."
+
+build_image:
+  script:
+    - echo "Building..."
+    - echo "Tagging..."
+
+push_image:
+  script:
+    - echo "Logging..."
+    - echo "Pushing..."
