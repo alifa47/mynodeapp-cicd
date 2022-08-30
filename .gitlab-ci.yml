@@ -1,17 +1,6 @@
-run_tests:
-  before_script:
-    - echo "Preparing..."
-  script:
-    - echo "Running tests..."
-  after_script:
-    - echo "Cleaning..."
+stages:
+  - test
 
-build_image:
-  script:
-    - echo "Building..."
-    - echo "Tagging..."
-
-push_image:
-  script:
-    - echo "Logging..."
-    - echo "Pushing..."
+test:
+  stage: test
+  script: echo $CI_PROJECT_DIR/
