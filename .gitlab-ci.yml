@@ -17,8 +17,8 @@ variables:
 
 run_unit_tests:
   tags:
-    - cmd
-    - windows
+    - bash
+    - linux
   stage: test
   before_script:
     - echo "Preparing test data..."
