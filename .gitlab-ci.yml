@@ -16,6 +16,9 @@ variables:
   image_tag: v1.0
 
 run_unit_tests:
+  tags:
+  - linux
+  - bash
   stage: test
   before_script:
     - echo "Preparing test data..."
