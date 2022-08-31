@@ -17,8 +17,8 @@ variables:
 
 run_unit_tests:
   tags:
-    - bash
-    - linux
+    - cmd
+    - windows
   stage: test
   before_script:
     - echo "Preparing test data..."
@@ -29,8 +29,8 @@ run_unit_tests:
 
 run_lint_tests:
   tags:
-    - bash
-    - linux
+    - cmd
+    - windows
   stage: test
   before_script:
     - echo "Preparing test data..."
@@ -41,8 +41,8 @@ run_lint_tests:
 
 build_image:
   tags:
-    - bash
-    - linux
+    - cmd
+    - windows
   only:
     - main
   stage: build
@@ -52,8 +52,8 @@ build_image:
 
 push_image:
   tags:
-    - bash
-    - linux
+    - cmd
+    - windows
   only:
     - main
   stage: build
