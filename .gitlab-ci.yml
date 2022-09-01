@@ -1,0 +1,35 @@
+image: node:17-alpine3.14
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+      when: never
+    - when: always
+
+stages:
+  - Test
+  - Build
+  - Deploy
+
+variables:
+  image_repository: docker.io/my-docker-id/myapp
+  image_tag: v1.0
+
+run_unit_tests:
+  tags:
+    - ec2
+    - docker
+  stage: Test
+  before_script:
+    - cd app
+    - npm install
+  script:
+    - npm run test
+  artifacts:
+    when: always
+    paths:
+      - app/junit.xml
+    expire_in: 30 days
+    reports:
+      junit: app/junit.xml
+ 
