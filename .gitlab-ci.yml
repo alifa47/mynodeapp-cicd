@@ -9,6 +9,10 @@ stages:
   - build
   - deploy
 
+variables:
+  image_repository: docker.io/my-docker-id/myapp
+  image_tag: v1.0
+
 run_unit_tests:
   stage: test
   before_script:
@@ -34,7 +38,7 @@ build_image:
   stage: build
   script:
     - echo "Building the docker image..."
-    - echo "Tagging the docker image..."
+    - echo "Tagging the docker image $image_repository:$image_tag"
 
 push_image:
   only:
@@ -44,10 +48,10 @@ push_image:
     - build_image
   script:
     - echo "Logging into docker registry..."
-    - echo "Pushing docker image to registry..."
+    - echo "Pushing docker image $image_repository:$image_tag to registry..."
 
 deploy_image:
   stage: deploy
   script:
-    - echo "Deploying new docker to dev server $DEPLOYMENT_ENVIROMENT using the following configuration file - $PROPERTIES_FILE..."
+    - echo "Deploying new docker $image_repository:$image_tag to $DEPLOYMENT_ENVIROMENT using the following configuration file - $PROPERTIES_FILE..."
     - cat $PROPERTIES_FILE
