@@ -47,8 +47,6 @@ push_image:
     - echo "Pushing docker image to registry..."
 
 deploy_image:
-  only:
-    - main
   stage: deploy
   script:
     - echo "Deploying new docker to dev server $DEPLOYMENT_ENVIROMENT using the following configuration file - $PROPERTIES_FILE..."
