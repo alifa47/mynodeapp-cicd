@@ -1,6 +1,17 @@
-stages:
-  - test
+run_tests:
+  before_script:
+      - echo "Preparing test data..."
+  script:
+    - echo "Running_tests..."
+  after_script:
+      - echo "Cleaning up temp files..."
 
-test:
-  stage: test
-  script: echo $CI_PROJECT_DIR/
+build_image:
+  script:
+    - echo "Building the docker image..."
+    - echo "Tagging the docker image..."
+
+push_image:
+  script:
+    - echo "Logging into docker registry..."
+    - echo "Pushing docker image to registry..."
