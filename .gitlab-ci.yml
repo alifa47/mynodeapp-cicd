@@ -27,6 +27,8 @@ run_unit_tests:
     - npm run test
   artifacts:
     when: always
+    paths:
+      - app/junit.xml
     expire_in: 30 days
     reports:
       junit: app/junit.xml
