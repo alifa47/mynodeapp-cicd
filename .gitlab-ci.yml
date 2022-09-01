@@ -35,7 +35,7 @@ run_lint_tests:
     - docker
   stage: test
   before_script:
-    - echo "Preparing test data..."
+    - echo "Preparing test data.."
   script:
     - echo "Running lint tests..."
     - node --version
