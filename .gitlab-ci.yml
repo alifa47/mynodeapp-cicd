@@ -1,0 +1,16 @@
+run-tests:
+  before_script:
+    - echo "Running before test script"
+  script:
+    - echo "Running tests..."
+  after_script:
+    - echo "Cleaning footprints..."
+
+build_image:
+  script:
+    - echo "Building the image..."
+
+push_image:
+  script:
+    - echo "Logging into the registry..."
+    - echo "Pushing the image to the registry..."
