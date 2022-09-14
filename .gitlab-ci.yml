@@ -25,9 +25,11 @@ build_image:
   stage: "build"
   script:
     - echo "Building the image..."
+    - oops
 
 push_image:
   stage: "build"
+  needs: build_image
   script:
     - echo "Logging into the registry..."
     - echo "Pushing the image to the registry..."
