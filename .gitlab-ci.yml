@@ -25,7 +25,6 @@ build_image:
   stage: "build"
   script:
     - echo "Building the image..."
-    - oops
 
 push_image:
   stage: "build"
