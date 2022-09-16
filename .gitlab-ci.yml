@@ -1,24 +1,17 @@
-workflow:
-  rules:
-    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"      
-      when: never
-    - when: always
-
-
-run_unit_tests:
-  image: node:17-alpine3.14
-  tags:
-    - ec2
-    - docker
-    - remote
+run_tests:
   before_script:
-    - cd app
-    - npm install
+    - echo "Preparing test data..."
   script:
-    - npm test
-  artifacts:
-    when: always
-    paths:
-      - app/junit.xml
-    reports:
-      junit: app/junit.xml
+    - echo "Running the Test !..."
+  after_script:
+    - echo "Cleaning up temp files.."
+
+build_image:
+  script:
+    - echo "Building the docker image..."
+    - echo "Tagging the docker image..."
+
+push_image:
+  script:
+    - echo "Logging into docker registry...."
+    - echo "Pushing docker image to registry..."
