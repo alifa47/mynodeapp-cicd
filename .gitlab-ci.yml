@@ -16,7 +16,7 @@ run_unit_tests:
   script:
     - echo "Running unit tests..."
   after_script:
-    - echo "Cleaning up temporary files..."
+    - echo "BifUp-Cleaning up temporary files..."
 
 run_lint_tests:
   stage: test
