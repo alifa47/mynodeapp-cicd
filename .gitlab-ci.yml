@@ -16,8 +16,12 @@ variables:
     image_tag: myapp:v1.0
 
 run_unit_tests:
+  tags:
+    - local-runner
+    - mymachine
+    - remote
   # image: node:18-alpine3.15 # can be for individual executions
-  image: node:18-alpine
+  # image: node:18-alpine
   stage: test
   before_script:
     - echo "Preparing test data..."
@@ -32,7 +36,11 @@ run_unit_tests:
     # - ls
 
 run_lint_tests:
-  image: node:18-alpine
+  tags:
+    - local-runner
+    - mymachine
+    - remote
+  # image: node:18-alpine
   stage: test
   before_script:
     - echo "Preparing test data..."
@@ -43,6 +51,10 @@ run_lint_tests:
     - npm version
 
 build_image:
+  tags:
+    - local-runner
+    - mymachine
+    - remote
   only:
     - feature/refactor
   stage: build
@@ -52,6 +64,10 @@ build_image:
     - echo "Tagging the docker image image_repository:image_tag"
 
 push_image:
+  tags:
+    - local-runner
+    - mymachine
+    - remote
   only:
     - feature/refactor
   stage: build
@@ -63,6 +79,10 @@ push_image:
 
 
 deploy-image:
+  tags:
+    - local-runner
+    - mymachine
+    - remote
   only:
     - feature/refactor
   stage: deploy
