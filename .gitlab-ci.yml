@@ -32,6 +32,7 @@ run_unit_tests:
     # - ls
 
 run_lint_tests:
+  image: node:18-alpine
   stage: test
   before_script:
     - echo "Preparing test data..."
@@ -39,6 +40,7 @@ run_lint_tests:
     - echo "Running the lint !..."
   after_script:
     - echo "Cleaning up temp files.."
+    - npm version
 
 build_image:
   only:
