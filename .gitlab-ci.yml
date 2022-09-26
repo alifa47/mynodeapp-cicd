@@ -1,4 +1,5 @@
-image: node:18-alpine
+# image: node:18-alpine # use a specific tag
+image: node:18-alpine3.15
 
 workflow:
   rules:
