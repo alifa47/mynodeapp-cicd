@@ -43,7 +43,7 @@ run_lint_tests:
   # image: node:18-alpine
   stage: test
   before_script:
-    - echo "Preparing test data..."
+    - echo "Preparing test data.."
   script:
     - echo "Running the lint !..."
   after_script:
