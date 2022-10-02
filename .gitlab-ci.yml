@@ -75,7 +75,7 @@ push_image:
     - build_image
   script:
     - echo "Logging into docker registry...."
-    - echo "Pushing docker image image_repository:image_tag to registry..."
+    - echo "Pushing docker image image_repository:image_tag to registry...."
 
 
 deploy-image:
