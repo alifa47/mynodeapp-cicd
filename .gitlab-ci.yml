@@ -4,7 +4,7 @@ workflow:
       when: never
     - when: always
 
-run_unit_test:
+run_unit_tests:
   image: node:18-alpine
   tags:
     - ec2
@@ -13,5 +13,5 @@ run_unit_test:
   before_script:
     - cd app
     - npm install
-  scritp:
+  script:
     - npm test
