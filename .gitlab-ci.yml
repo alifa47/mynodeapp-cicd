@@ -1,5 +1,5 @@
 run_tests:
-    befor_script:
+    before_script:
         - echo "Preparing test data..."
     script:
         - echo "Running tests..."
