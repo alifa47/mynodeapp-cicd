@@ -15,7 +15,7 @@ run_unit_tests:
     - echo "Running tests..."
   after_script:
     - echo "Cleaning up temporary files..."
-    - rm test-data
+    - rm -rf test-data
     - ls
 run_lint_tests:
   stage: test
