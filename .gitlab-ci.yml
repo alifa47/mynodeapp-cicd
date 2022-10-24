@@ -1,7 +1,8 @@
 run-tests:
+  before_script:
+    - echo "Preparing test data..."
   script:
     - echo "Running Tests..."
-
 
 build_image:
   script:
