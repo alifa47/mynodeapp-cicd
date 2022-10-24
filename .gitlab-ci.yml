@@ -64,7 +64,7 @@ deploy_to_dev:
     - shell
     - remote
   before_script:
-    - echo $SSH_PRIVATE_KEY > deploy-key.pem
+    - cat $SSH_PRIVATE_KEY > deploy-key.pem
     - chmod 400 deploy-key.pem
   script:
     - ssh -o StrictHostkeyChecking=no -i deploy-key.pem ubuntu@$DEV_SERVER_HOST "
