@@ -63,10 +63,7 @@ deploy_to_dev:
     - ec2
     - shell
     - remote
-  before_script:
-    - cat $SSH_PRIVATE_KEY > deploy-key.pem
-    - chmod 400 deploy-key.pem
   script:
-    - ssh -o StrictHostkeyChecking=no -i deploy-key.pem ubuntu@$DEV_SERVER_HOST "
+    - ssh -o StrictHostkeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$DEV_SERVER_HOST "
         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
         docker run -d -p 3000:3000 $IMAGE_NAME:$(echo $CI_COMMIT_SHA | cut -c1-8)"
