@@ -1,6 +1,8 @@
+image: alpine:3.15.1
+
 workflow:
   rules:
-    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"      
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
       when: never
     - when: always
 
@@ -15,9 +17,23 @@ run_unit_tests:
     - ec2
     - docker
     - remote
+  stage: test
   before_script:
-    - cd app
-    - npm install
+    - echo "Preparing test data..."
+  script:
+    - echo "Running unit tests for micro service $MICRO_SERVICE_NAME..."
+    - npm version
+  after_script:
+    - echo "Cleaning up temporary files..."
+
+run_lint_tests:
+  tags:
+    - ec2
+    - shell
+    - remote
+  stage: test
+  before_script:
+    - echo "Preparing test data..."
   script:
     - npm test
   artifacts:
