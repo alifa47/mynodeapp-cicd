@@ -39,7 +39,7 @@ build_image:
     - shell
     - remote
   script:
-    - docker build -t $IMAGE_NAME:$(echo $CI_COMMIT_SHA | cut -c1-8).
+    - docker build -t $IMAGE_NAME:$(echo $CI_COMMIT_SHA | cut -c1-8) .
 
 push_image:
   stage: build
