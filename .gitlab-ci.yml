@@ -33,9 +33,6 @@ build_image:
     - ec2
     - shell
     - remote
-  before_script:
-    - echo $USER
-    - sudo usermod -aG docker $USER
   script:
     - docker build -t registry.gitlab.com/arthurekwaba/mynodeapp-cicd-project:$(echo $CI_COMMIT_SHA | cut -c1-8) .
 
