@@ -1,6 +1,6 @@
 workflow:
   rules:
-    - if: $CI_COMMIT_BRANCH != "main"
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
       when: never
     - when: always
 
@@ -35,11 +35,15 @@ run_line_tests:
 
 build_image:
   stage: build
+  only:
+    - main
   script:
     - echo "Building the docker image..."
     - echo "Tagging the docker image"
 push_image:
   stage: build
+  only:
+    - main
   needs:
     - build_image
   script:
@@ -47,8 +51,9 @@ push_image:
     - echo "Pushing docker image to registry"
 
 deploy_image:
-
   stage: deploy
+  only:
+    - main
   script:
     - echo "Deploying new docker to dev server..."
 
