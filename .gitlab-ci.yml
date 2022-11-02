@@ -11,6 +11,10 @@ stages:
   - build
   - deploy
 
+variables:
+  image_repo: dock dock goose
+  image_tag: v1.0 
+
 run-unit-tests:
   tags:
     - ec2
