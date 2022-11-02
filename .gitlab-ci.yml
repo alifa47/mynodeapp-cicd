@@ -17,6 +17,7 @@ run-unit-tests:
     - echo "Preparing Unit test data..."
   script:
     - echo "Running Unit tests for micro service $MICRO_SERVICE_NAME ..."
+    - npm version
   after_script:
     - echo "Cleaning up temporary files..."
 
