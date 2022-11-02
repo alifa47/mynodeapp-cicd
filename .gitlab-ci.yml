@@ -66,9 +66,8 @@ push_image:
 
 deploy_image:
   tags:
-    - ec2
-    - aws
-    - remote
+    - macos
+    - local
   only:
     - main
   stage: deploy
