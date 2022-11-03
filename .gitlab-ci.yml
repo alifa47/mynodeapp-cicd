@@ -1,80 +1,21 @@
-image: node:14.21.0-alpine3.16
-
 workflow:
   rules:
     - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
       when: never
     - when: always
 
-stages:
-  - test
-  - build
-  - deploy
 
-variables:
-  image_repo: dock dock goose
-  image_tag: v1.0 
-
-run-unit-tests:
+run_unit_test:
+  image: 14.21.0-alpine3.16
   tags:
     - ec2
     - docker
     - remote
-  stage: test
+  
   before_script:
-    - echo "Preparing Unit test data..."
-  script:
-    - echo "Running Unit tests for micro service $MICRO_SERVICE_NAME ..."
-    - npm version
-  after_script:
-    - echo "Cleaning up temporary files..."
+    - cd app
+    - npm install
 
-run-lint-tests:
-  tags:
-    - ec2
-    - docker
-    - remote
-  stage: test
-  before_script:
-    - echo "Preparing Unit test data..."
   script:
-    - echo "Running Lint tests..."
-  after_script:
-    - echo "Cleaning up temporary files..."
-
-build_image:
-  tags:
-    - ec2
-    - docker
-    - remote
-  only:
-    - main
-  stage: build
-  script:
-    - echo "Building docker image..."
-    - echo "Tagging docker image..."
-
-push_image:
-  tags:
-    - ec2
-    - docker
-    - remote
-  only:
-    - main
-  stage: build
-  needs:
-    - build_image
-  script:
-    - echo "Logging into docker registry..."
-    - echo "Pushing docker image to registry..."
-
-deploy_image:
-  tags:
-    - macos
-    - local
-  only:
-    - main
-  stage: deploy
-  script:
-  - echo "Deploying app to $DEPLOYMENT_ENVIRONMENT..."
+    - npm test
 
