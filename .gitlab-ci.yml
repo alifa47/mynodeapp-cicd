@@ -11,11 +11,9 @@ run_unit_test:
     - ec2
     - docker
     - remote
-  
   before_script:
     - cd app
     - npm install
-
   script:
     - npm test
 
