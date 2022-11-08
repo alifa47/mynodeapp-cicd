@@ -16,10 +16,16 @@ run_lint_tests:
   stage: test
   before_script:
     - echo "Preparing test data"
+    - pwd
+    - ls
+    - mkdir test-data
+    - ls
   script:
     - echo "Running lint tests"
   after_script:
     - echo "Cleaning up temporary files.. "
+    - rm -r test-data
+    - ls
 
 build_image:
   stage: build
