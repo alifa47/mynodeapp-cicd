@@ -27,6 +27,15 @@ build_image:
     - s "Build the docekr image."
     - echo "Tagging the image"
 
+
+push_image:
+  stage: build
+  needs:
+    - build_image
+  script:
+    - echo "Build the docekr image."
+    - echo "Tagging the image"
+
 deploy:
   stage: deploy
   script:
