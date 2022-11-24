@@ -8,6 +8,7 @@ run_unittest:
   before_script:
     - echo "before"
   script:
+    - chmod +x do.sh
     - ./do.sh
     - echo "Runinng......"
     - ls
