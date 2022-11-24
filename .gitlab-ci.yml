@@ -1,4 +1,19 @@
-run_test:
+stages:
+  - test
+  - build
+  - deploy
+
+run_unittest:
+  stage: test
+  before_script:
+    - echo "before"
+  script:
+    - echo "Runinng......"
+  after_script:
+    - echo "Clean"
+
+run_linttest:
+  stage: test
   before_script:
     - echo "before"
   script:
@@ -7,10 +22,14 @@ run_test:
     - echo "Clean"
 
 build_image:
+  stage: build
   script:
     - s "Build the docekr image."
     - echo "Tagging the image"
 
-push:image:
+deploy:
+  stage: deploy
   script:
     - echo "Pushinng Done....."
+
+
