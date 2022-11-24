@@ -24,7 +24,7 @@ run_linttest:
 build_image:
   stage: build
   script:
-    - s "Build the docekr image."
+    - echo "Build the docekr image."
     - echo "Tagging the image"
 
 
