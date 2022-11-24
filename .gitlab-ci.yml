@@ -8,7 +8,7 @@ run_test:
 
 build_image:
   script:
-    - echo "Build the docekr image."
+    - s "Build the docekr image."
     - echo "Tagging the image"
 
 push:image:
