@@ -1,0 +1,16 @@
+run_test:
+  before_script:
+    - echo "before"
+  script:
+    - echo "Runinng......"
+  after_script:
+    - echo "Clean"
+
+build_image:
+  script:
+    - echo "Build the docekr image."
+    - echo "Tagging the image"
+
+push:image:
+  script:
+    - echo "Pushinng Done....."
