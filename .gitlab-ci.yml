@@ -4,6 +4,8 @@ stages:
   - deploy
 
 run_unittest:
+  only:
+    - main
   stage: test
   before_script:
     - echo "before"
