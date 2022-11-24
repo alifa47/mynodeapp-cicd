@@ -1,11 +1,15 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != main
+      when: never
+    - when: always
+
 stages:
   - test
   - build
   - deploy
 
 run_unittest:
-  only:
-    - main
   stage: test
   before_script:
     - echo "before"
