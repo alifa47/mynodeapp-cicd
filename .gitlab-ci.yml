@@ -9,8 +9,12 @@ run_unittest:
     - echo "before"
   script:
     - echo "Runinng......"
+    - ls
+    - mkdir go
+    - pwd
   after_script:
     - echo "Clean"
+    - rm -rf go
 
 run_linttest:
   stage: test
