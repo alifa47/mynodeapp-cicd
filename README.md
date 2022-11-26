@@ -1,5 +1,5 @@
 #### This project is for the GitLab CI/CD course
-
+xx
 ##### Test
 The project uses jest library for tests. (see "test" script in package.json)
 There is 1 test (server.test.js) in the project that checks whether the main index.html file exists in the project. 
@@ -13,3 +13,5 @@ Make sure to download jest library before running test, otherwise jest command d
     npm install
 
 In order to see failing test, remove index.html or rename it and run tests.
+
+## some changes
