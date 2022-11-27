@@ -18,7 +18,7 @@ variables:
 run_unit_tests:
   tags:
     - ec2
-    - aws
+    - docker
     - remote
   stage: test
   before_script:
@@ -30,9 +30,10 @@ run_unit_tests:
     - echo "Cleaning up temporary files.. "
 
 run_lint_tests:
+  image: node:17-alpine3.14
   tags:
     - ec2
-    - aws
+    - shell
     - remote
   stage: test
   before_script:
