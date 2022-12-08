@@ -17,7 +17,7 @@ run_unit_tests:
 build_image:
    stage: build
    script:
-      - docker build -t registry.gitlab.com/sina_nezamabadi/mynodeapp-cicd-project:1.0 .
+      - docker build -t registry.gitlab.com/sina_nezamabadi/mynodeapp-cicd-project .
 
 push_image:
    stage: build
