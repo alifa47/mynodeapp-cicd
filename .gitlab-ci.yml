@@ -1,7 +1,7 @@
 run_unit_tests:
-image: node
-  before_script:
+ image: node
+ before_script:
     - cd app
     - npm install
-  script:
+ script:
     - npm test  
