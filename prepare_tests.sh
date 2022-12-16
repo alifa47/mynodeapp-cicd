@@ -4,3 +4,4 @@
  ls
  cd mytest
  ls
+ cd ../
