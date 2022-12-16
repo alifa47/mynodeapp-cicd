@@ -16,13 +16,8 @@ run_lint_tests:
   stage: test
   before_script:
     - echo "Preparing test data..."
-    - pwd
-    - ls
-    - mkdir mytest
-    - ls
-    - cd mytest
-    - ls
-
+    - chmod +x prepare_tests.sh
+    - ./prepare_tests.sh
   script:
     - echo "Running lint tests..."
   after_script:
