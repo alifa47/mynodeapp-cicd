@@ -1,6 +1,6 @@
 workflow:
   rules:
-    - if: $CI_JOB_STAGE == "test"
+    - if: $CI_JOB_STAGE == "test" && $CI_COMMIT_BRANCH != "main" 
       when: always
     - when: never
 stages:
