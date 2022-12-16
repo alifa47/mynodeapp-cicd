@@ -1,6 +1,6 @@
 workflow:
   rules:
-    - if: $CI_JOB_STAGE == "build_image" && $CI_JOB_STAGE == "push_image" && $CI_JOB_STAGE == "deploy_image" && $CI_COMMIT_BRANCH != "main" 
+    - if: $CI_JOB_NAME == "build_image" && $CI_JOB_NAME == "push_image" && $CI_JOB_NAME == "deploy_image" && $CI_COMMIT_BRANCH != "main" 
       when: never
     - when: always
     
