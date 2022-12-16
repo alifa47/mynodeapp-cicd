@@ -1,8 +1,9 @@
 workflow:
   rules:
-    - if: $CI_JOB_STAGE == "test" && $CI_COMMIT_BRANCH != "main" 
-      when: always
-    - when: never
+    - if: $CI_JOB_STAGE == "build" && $CI_JOB_STAGE == "deploy" && $CI_COMMIT_BRANCH != "main" 
+      when: never
+    - when: always
+    
 stages:
   - test
   - build
