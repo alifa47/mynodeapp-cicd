@@ -6,7 +6,7 @@ stages:
 run_unit_tests:
   stage: test
   before_script:
-    - susse echo "Preparing test data..."
+    - echo "Preparing test data...."
     - pwd
     - ls
     - mkdir test-data
