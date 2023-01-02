@@ -13,6 +13,7 @@ run_tests:
     - echo "Running unit tests..."
   after_script:
     - echo "Cleaning up temporary files..."
+    - rm -r test_files
 
 run_lit_tests:
   stage: test
