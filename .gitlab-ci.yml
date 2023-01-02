@@ -7,15 +7,12 @@ run_tests:
   stage: test
   before_script:
     - echo "Preparing test data..."
-    - ls
-    - mkdir test_files
-    - ls
+    - chmod -x ./prepare-tests.sh
+    - ./prepare-tests.sh
   script:
     - echo "Running unit tests..."
   after_script:
     - echo "Cleaning up temporary files..."
-    - rm -r test_files
-    - ls
 
 run_lit_tests:
   stage: test
