@@ -22,12 +22,16 @@ run_lint_tests:
     - echo "Cleaning up temporary files"
 
 build_image:
+  only:
+    - learn
   stage: build
   script:
     - echo "Building the docker image..."
     - echo "Tagging the docker image"
 
 push_image:
+  only:
+    - learn
   stage: build
   needs:
     - build_image
@@ -36,6 +40,8 @@ push_image:
     - echo "Pushing docker image to registry"
 
 deploy_image:
+  only:
+    - learn
   stage: deploy
   script:
     - echo "Deploy new docker image to dev server"
