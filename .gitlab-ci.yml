@@ -1,3 +1,4 @@
+image: node:19-alpine
 workflow:
     rules:
         - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
@@ -19,6 +20,7 @@ run__unit_tests:
         - echo "Preparing test data..."
     script:
         - echo "Running unit tests for micro service $MICRO_SERVICE_NAME..."
+        - npm version
     after_script:
         - echo "Cleaning up temporary files..."
 
