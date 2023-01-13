@@ -50,4 +50,4 @@ deploy_image:
     - main
   stage: deploy
   script:
-    - echo "Deploying new docker to $DEPLOYMENT_ENVIRONNEMENT ..."
+    - echo "Deploying new docker to $DEPLOYMENT_ENVIRONNEMENT using the foolowing confgiguration file $PROPERTIES_FILE ..."
