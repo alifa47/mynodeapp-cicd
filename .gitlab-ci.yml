@@ -22,11 +22,13 @@ run_lint_tests:
         - echo "Cleaning up temporary files..."
 
 build_image:
+    stage: build
     script:
         - wrong-command "Building the docker image..."
         - echo "Tagging the docker image"
 
 push_image:
+    stage: build
     script:
         - echo "Loggin into docker registry..."
         - echo "Pushing docker image to registry..."
