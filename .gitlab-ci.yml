@@ -37,7 +37,7 @@ build_image:
   stage: build
   script:
     - echo "Building the docker image..."
-    - echo "Tagging the docker image $image_repository:$image_tag ...
+    - echo "Tagging the docker image $image_repository:$image_tag ..."
 
 push_image:
   only:
@@ -54,5 +54,5 @@ deploy_image:
     - main
   stage: deploy
   script:
-    - echo "Deploying new docker image $image_repository/myapp:$image_tag to $DEPLOYMENT_ENVIRONNEMENT using the foolowing confgiguration file $PROPERTIES_FILE ..."
+    - echo "Deploying new docker image $image_repository:$image_tag to $DEPLOYMENT_ENVIRONNEMENT using the foolowing confgiguration file $PROPERTIES_FILE ..."
     - cat $PROPERTIES_FILE
