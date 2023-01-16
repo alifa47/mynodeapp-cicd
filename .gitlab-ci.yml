@@ -1,4 +1,4 @@
-image: node:19-alpine
+image: alpine:latest
 workflow:
     rules:
         - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
@@ -19,6 +19,7 @@ run__unit_tests:
         - ec2
         - aws
         - remote
+    image: node:19-alpine
     stage: test
     before_script:
         - echo "Preparing test data..."
