@@ -15,6 +15,10 @@ variables:
     image_tag: v1.0
 
 run__unit_tests:
+    tags:
+        - ec2
+        - aws
+        - remote
     stage: test
     before_script:
         - echo "Preparing test data..."
@@ -25,6 +29,10 @@ run__unit_tests:
         - echo "Cleaning up temporary files..."
 
 run__lint_tests:
+    tags:
+        - ec2
+        - aws
+        - remote
     stage: test
     before_script:
         - echo "Preparing test data..."
@@ -34,6 +42,10 @@ run__lint_tests:
         - echo "Cleaning up temporary files..."
 
 build_image:
+    tags:
+        - ec2
+        - aws
+        - remote
     only:
         - main
     stage: build
@@ -42,6 +54,10 @@ build_image:
         - echo "Tagging the docker image $image_repository:$image_tag "
 
 push_image:
+    tags:
+        - ec2
+        - aws
+        - remote
     only:
         - main
     stage: build
@@ -52,6 +68,10 @@ push_image:
         - echo "Pushing docker image $image_repository:$image_tag to register..."
 
 deploy_image:
+    tags:
+        - ec2
+        - aws
+        - remote
     only:
         - main
     stage: deploy
