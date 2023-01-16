@@ -18,6 +18,7 @@ run_unit_tests:
   stage: test
   before_script:
     - echo "Preparing unit test data..."
+    - npm version
   script:
     - echo "Running unit tests for micro service $MICRO_SERVICE_NAME ..."
   after_script:
