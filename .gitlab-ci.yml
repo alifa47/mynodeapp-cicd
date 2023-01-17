@@ -80,4 +80,4 @@ deploy_image:
   stage: deploy
   script:
     - echo "Deploying new docker image $image_repository:$image_tag to $DEPLOYMENT_ENVIRONNEMENT using the foolowing confgiguration file $PROPERTIES_FILE ..."
-    - cat $PROPERTIES_FILE
+   # - cat $PROPERTIES_FILE
