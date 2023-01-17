@@ -40,6 +40,7 @@ build_image:
   tags:
     - windows
     - local
+    - personal
   only:
     - main
   stage: build
@@ -51,6 +52,7 @@ push_image:
   tags:
     - windows
     - local
+    - personal
   only:
     - main
   stage: build
@@ -64,6 +66,7 @@ deploy_image:
   tags:
     - windows
     - local
+    - personal
   only:
     - main
   stage: deploy
