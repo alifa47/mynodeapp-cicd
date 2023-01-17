@@ -49,10 +49,6 @@ build_image:
     - echo "Tagging the docker image $image_repository:$image_tag ..."
 
 push_image:
-  tags:
-    - local
-    - personal
-    - windows
   only:
     - main
   stage: build
@@ -63,10 +59,6 @@ push_image:
     - echo "Pushing docker image $image_repository:$image_tag ..."
 
 deploy_image:
-  tags:
-    - local
-    - personal
-    - windows
   only:
     - main
   stage: deploy
