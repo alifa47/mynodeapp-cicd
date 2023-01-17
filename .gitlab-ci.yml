@@ -16,6 +16,10 @@ variables:
   image_tag: v1.0
 
 run_unit_tests:
+  tags:
+    - vm
+    - remote
+    - ubuntu
   image: node:19-alpine
   stage: test
   before_script:
@@ -27,6 +31,10 @@ run_unit_tests:
     - echo "Cleanning up unit temporary files..."
 
 run_lint_tests:
+  tags:
+    - vm
+    - remote
+    - ubuntu
   image: node:19-alpine
   stage: test
   before_script:
@@ -49,6 +57,10 @@ build_image:
     - echo "Tagging the docker image $image_repository:$image_tag ..."
 
 push_image:
+  tags:
+    - local
+    - personal
+    - windows
   only:
     - main
   stage: build
@@ -59,6 +71,10 @@ push_image:
     - echo "Pushing docker image $image_repository:$image_tag ..."
 
 deploy_image:
+  tags:
+    - local
+    - personal
+    - windows
   only:
     - main
   stage: deploy
