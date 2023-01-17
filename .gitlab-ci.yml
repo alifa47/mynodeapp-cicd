@@ -17,7 +17,7 @@ variables:
 run__unit_tests:
     tags:
         - ec2
-        - aws
+        - docker
         - remote
     image: node:19-alpine
     stage: test
@@ -32,7 +32,7 @@ run__unit_tests:
 run__lint_tests:
     tags:
         - ec2
-        - aws
+        - shell
         - remote
     stage: test
     before_script:
