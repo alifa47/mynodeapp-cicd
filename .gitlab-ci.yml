@@ -16,7 +16,7 @@ variables:
   image_tag: v1.0
 
 run_unit_tests:
-  image: alpine:3.17.1
+  image: node:19-alpine
   tags:
     - docker
     - remote
