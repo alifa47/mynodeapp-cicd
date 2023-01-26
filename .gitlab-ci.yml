@@ -4,7 +4,7 @@ run_tests:
   script:
     - echo "Running tests..."
   after_script:
-    -echo "cleaning up temporary files.."
+    - echo "cleaning up temporary files.."
 
 build_image:
   script:
