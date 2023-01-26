@@ -2,7 +2,7 @@ run_tests:
   before_script:
     - echo "Preparing test data..."
   script:
-    - echo "Runnint rests..."
+    - echo "Running tests..."
   after_script:
     -echo "cleaning up temporary files.."
 
