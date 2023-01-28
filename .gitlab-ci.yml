@@ -17,7 +17,7 @@ variables:
 
 run_unit_tests:
   tags:
-     - docker
+    - docker
   image: node:19-alpine
   stage: test
   before_script:
