@@ -16,9 +16,9 @@ variables:
   image_tag: v1.0  
 
 run_unit_tests:
-  tags:
-    - docker
   image: node:19-alpine
+  tags:
+    - docker  
   stage: test
   before_script:
     - echo "Preparing test data..."
