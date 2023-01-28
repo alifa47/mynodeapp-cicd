@@ -1,4 +1,4 @@
-image: node:19-alpine
+image: apline:3.17.1
 
 workflow:
   rules:
@@ -16,6 +16,7 @@ variables:
   image_tag: v1.0  
 
 run_unit_tests:
+  image: node:19-alpine
   stage: test
   before_script:
     - echo "Preparing test data..."
@@ -53,6 +54,7 @@ push_image:
     - echo "Pushing docker image $image_repository:$image_tag to registry"
 
 deploy_image:
+  image: nginx:1.23.1
   only:
     - main
   stage: deploy
