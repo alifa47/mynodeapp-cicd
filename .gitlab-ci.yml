@@ -62,8 +62,6 @@ push_image:
     - echo "Pushing docker image $image_repository:$image_tag to registry"
 
 deploy_image:
-  tags:
-    - ec2
   image: nginx:1.23.1
   only:
     - main
