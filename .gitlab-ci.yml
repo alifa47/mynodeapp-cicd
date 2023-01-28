@@ -18,7 +18,8 @@ variables:
 run_unit_tests:
   image: node:19-alpine
   tags:
-    - docker  
+    - docker
+    - aws  
   stage: test
   before_script:
     - echo "Preparing test data..."
