@@ -16,8 +16,6 @@ variables:
   image_tag: v1.0  
 
 run_unit_tests:
-  tags:
-    - remote
   image: node:19-alpine
   stage: test
   before_script:
