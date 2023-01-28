@@ -43,6 +43,7 @@ run_lint_tests:
 build_image:
   tags:
      - docker
+     - aws
   only:
     - main
   stage: build
@@ -53,6 +54,7 @@ build_image:
 push_image:
   tags:
      - docker
+     - aws
   only:
     - main
   stage: build
@@ -65,6 +67,7 @@ push_image:
 deploy_image:
   tags:
     - docker
+    - aws
   image: nginx:1.23.1
   only:
     - main
