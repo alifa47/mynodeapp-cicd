@@ -10,3 +10,4 @@ sast:
 
 include:
   - template: Jobs/SAST.gitlab-ci.yml # Securities/xxx before version 14.0
+  
