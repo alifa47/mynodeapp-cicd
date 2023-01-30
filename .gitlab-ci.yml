@@ -34,7 +34,7 @@ build_image:
     - shell
     
   script:
-    - docker build -t registry.gitlab.com/ankamsandeep/mynodeapp-cicd-project:1.0 .
+    - sudo docker build -t registry.gitlab.com/ankamsandeep/mynodeapp-cicd-project:1.0 .
 
 push_image:
   stage: build
