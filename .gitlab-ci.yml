@@ -30,8 +30,9 @@ run_unit_tests:
 build_image:
   stage: build
   tags:
-    - aws
-    - docker
+    - ec2
+    - shell
+    
   script:
     - docker build -t registry.gitlab.com/ankamsandeep/mynodeapp-cicd-project:1.0 .
 
