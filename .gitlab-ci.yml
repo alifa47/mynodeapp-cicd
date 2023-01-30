@@ -2,11 +2,16 @@ workflow:
   rules:
     - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
       when: never
-    - when: always     
+    - when: always
+
+stages:
+  - test
+  - build     
 
 
 run_unit_tests:
   image: node:17-alpine3.14
+  stage: test
   tags:
     - aws
     - docker
@@ -21,3 +26,24 @@ run_unit_tests:
       - app/junit.xml
     reports:
       junit: app/junit.xml  
+
+build_image:
+stage: build
+  tags:
+    - aws
+    - docker
+  script:
+    - docker build -t registry.gitlab.com/ankamsandeep/mynodeapp-cicd-project:1.0 .
+
+push_image:
+stage: build
+needs:
+  - build_image
+  tags:
+    - aws
+    - docker
+    before_script:
+      - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com
+    script:
+    - docker push registry.gitlab.com/ankamsandeep/mynodeapp-cicd-project:1.0    
+
