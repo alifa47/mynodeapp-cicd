@@ -28,7 +28,7 @@ run_unit_tests:
       junit: app/junit.xml  
 
 build_image:
-stage: build
+  stage: build
   tags:
     - aws
     - docker
@@ -36,14 +36,14 @@ stage: build
     - docker build -t registry.gitlab.com/ankamsandeep/mynodeapp-cicd-project:1.0 .
 
 push_image:
-stage: build
-needs:
-  - build_image
+  stage: build
+  needs:
+    - build_image
   tags:
     - aws
     - docker
-    before_script:
-      - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com
-    script:
+  before_script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com
+  script:
     - docker push registry.gitlab.com/ankamsandeep/mynodeapp-cicd-project:1.0    
 
