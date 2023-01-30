@@ -1,7 +1,7 @@
 stages:
   - "Test"
   - "Build"
-  - "Depoy"
+  - "Deploy"
 
 run_unit_tests:
   stage: Test
