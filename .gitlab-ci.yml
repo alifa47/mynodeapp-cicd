@@ -10,7 +10,7 @@ run_unit_tests:
   tags:
     - aws
     - docker
-  before_scripts:
+  before_script:
     - cd app
     - npm install
   script:
