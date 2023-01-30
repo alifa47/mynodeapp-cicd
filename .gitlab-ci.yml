@@ -41,8 +41,8 @@ push_image:
   needs:
     - build_image
   tags:
-    - aws
-    - docker
+    - ec2
+    - shell
   before_script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com
   script:
