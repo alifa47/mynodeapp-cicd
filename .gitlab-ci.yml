@@ -5,7 +5,7 @@ workflow:
     - when: always     
 
 
-run_unit_test:
+run_unit_tests:
   image: node:17-alpine3.14
   tags:
     - aws
