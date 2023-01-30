@@ -1,6 +1,6 @@
 workflow:
   rules:
-    - if: $CI_COMMIT_BRANCH != "main"
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
       when: never
     - when: always
 
@@ -32,12 +32,16 @@ run_lint_tests:
     - echo "Cleaning up temp files..."
     
 build_image:
+  only:
+    - main
   stage: Build
   script:
     - echo "Building docker image..."
     - echo "Tagging the docker image ..."
 
 push_image:
+  only:
+    - main
   stage: Build
   needs:
     - build_image
@@ -46,6 +50,8 @@ push_image:
     - echo "Pushing docker image to registry..."
 
 deploy_image:
+  only:
+    - main
   stage: Deploy
   script:
     - echo "Deploying the image..."
