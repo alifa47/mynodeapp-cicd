@@ -11,7 +11,8 @@ variables:
 
 stages:
   - test
-  - build     
+  - build   
+  - deploy  
 
 
 run_unit_tests:
