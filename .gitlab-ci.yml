@@ -1,17 +1,38 @@
-run_tests:  #job произвольное имя
+stages:
+  - test
+  - build
+  - deploy
+
+run_unit_tests:  #job произвольное имя
+  stage: test
   before_script: #до скрипта
     - echo "Preparing tests..."
   script: # должен быть минимум 1 скрипт, определяет команду для выполнения
-    - echo "Running tests..."
+    - echo "Running unit tests..."
+  after_script:
+    - echo "Cleaning up temporary files"
+run_lint_tests:  #job произвольное имя
+  stage: test
+  before_script: #до скрипта
+    - echo "Preparing tests..."
+  script: # должен быть минимум 1 скрипт, определяет команду для выполнения
+    - echo "Running lint tests..."
   after_script:
     - echo "Cleaning up temporary files"
 
+
 build_image:
+  stage: build
   script:
     - echo "Building docker image..."
     - echo "Tagging docker image..."
-
 push:
+  stage: build
   script:
     - echo "Logging into docker registry..."
     - echo "Pushing into docker registry..."
+
+deploy_image:
+  stage: deploy
+  script:
+    - echo "Deploying new docker image to dev server ..."
