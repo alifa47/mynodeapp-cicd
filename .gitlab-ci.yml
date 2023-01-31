@@ -28,6 +28,8 @@ build_image:
     - echo "Tagging docker image..."
 push:
   stage: build
+  needs: 
+    - build_image # зависит от, т е по продядку выполняются джоб внутри одного стейдж
   script:
     - echo "Logging into docker registry..."
     - echo "Pushing into docker registry..."
