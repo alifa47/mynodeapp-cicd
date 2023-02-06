@@ -1,17 +1,17 @@
 workflow:
-    rules:
-        - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
-          when: never
-        - when: always
+  rules:
+      - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+        when: never
+      - when: always
 
 run_unit_tests:
-    image: 16-alpine
-    tags:
-      - ec2
-      - docker
-      - remote
-    before_script:
-      - cd app
-      - npm install
-    script:
-     - npm test
+  image: 16-alpine
+  tags:
+    - ec2
+    - docker
+    - remote
+  before_script:
+    - cd app
+    - npm install
+  script:
+    - npm test
