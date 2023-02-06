@@ -4,8 +4,8 @@ workflow:
           when: never
         - when: always
 
-run_unit_test:
-    image: 18-alpine
+run_unit_tests:
+    image: 16-alpine
     tags:
       - ec2
       - docker
