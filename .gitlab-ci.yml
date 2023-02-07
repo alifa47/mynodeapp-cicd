@@ -44,7 +44,7 @@ build_image:
     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
     - echo $VERSION > version-file.txt
   script:
-    - docker build -t $IMAGE_NAME:$APP_VERSION .
+    - docker build -t $IMAGE_NAME:$VERSION .
   artifacts:
     paths:
       - version-file.txt
