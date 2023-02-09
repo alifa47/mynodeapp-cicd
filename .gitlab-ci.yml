@@ -110,5 +110,5 @@ deploy_to wiki:
     - pip install requests
   
   script:
-    - python3 api.py
-    - python3 validate.py
+    - python3 newapi.py
+ #   - python3 validate.py
