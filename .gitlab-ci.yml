@@ -111,3 +111,4 @@ deploy_to wiki:
   
   script:
     - python3 api.py
+    - python3 validate.py
