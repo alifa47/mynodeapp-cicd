@@ -20,4 +20,4 @@ deploy_to wiki:
     - pip install requests
   
   script:
-    - python3 newapi.py
+    - python3 updateapp.py
