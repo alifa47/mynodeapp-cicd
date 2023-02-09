@@ -99,6 +99,6 @@ deploy_to wiki:
     - shell
   script:
  #   - pip install requests 
-    - python ./api.py   
+    - python api.py   
 
 
