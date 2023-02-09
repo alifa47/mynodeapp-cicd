@@ -1,8 +1,12 @@
+Stages: 
+  - wiki
+
+deploy_to wiki:
+  stage: wiki
   image: python:3.9
   tags:
     - ec2
     - shell
-
   variables:
     GITLAB_URL: "https://gitlab.com/ankamsandeep/mynodeapp-cicd-project"
     PRIVATE_TOKEN: "${PRIVATE_TOKEN}"
