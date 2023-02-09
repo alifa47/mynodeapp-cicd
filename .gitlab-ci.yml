@@ -1,8 +1,8 @@
-Stages: 
-  - wiki
+stages:
+  - test
 
 deploy_to wiki:
-  stage: wiki
+  stage: test
   image: python:3.9
   tags:
     - ec2
