@@ -90,3 +90,11 @@ deploy_to dev:
     name: development
     url: $DEV_ENDPOINT
 
+deploy_to wiki:
+  stage: wiki
+  tags:
+    - ec2
+    - shell
+  script:
+    - -python3 ./api.py      
+
