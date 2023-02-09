@@ -1,4 +1,5 @@
-Stages: wiki
+Stages: 
+  - wiki
 
 deploy_to wiki:
   stage: wiki
