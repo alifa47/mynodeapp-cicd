@@ -4,7 +4,7 @@ import datetime
 GITLAB_URL = "https://gitlab.com/ankamsandeep/mynodeapp-cicd-project"
 PRIVATE_TOKEN = "glpat-9s3aPqFU1smmHxCzTWKh"
 PROJECT_ID = "42930219"
-IMAGE_FILE_NAME = "registry.gitlab.com/ankamsandeep/mynodeapp-cicd-project"
+IMAGE_FILE_NAME = "https://gitlab.com/ankamsandeep/mynodeapp-cicd-project/container_registry/3846570"
 
 def get_image_url(project_id, image_file_name):
     response = requests.get(f"{GITLAB_URL}/api/v4/projects/{project_id}/container_registry/repositories",
