@@ -106,7 +106,7 @@ deploy_to wiki:
     WIKI_PAGE_TITLE: "automate"
 
   before_script:
-    - /usr/local/bin/pip install requests
+    - /usr/bin/pip install requests
     - export PATH=$PATH:/usr/local/bin
     - pip install requests
   
