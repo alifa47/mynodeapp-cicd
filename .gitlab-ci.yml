@@ -93,12 +93,20 @@ deploy_to dev:
 
 deploy_to wiki:
   stage: wiki
-#  image: python:3.9
+  image: python:3.9
   tags:
     - ec2
     - shell
-  script:
- #   - pip install requests 
-    - python3 api.py   
 
+  variables:
+    GITLAB_URL: "https://gitlab.com/ankamsandeep/mynodeapp-cicd-project"
+    PRIVATE_TOKEN: "${PRIVATE_TOKEN}"
+    PROJECT_ID: "42930219"
+    IMAGE_FILE_NAME: "registry.gitlab.com/ankamsandeep/mynodeapp-cicd-project"
+    WIKI_PAGE_TITLE: "automate"
+
+  before_script:
+    - pip install requests
+  script:
+    - python api.py
 
