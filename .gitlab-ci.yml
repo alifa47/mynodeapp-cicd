@@ -1,0 +1,113 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+      when: never
+    - when: always
+
+variables:
+  IMAGE_NAME: $CI_REGISTRY_IMAGE
+#  IMAGE_TAG: "1.1.0"
+  DEV_SERVER_HOST: 65.0.3.245
+  DEV_ENDPOINT: http://ec2-65-0-3-245.ap-south-1.compute.amazonaws.com:3000
+  #PUBLIC dns of dev-server & dev-public ip
+
+stages:
+  - test
+  - build   
+  - deploy  
+  - wiki
+
+
+run_unit_tests:
+  image: node:17-alpine3.14
+  stage: test
+  tags:
+    - aws
+    - docker
+  before_script:
+    - cd app
+    - npm install
+  script:
+    - npm test
+  artifacts:
+    when: always
+    paths:
+      - app/junit.xml
+    reports:
+      junit: app/junit.xml  
+
+build_image:
+  stage: build
+  tags:
+    - ec2
+    - shell
+  before_script:
+    - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version)
+    - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
+    - echo $VERSION > version-file.txt
+  script:
+    - docker build -t $IMAGE_NAME:$VERSION .
+  artifacts:
+    paths:
+      - version-file.txt
+
+
+push_image:
+  stage: build
+  needs:
+    - build_image
+  tags:
+    - ec2
+    - shell
+  before_script:
+    - export VERSION=$(cat version-file.txt)
+    - echo "Docker regisrty url is $CI_REGISTRY"
+    - echo "Docker registry username is $CI_REGISTRY_USER"
+    - echo "Docker image repo is $CI_REGISTRY_IMAGE"
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - docker push $IMAGE_NAME:$VERSION    
+
+
+deploy_to dev:
+  stage: deploy
+  tags:
+    - ec2
+    - shell
+  before_script:
+    - chmod 400 $SSH_PRIVATE_KEY
+    - export VERSION=$(cat version-file.txt)
+  script:
+    - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ./docker-compose.yaml ubuntu@$DEV_SERVER_HOST:/home/ubuntu
+    - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$DEV_SERVER_HOST "
+        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+
+        export DC_IMAGE_NAME=$IMAGE_NAME &&
+        export DC_IMAGE_TAG=$VERSION &&
+
+        docker-compose down &&
+        docker-compose up -d"
+  environment:
+    name: development
+    url: $DEV_ENDPOINT
+
+deploy_to wiki:
+  stage: test
+  image: python:3.9
+  tags:
+    - ec2
+    - shell
+  variables:
+    GITLAB_URL: "https://gitlab.com/ankamsandeep/mynodeapp-cicd-project"
+    PRIVATE_TOKEN: "${PRIVATE_TOKEN}"
+    PROJECT_ID: "42930219"
+    IMAGE_FILE_NAME: "registry.gitlab.com/ankamsandeep/mynodeapp-cicd-project"
+    WIKI_PAGE_TITLE: "automate"
+
+  before_script:
+    - /usr/bin/pip install requests
+    - export PATH=$PATH:/usr/local/bin
+    - pip install requests
+  
+  script:
+    - python3 api.py
