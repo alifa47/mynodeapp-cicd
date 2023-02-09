@@ -1,3 +1,5 @@
+Stages: wiki
+
 deploy_to wiki:
   stage: wiki
   image: python:3.9
