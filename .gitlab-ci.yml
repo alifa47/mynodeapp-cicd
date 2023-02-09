@@ -7,8 +7,8 @@ workflow:
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
 #  IMAGE_TAG: "1.1.0"
-  DEV_SERVER_HOST: 13.233.238.198
-  DEV_ENDPOINT: http://ec2-13-233-238-198.ap-south-1.compute.amazonaws.com:3000
+  DEV_SERVER_HOST: 65.0.3.245
+  DEV_ENDPOINT: http://ec2-65-0-3-245.ap-south-1.compute.amazonaws.com:3000
   #PUBLIC dns of dev-server & dev-public ip
 
 stages:
