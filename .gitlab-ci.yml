@@ -92,7 +92,7 @@ deploy_to dev:
     url: $DEV_ENDPOINT
 
 deploy_to wiki:
-  stage: test
+  stage: wiki
   image: python:3.9
   tags:
     - ec2
