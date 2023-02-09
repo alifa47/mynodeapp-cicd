@@ -93,9 +93,12 @@ deploy_to dev:
 
 deploy_to wiki:
   stage: wiki
+#  image: python:3.9
   tags:
     - ec2
     - shell
   script:
-    - -python3 ./api.py      
+ #   - pip install requests 
+    - python ./api.py   
+
 
