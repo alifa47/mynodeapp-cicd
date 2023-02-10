@@ -122,4 +122,4 @@ update_wiki_page:
     sudo echo "Images: https://gitlab.com/ankamsandeep/mynodeapp-cicd-project/container_registry/3846570" >> /path/to/wiki.md
   artifacts:
     paths:
-      - /path/to/wiki.md
+      - /path/to/wiki.md 
