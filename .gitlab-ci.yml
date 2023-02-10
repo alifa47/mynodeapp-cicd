@@ -94,6 +94,9 @@ deploy_to dev:
 
 archive_images_and_sdks:
   stage: archive
+  tags:
+    - ec2
+    - shell
   script: |
     for file in /path/to/images/*; do
       if [ "$file" -ot "/path/to/images/$(basename "$file")" ]; then
@@ -108,6 +111,11 @@ archive_images_and_sdks:
 
 update_wiki_page:
   stage: update_wiki
+  tags:
+    - ec2
+    - shell
+  before_script:
+    - touch /path/to/wiki.md
   script: |
     echo "Links to the latest images and SDK's:" > /path/to/wiki.md
     echo "-" >> /path/to/wiki.md
