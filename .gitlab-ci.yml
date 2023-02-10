@@ -114,8 +114,8 @@ update_wiki_page:
   tags:
     - ec2
     - shell
-  before_script:
-    - touch /path/to/wiki.md
+#  before_script:
+#    - touch /path/to/wiki.md
   script: |
     echo "Links to the latest images and SDK's:" > /path/to/wiki.md
     echo "-" >> /path/to/wiki.md
