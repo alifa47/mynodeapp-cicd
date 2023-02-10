@@ -7,15 +7,16 @@ workflow:
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
 #  IMAGE_TAG: "1.1.0"
-  DEV_SERVER_HOST: 65.0.3.245
-  DEV_ENDPOINT: http://ec2-65-0-3-245.ap-south-1.compute.amazonaws.com:3000
+  DEV_SERVER_HOST: 13.233.60.175
+  DEV_ENDPOINT: http://ec2-13-233-60-175.ap-south-1.compute.amazonaws.com:3000
   #PUBLIC dns of dev-server & dev-public ip
 
 stages:
   - test
   - build   
   - deploy  
-  - wiki
+  - archive
+  - update_wiki
 
 
 run_unit_tests:
@@ -91,24 +92,26 @@ deploy_to dev:
     name: development
     url: $DEV_ENDPOINT
 
-deploy_to wiki:
-  stage: wiki
-  image: python:3.9
-  tags:
-    - ec2
-    - shell
+archive_images_and_sdks:
+  stage: archive
+  script: |
+    for file in /path/to/images/*; do
+      if [ "$file" -ot "/path/to/images/$(basename "$file")" ]; then
+        mv "$file" "/path/to/images-archive/$(basename "$file")_$(date +%Y%m%d%H%M%S)"
+      fi
+    done
+    for file in /path/to/sdks/*; do
+      if [ "$file" -ot "/path/to/sdks/$(basename "$file")" ]; then
+        mv "$file" "/path/to/sdks-archive/$(basename "$file")_$(date +%Y%m%d%H%M%S)"
+      fi
+    done
 
-  variables:
-    GITLAB_URL: "https://gitlab.com/ankamsandeep/mynodeapp-cicd-project"
-    PRIVATE_TOKEN: "${PRIVATE_TOKEN}"
-    PROJECT_ID: "42930219"
-    IMAGE_FILE_NAME: "registry.gitlab.com/ankamsandeep/mynodeapp-cicd-project"
-    WIKI_PAGE_TITLE: "automate"
-
-  before_script:
-    - /usr/bin/pip install requests
-    - export PATH=$PATH:/usr/local/bin
-    - pip install requests
-  
-  script:
-    - python3 updatedapp.py
+update_wiki_page:
+  stage: update_wiki
+  script: |
+    echo "Links to the latest images and SDK's:" > /path/to/wiki.md
+    echo "-" >> /path/to/wiki.md
+    echo "Images: https://gitlab.com/ankamsandeep/mynodeapp-cicd-project/container_registry/3846570" >> /path/to/wiki.md
+  artifacts:
+    paths:
+      - /path/to/wiki.md
