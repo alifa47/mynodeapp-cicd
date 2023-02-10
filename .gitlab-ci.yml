@@ -117,9 +117,9 @@ update_wiki_page:
 #  before_script:
 #    - touch /path/to/wiki.md
   script: |
-    sudo echo "Links to the latest images and SDK's:" > /path/to/wiki.md
-    sudo echo "updating the wiki with link" >> /path/to/wiki.md
-    sudo echo "Images: https://gitlab.com/ankamsandeep/mynodeapp-cicd-project/container_registry/3846570" >> /path/to/wiki.md
+    echo "Links to the latest images and SDK's:" > /path/to/wiki.md
+    echo "updating the wiki with link" >> /path/to/wiki.md
+    echo "Images: https://gitlab.com/ankamsandeep/mynodeapp-cicd-project/container_registry/3846570" >> /path/to/wiki.md
   artifacts:
     paths:
       - /path/to/wiki.md 
