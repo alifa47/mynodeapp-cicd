@@ -5,7 +5,7 @@ run_test:
   stage: test
   #image: python 3.9
   before_script:
-    - sudo apt install pip
+    - apt-get install pip
     - sleep 5s
     - pip install requests
   script:
