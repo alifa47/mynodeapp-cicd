@@ -24,6 +24,8 @@ run_unit_tests:
 pipeline_artifacts:
   image: python 
   stage: pipeline
+  before_script:
+    - pip install requests
   script:
     - python3  pipeline-artifacts.py
   
