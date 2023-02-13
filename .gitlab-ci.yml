@@ -1,5 +1,6 @@
 stages:
   - test
+  - pipeline 
 
 
 run_unit_tests:
@@ -19,3 +20,10 @@ run_unit_tests:
       - app/junit.xml
     reports:
       junit: app/junit.xml  
+
+pipeline_artifacts:
+  image: python 
+  stage: pipeline
+  script:
+    - python3  pipeline-artifacts.py
+  
