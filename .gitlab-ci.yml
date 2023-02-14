@@ -96,8 +96,8 @@ update_to wiki:
   tags:
     - ec2
     - shell
-  #before_script:
-  #  - chmod +x newcurl.sh
+  before_script:
+    - chmod +x newcurl.sh
  #   - apt-get update
  #   - apt-get install jq  
   script:
