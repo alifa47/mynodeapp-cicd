@@ -3,7 +3,8 @@
 
 
 # Replace these with your GitLab instance URL and project ID
-GITLAB_URL=https://gitlab.com/ankamsandeep/
+# https://gitlab.com/ankamsandeep/mynodeapp-cicd-project/-/jobs/3765861083/artifacts/browse
+GITLAB_URL=https://gitlab.com/ankamsandeep/mynodeapp-cicd-project/
 PROJECT_ID=42930219
 
 # Replace this with your private token
