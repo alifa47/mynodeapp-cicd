@@ -1,7 +1,5 @@
 #!/bin/bash
 
-# this script will update the wiki with current pipeline details with artifacts with date and time
-
 # Define the API endpoint and API token
 API_ENDPOINT="https://gitlab.com/api/v4/projects/42930219/wikis/home"
 API_TOKEN="glpat-9s3aPqFU1smmHxCzTWKh"
@@ -17,5 +15,5 @@ for stage in $STAGES; do
   ARTIFACT_LINK="https://gitlab.com/ankamsandeep/mynodeapp-cicd-project/-/jobs/$JOB_ID/artifacts/browse"
 
   # Update the wiki page with the latest artifact link for the current stage
-  curl --request PUT --header "PRIVATE-TOKEN: $API_TOKEN" --data "content=$(curl --header "PRIVATE-TOKEN: $API_TOKEN" "$API_ENDPOINT" | jq '.content' -r)\n\nArtifacts for $stage stage: [Artifacts]($ARTIFACT_LINK) updated on $(date +'%Y-%m-%d %H:%M:%S')" "$API_ENDPOINT"
+  curl --request PUT --header "PRIVATE-TOKEN: $API_TOKEN" --data "content=$(curl --header "PRIVATE-TOKEN: $API_TOKEN" "$API_ENDPOINT" | jq '.content' -r)\n\nArtifacts for $stage stage:\n\n[Artifacts]($ARTIFACT_LINK)\n\nupdated on $(date +'%Y-%m-%d %H:%M:%S')" "$API_ENDPOINT"
 done
