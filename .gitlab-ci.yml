@@ -14,7 +14,7 @@ variables:
 stages:
   - test
   - build   
-  - deploy  
+#  - deploy  
   - wiki
 
 
@@ -69,35 +69,35 @@ push_image:
     - docker push $IMAGE_NAME:$VERSION    
 
 
-deploy_to dev:
-  stage: deploy
-  tags:
-    - ec2
-    - shell
-  before_script:
-    - chmod 400 $SSH_PRIVATE_KEY
-    - export VERSION=$(cat version-file.txt)
-  script:
-    - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ./docker-compose.yaml ubuntu@$DEV_SERVER_HOST:/home/ubuntu
-    - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$DEV_SERVER_HOST "
-        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+#deploy_to dev:
+  #stage: deploy
+  #tags:
+  #  - ec2
+  #  - shell
+  #before_script:
+   # - chmod 400 $SSH_PRIVATE_KEY
+   # - export VERSION=$(cat version-file.txt)
+  #script:
+  #  - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ./docker-compose.yaml ubuntu@$DEV_SERVER_HOST:/home/ubuntu
+  #  - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$DEV_SERVER_HOST "
+  #      docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
 
-        export DC_IMAGE_NAME=$IMAGE_NAME &&
-        export DC_IMAGE_TAG=$VERSION &&
+       # export DC_IMAGE_NAME=$IMAGE_NAME &&
+       # export DC_IMAGE_TAG=$VERSION &&
 
-        docker-compose down &&
-        docker-compose up -d"
-  environment:
-    name: development
-    url: $DEV_ENDPOINT
+        #docker-compose down &&
+        #docker-compose up -d"
+  #environment:
+  #  name: development
+  #  url: $DEV_ENDPOINT
 
 update_to wiki:
   stage: wiki
   tags:
     - ec2
     - shell
-  before_script:
-    - chmod +x newcurl.sh
+  #before_script:
+  #  - chmod +x newcurl.sh
  #   - apt-get update
  #   - apt-get install jq  
   script:
