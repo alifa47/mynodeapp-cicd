@@ -1,28 +1,24 @@
-#this is updated script with multiple stages to copy the artifacts links
-# 2/14/2023 at 12:30 pm
 #!/bin/bash
 
-# Set the GitLab API token and project ID
-PRIVATE_TOKEN=glpat-9s3aPqFU1smmHxCzTWKh
+# Replace these placeholders with your actual values
 PROJECT_ID=42930219
+PRIVATE_TOKEN=glpat-9s3aPqFU1smmHxCzTWKh
 
-# Set the GitLab URL
-GITLAB_URL=https://gitlab.com/ankamsandeep/mynodeapp-cicd-project/
+# Get the current running pipeline ID
+CURRENT_PIPELINE=$(curl --header "PRIVATE-TOKEN: $PRIVATE_TOKEN" "https://gitlab.com/api/v4/projects/$PROJECT_ID/pipelines?status=running" | jq '.[0].id')
 
-# Get the current date and time
-CURRENT_DATE_TIME=$(date "+%Y-%m-%d %H:%M:%S")
+# Get the IDs of all the running jobs for the pipeline
+RUNNING_JOB_IDS_ARRAY=($(curl --header "PRIVATE-TOKEN: $PRIVATE_TOKEN" "https://gitlab.com/api/v4/projects/$PROJECT_ID/pipelines/$CURRENT_PIPELINE/jobs?status=running" | jq -r '.[].id'))
 
-# Get the artifacts links for the 'test' and 'build' jobs in the current pipeline
-TEST_ARTIFACTS_LINK=$(curl -s --header "PRIVATE-TOKEN: $PRIVATE_TOKEN" "$GITLAB_URL/api/v4/projects/$PROJECT_ID/pipelines/$CI_PIPELINE_ID/jobs?scope[]=success&scope[]=failed" | jq -r '.[] | select(.name == "test") | .web_url + "/artifacts/file/" + .artifacts_file.filename')
-BUILD_ARTIFACTS_LINK=$(curl -s --header "PRIVATE-TOKEN: $PRIVATE_TOKEN" "$GITLAB_URL/api/v4/projects/$PROJECT_ID/pipelines/$CI_PIPELINE_ID/jobs?scope[]=success&scope[]=failed" | jq -r '.[] | select(.name == "build") | .web_url + "/artifacts/file/" + .artifacts_file.filename')
+# Loop over all the running jobs and generate links to their artifacts
+LINKS=""
+for JOB_ID in "${RUNNING_JOB_IDS_ARRAY[@]}"; do
+    ARTIFACTS_LINK="[Artifacts for Job $JOB_ID](https://gitlab.com/ankamsandeep/mynodeapp-cicd-project/-/jobs/$JOB_ID/artifacts/browse)"
+    LINKS="$LINKS $ARTIFACTS_LINK\n"
+done
 
-# Append the artifacts links and current date and time to the Home page of the project's wiki
-curl --request GET --header "PRIVATE-TOKEN: $PRIVATE_TOKEN" "$GITLAB_URL/api/v4/projects/$PROJECT_ID/wikis/Home" | jq -r '.content' > temp.txt
-echo "<pre>" >> temp.txt
-echo "$CURRENT_DATE_TIME" >> temp.txt
-echo "Test artifacts link: $TEST_ARTIFACTS_LINK" >> temp.txt
-echo "Build artifacts link: $BUILD_ARTIFACTS_LINK" >> temp.txt
-echo "</pre>" >> temp.txt
-curl --request PUT --header "PRIVATE-TOKEN: $PRIVATE_TOKEN" --data-binary @temp.txt "$GITLAB_URL/api/v4/projects/$PROJECT_ID/wikis/Home"
-rm temp.txt
-
+# Update the wiki with the link to the latest artifacts
+DATE_TIME=$(date "+%Y-%m-%d %H:%M:%S")
+WIKI_CONTENT=$(curl --header "PRIVATE-TOKEN: $PRIVATE_TOKEN" "https://gitlab.com/api/v4/projects/$PROJECT_ID/wikis/home" | jq -r '.content')
+UPDATED_WIKI_CONTENT="$WIKI_CONTENT\n\nDate and time: $DATE_TIME\n\n$LINKS"
+curl --request PUT --header "PRIVATE-TOKEN: $PRIVATE_TOKEN" --data "content=$UPDATED_WIKI_CONTENT" "https://gitlab.com/api/v4/projects/$PROJECT_ID/wikis/home"
