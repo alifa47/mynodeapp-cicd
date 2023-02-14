@@ -21,4 +21,7 @@ BUILD_ARTIFACTS_LINK=$(curl --header "PRIVATE-TOKEN: $GITLAB_API_TOKEN" "https:/
 CURRENT_DATE_TIME=$(date "+%Y-%m-%d %H:%M:%S")
 
 # Update the wiki home page with the current date and time and the artifacts links
-curl --header "PRIVATE-TOKEN: $GITLAB_API_TOKEN" --request PUT --data "<pre>$CURRENT_DATE_TIME<br/>Test artifacts link: $TEST_ARTIFACTS_LINK<br/>Build artifacts link: $BUILD_ARTIFACTS_LINK</pre>" "https://gitlab.com/api/v4/projects/$GITLAB_PROJECT_ID/wikis/$GITLAB_WIKI_PAGE"
+#curl --header "PRIVATE-TOKEN: $GITLAB_API_TOKEN" --request PUT --data "<pre>$CURRENT_DATE_TIME<br/>Test artifacts link: #$TEST_ARTIFACTS_LINK<br/>Build artifacts link: $BUILD_ARTIFACTS_LINK</pre>" "https://gitlab.com/api/v4/projects/$GITLAB_PROJECT_ID/#wikis/$GITLAB_WIKI_PAGE"
+
+
+curl --header "PRIVATE-TOKEN: $GITLAB_API_TOKEN" --data-binary '{"title": "home", "content": "this will create the new artifacts details", "format": "markdown"}' -H "Content-Type: application/json" -X POST "https://gitlab.com/api/v4/projects/$GITLAB_PROJECT_ID/wikis"
