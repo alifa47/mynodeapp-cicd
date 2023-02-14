@@ -3,7 +3,7 @@
 
 
 # Replace these with your GitLab instance URL and project ID
-GITLAB_URL=https://gitlab.com
+GITLAB_URL=https://gitlab.com/ankamsandeep/
 PROJECT_ID=42930219
 
 # Replace this with your private token
