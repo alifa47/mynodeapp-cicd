@@ -1,14 +1,15 @@
 #!/bin/bash
-
+#For complete information check Notepad ++
 # Replace these placeholders with your actual values
 PROJECT_ID=$CI_PROJECT_ID
 PRIVATE_TOKEN=$TOKEN
-#PROJECT_ID=42930219
-#PRIVATE_TOKEN=glpat-9s3aPqFU1smmHxCzTWKh
-# Get the current running pipeline ID
+
+# To get the current running pipeline ID
+
 CURRENT_PIPELINE=$(curl --header "PRIVATE-TOKEN: $PRIVATE_TOKEN" "https://gitlab.com/api/v4/projects/$PROJECT_ID/pipelines?status=running" | jq '.[0].id')
 
 # Get the IDs of all the running jobs for the pipeline that match the job names "test" and "build"
+
 RUNNING_JOB_IDS_ARRAY=($(curl --header "PRIVATE-TOKEN: $PRIVATE_TOKEN" "https://gitlab.com/api/v4/projects/$PROJECT_ID/pipelines/$CURRENT_PIPELINE/jobs?status=running" | jq -r '.[] | select(.name | contains("test") or contains("build")) | .id'))
 
 # Loop over all the running jobs and generate links to their artifacts
