@@ -97,9 +97,9 @@ update_to wiki:
     - ec2
     - shell
   before_script:
-    - chmod +x final_curl.sh 
+    - chmod +x final_curl1.sh 
  #   - apt-get update
  #   - apt-get install jq  
   script:
-    - ./final_curl.sh 
+    - ./final_curl1.sh 
  
