@@ -7,22 +7,22 @@ PRIVATE_TOKEN=glpat-9s3aPqFU1smmHxCzTWKh
 # Get the current running pipeline ID
 CURRENT_PIPELINE=$(curl --header "PRIVATE-TOKEN: $PRIVATE_TOKEN" "https://gitlab.com/api/v4/projects/$PROJECT_ID/pipelines?status=running" | jq '.[0].id')
 
-# Get the IDs of the running jobs we're interested in
-TEST_JOB_ID=$(curl --header "PRIVATE-TOKEN: $PRIVATE_TOKEN" "https://gitlab.com/api/v4/projects/$PROJECT_ID/pipelines/$CURRENT_PIPELINE/jobs?scope[]=test" | jq -r '.[0].id')
-BUILD_JOB_ID=$(curl --header "PRIVATE-TOKEN: $PRIVATE_TOKEN" "https://gitlab.com/api/v4/projects/$PROJECT_ID/pipelines/$CURRENT_PIPELINE/jobs?scope[]=build" | jq -r '.[0].id')
+# Get the IDs of all the running jobs for the pipeline that match the job names "test" and "build"
+RUNNING_JOB_IDS_ARRAY=($(curl --header "PRIVATE-TOKEN: $PRIVATE_TOKEN" "https://gitlab.com/api/v4/projects/$PROJECT_ID/pipelines/$CURRENT_PIPELINE/jobs?status=running" | jq -r '.[] | select(.name | contains("test") or contains("build")) | .id'))
 
-# Generate links to the artifacts of the running jobs we're interested in
-TEST_ARTIFACTS_LINK="[Artifacts for Test Job $TEST_JOB_ID](https://gitlab.com/ankamsandeep/mynodeapp-cicd-project/-/jobs/$TEST_JOB_ID/artifacts/browse)"
-BUILD_ARTIFACTS_LINK="[Artifacts for Build Job $BUILD_JOB_ID](https://gitlab.com/ankamsandeep/mynodeapp-cicd-project/-/jobs/$BUILD_JOB_ID/artifacts/browse)"
+# Loop over all the running jobs and generate links to their artifacts
+LINKS=""
+for JOB_ID in "${RUNNING_JOB_IDS_ARRAY[@]}"; do
+    ARTIFACTS_LINK="[Artifacts for Job $JOB_ID](https://gitlab.com/ankamsandeep/mynodeapp-cicd-project/-/jobs/$JOB_ID/artifacts/browse)"
+    LINKS="$LINKS $ARTIFACTS_LINK\n"
+done
 
 # Get the current date and time
-CURRENT_DATETIME=$(date)
+DATE_TIME=$(date "+%Y-%m-%d %H:%M:%S")
 
-# Create a markdown string with the links and the current date and time
-MARKDOWN_STRING="New artifacts details:\
-\n$TEST_ARTIFACTS_LINK\
-\n$BUILD_ARTIFACTS_LINK\
-\n\nLast updated: $CURRENT_DATETIME"
+# Get the current content of the wiki page
+WIKI_CONTENT=$(curl --header "PRIVATE-TOKEN: $PRIVATE_TOKEN" "https://gitlab.com/api/v4/projects/$PROJECT_ID/wikis/home" | jq -r '.content')
 
-# Update the wiki with the new markdown string
-curl --request PUT --header "PRIVATE-TOKEN: $PRIVATE_TOKEN" --data "content=$MARKDOWN_STRING" "https://gitlab.com/api/v4/projects/$PROJECT_ID/wikis/home"
+# Append the links to the wiki content and update the wiki page
+NEW_WIKI_CONTENT="$WIKI_CONTENT<br><br>Links to current artifacts as of $DATE_TIME:\n$LINKS"
+curl --request PUT --header "PRIVATE-TOKEN: $PRIVATE_TOKEN" --data "content=$NEW_WIKI_CONTENT" "https://gitlab.com/api/v4/projects/$PROJECT_ID/wikis/home"
