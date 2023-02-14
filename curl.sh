@@ -2,7 +2,8 @@
 # for Multiple stages test and build jobs of artifacts 
 
 
-# Replace these with your GitLab instance URL and project ID
+# Replace these with your GitLab instance URL and project ID 
+# this is not working current it is not taking the current running pipeline job details.
 # https://gitlab.com/ankamsandeep/mynodeapp-cicd-project/-/jobs/3765861083/artifacts/browse
 GITLAB_URL=https://gitlab.com/ankamsandeep/mynodeapp-cicd-project/
 PROJECT_ID=42930219
