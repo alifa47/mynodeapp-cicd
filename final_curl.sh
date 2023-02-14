@@ -1,8 +1,9 @@
 #!/bin/bash
 
 # Replace these placeholders with your actual values
-PROJECT_ID=42930219
+PROJECT_ID=$CI_PROJECT_ID
 PRIVATE_TOKEN=$TOKEN
+#PROJECT_ID=42930219
 #PRIVATE_TOKEN=glpat-9s3aPqFU1smmHxCzTWKh
 # Get the current running pipeline ID
 CURRENT_PIPELINE=$(curl --header "PRIVATE-TOKEN: $PRIVATE_TOKEN" "https://gitlab.com/api/v4/projects/$PROJECT_ID/pipelines?status=running" | jq '.[0].id')
