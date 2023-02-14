@@ -101,5 +101,5 @@ update_to wiki:
  #   - apt-get update
  #   - apt-get install jq  
   script:
-    - ./final_curl.sh
+    - ./final_curl.sh 
  
