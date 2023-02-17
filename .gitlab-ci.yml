@@ -15,6 +15,6 @@ run_unit_tests:
   before_script:
     - echo "Running tests"
     - cd app
-    - jest --updateSnapshot
+    - npm install --save-dev jest
   script:
     - npm test
