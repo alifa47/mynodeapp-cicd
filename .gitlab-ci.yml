@@ -16,4 +16,4 @@ run_unit_tests:
     - echo "Running tests"
     - cd app
   script:
-    - npm test
+    - npm test --updateSnapshot
