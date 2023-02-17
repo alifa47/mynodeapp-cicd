@@ -18,3 +18,9 @@ run_unit_tests:
     - npm install --save-dev jest
   script:
     - npm test
+  after_script:
+    - ls
+  artifacts:
+    when: always
+    reports:
+      junit: app/junit.xml
