@@ -1,0 +1,28 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+      when: never
+    - when: always
+
+stages:
+  - test
+  - build
+  - deploy
+
+run_unit_tests:
+  image: node:17-alpine3.14
+  stage: test
+  before_script:
+    - echo "Running tests"
+    - cd app
+    - npm install --save-dev jest
+  script:
+    - npm test
+  after_script:
+    - ls
+  artifacts:
+    when: always
+    paths:
+      - app/junit.xml
+    reports:
+      junit: app/junit.xml
