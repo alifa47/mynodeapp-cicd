@@ -8,12 +8,14 @@ run_unit_tests:
   before_script:
     - echo "Prepare test data..."
     - pwd
-    - lspv
     - yum install wget -y
+    - mkdir townstar
+    - ls -ll
   script:
     - echo "Running unit tests..."
   after_script:
-    - "Cleaning up temporary files..."
+    - echo "Cleaning up temporary files..."
+    - rm -r townstar
 run_lint_tests:
   stage: test
   before_script:
