@@ -8,8 +8,9 @@ run_unit_tests:
   before_script:
     - echo "Prepare test data..."
     - pwd
-    - yum install wget -y
     - mkdir townstar
+    - cd townstar
+    - cd ..
     - ls -ll
   script:
     - echo "Running unit tests..."
