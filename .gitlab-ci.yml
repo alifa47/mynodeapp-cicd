@@ -7,6 +7,9 @@ run_unit_tests:
   stage: test
   before_script:
     - echo "Prepare test data..."
+    - pwd
+    - lspv
+    - yum install wget -y
   script:
     - echo "Running unit tests..."
   after_script:
