@@ -7,11 +7,8 @@ run_unit_tests:
   stage: test
   before_script:
     - echo "Prepare test data..."
-    - pwd
-    - mkdir townstar
-    - cd townstar
-    - cd ..
-    - ls -ll
+    - chmod +x prepare-test.sh
+    - ./prepare-test.sh
   script:
     - echo "Running unit tests..."
   after_script:
