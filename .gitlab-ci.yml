@@ -45,6 +45,6 @@ deploy_image:
     - main
   stage: deploy
   script:
-    - echo "deploying new docker image to dev and stage server..."
+    - echo "deploying new docker image to $..."
 
   
