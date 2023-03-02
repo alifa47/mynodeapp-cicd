@@ -13,7 +13,7 @@ run_unit_tests:
   before_script:
     - echo "Prepare test data..."
   script:
-    - echo "Running unit tests..."
+    - echo "Running unit tests for miicro service $MMICRO_SERVICE_NAME..."
   after_script:
     - echo "Cleaning up temporary files..."
 run_lint_tests:
@@ -45,6 +45,6 @@ deploy_image:
     - main
   stage: deploy
   script:
-    - echo "deploying new docker image to $..."
+    - echo "deploying new docker image to $DEPLOYMENT_ENVIRONMENT..."
 
   
