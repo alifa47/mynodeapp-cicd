@@ -10,6 +10,8 @@ stages:
   - deploy
 
 run_unit_tests:
+  only:
+    - cicd-2
   stage: test
   before_script:
     - echo "We are preparing test date here.."
@@ -20,6 +22,8 @@ run_unit_tests:
     
 
 run_lint_tests:
+  only:
+    - cicd-2
   stage: test
   before_script:
     - echo "We are preparing test date here.."
