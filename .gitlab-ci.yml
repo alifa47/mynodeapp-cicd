@@ -7,10 +7,7 @@ run_unit_tests:
   stage: test 
   before_script:
    - echo "preparing test data"
-   - pwd
-   - ls
-   - mkdir test-data
-   - ls
+   -  ./prepare2-test.sh
   script:
     - echo "running test"
   after_script:
