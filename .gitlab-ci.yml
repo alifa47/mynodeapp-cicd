@@ -12,6 +12,8 @@ run_unit_tests:
   script:
     - npm test
   artifacts:
+    paths:
+      - app/junit.xml
     reports:
       junit: app/junit.xml
     when: always
