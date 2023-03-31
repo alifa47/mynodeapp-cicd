@@ -6,7 +6,7 @@ workflow:
 
 run_unit_tests:
   before_script:
-    - cd apply
+    - cd app
     - npm install
   script:
     - npm test
