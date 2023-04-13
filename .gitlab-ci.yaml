@@ -1,28 +1,44 @@
+image: alpine:3.15.1
+
 workflow:
   rules:
     - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"      
       when: never
     - when: always
+
 stages:
   - test
   - build
- 
+  - deploy
+
 variables:
-    image_repository: docker.io/my-docker-id/myapp
-	  image_tag: v1.0
+  image_repository: docker.io/my-docker-id/myapp
+  image_tag: v1.0
+
 run_unit_tests:
+  image: node:17-alpine3.14
   tags:
     - ubuntu
-    - box
     - linux
-  image: node:17-alpine3.14
+    - box
   stage: test
   before_script:
-  - echo "preparing test data"
-  - apt-get install nodjs
-  - npm install
+    - echo "Preparing test data..."
   script:
-  - echo " running $MICRO_SERVICE_NAME..."
+    - echo "Running unit tests for micro service $MICRO_SERVICE_NAME ..."
+    - npm version
   after_script:
-  - npm version  
-  - echo "cleaninh up temp ..."
+    - echo "Cleaning up temporary files..."
+
+run_lint_tests:
+  tags:
+    - windows
+    - arm
+    - yacine
+  stage: test
+  before_script:
+    - echo "Preparing test data..."
+  script:
+    - echo "Running lint tests..."
+  after_script:
+    - echo "Cleaning up temporary files..."    
