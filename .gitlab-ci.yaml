@@ -1,0 +1,29 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"      
+      when: never
+    - when: always
+stages:
+  - test
+  - build
+ 
+ variables:
+    image_repository: docker.io/my-docker-id/myapp
+	image_tag: v1.0
+run_unit_tests:
+  image: node:17-alpine3.14
+  stage: test
+  before_script:
+  - echo "preparing test data"
+  script:
+  - echo " running $MICRO_SERVICE_NAME..."
+  after_script:
+  - echo "cleaninh up temp ..."
+  tags:
+    - ubuntu
+    - box
+    - linux
+  before_script:
+    - apt-get install nodjs
+	- npm install
+	- npm version
