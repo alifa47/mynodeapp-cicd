@@ -30,6 +30,8 @@ run_unit_tests:
     - echo "Cleaning up temporary files..."
 
 run_lint_tests:
+  needs:
+    - run_unit_tests
   tags:
     - ubuntu
     - linux
