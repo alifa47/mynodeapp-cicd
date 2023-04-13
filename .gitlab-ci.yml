@@ -19,8 +19,7 @@ run_unit_tests:
   image: node:17-alpine3.14
   tags:
     - ubuntu
-    - linux
-    - box
+    - docker
   stage: test
   before_script:
     - echo "Preparing test data..."
