@@ -14,7 +14,6 @@ variables:
   image_tag: v1.0   
 
 run_unit_tests:
-  image: node:19.9.0-slim
   stage: test
   before_script:
     - echo "Prepare test data..."
@@ -24,6 +23,7 @@ run_unit_tests:
   after_script:
     - echo "Cleaning up temporary files..."
 run_lint_tests:
+  image: node:19-alpine3.17
   stage: test
   before_script:
     - echo "Prepare lint test data..."
