@@ -27,6 +27,7 @@ run_lint_tests:
     - echo "Prepare lint test data..."
   script:
     - echo "Running lint tests..."
+    - npm version
   after_script:
     - "Cleaning up temporary files..."    
 build_image:
