@@ -14,11 +14,13 @@ variables:
   image_tag: v1.0   
 
 run_unit_tests:
+  image: node:19.9.0-slim
   stage: test
   before_script:
     - echo "Prepare test data..."
   script:
     - echo "Running unit tests for miicro service $MMICRO_SERVICE_NAME..."
+    - npm version
   after_script:
     - echo "Cleaning up temporary files..."
 run_lint_tests:
