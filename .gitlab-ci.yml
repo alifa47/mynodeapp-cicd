@@ -31,7 +31,7 @@ run_lint_tests:
     - ec2
     - remote
     - firstrunner
-  image: node:19-alpine3.17
+  # image: node:19-alpine3.17
   stage: test
   before_script:
     - echo "Prepare lint test data..."
