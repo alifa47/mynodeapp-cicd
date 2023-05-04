@@ -24,7 +24,7 @@ build_image:
   stage: build
   script:
     - echo "Building docker image..."
-    - echo "Tagging docker image..." wrong command
+    - echo "Tagging docker image..."
 
 push_image:
   stage: build
