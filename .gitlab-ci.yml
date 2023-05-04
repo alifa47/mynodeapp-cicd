@@ -24,10 +24,12 @@ build_image:
   stage: build
   script:
     - echo "Building docker image..."
-    - echo "Tagging docker image..."
+    - echo "Tagging docker image..." wrong command
 
 push_image:
   stage: build
+  needs:
+    - build_image
   script:
     - echo "Logging into docker registry"
     - echo "Pushing docker image to registry"
