@@ -1,5 +1,4 @@
-pwd
-ls
-mkdir "test-data"
-echo "##########################"
-ls
+    pwd
+    ls
+    mkdir test-data
+    ls
