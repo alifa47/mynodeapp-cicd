@@ -1,7 +1,7 @@
 ##considering workflow to execute pipeline when is a main branch, otherwise pipeline won't be executed
 workflow:
   rules:
-    - if: $CI_COMMIT_BRANCH != "main" && SCI_PIPELINE_SOURCE != "merge_request_event"
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
       when: never
     - when: always
 
