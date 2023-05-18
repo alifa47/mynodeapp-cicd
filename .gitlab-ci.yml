@@ -22,9 +22,14 @@ after_script:
   - echo "For example you might do some cleanup here"
 
 build1:
-  stage: build
+  stage: build-push
   script:
     - echo "Do your build here"
+
+push1:
+  stage: build-push
+  script:
+    - echo "Do your push here"
 
 test1:
   stage: test
