@@ -17,9 +17,6 @@ before_script:
   - echo "For example you might run an update here or install a build dependency"
   - echo "Or perhaps you might print out some debugging details"
 
-script:
-  - echo "Some work"
-
 after_script:
   - echo "After script section"
   - echo "For example you might do some cleanup here"
@@ -27,7 +24,7 @@ after_script:
 build1:
   stage: build
   script:
-    - echo "Do your build here"
+    - wrong-command echo "Do your build here"
 
 test1:
   stage: test
