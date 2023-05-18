@@ -18,7 +18,7 @@ before_script:
   - echo "Or perhaps you might print out some debugging details"
 
 script:
-  - wrong stuff (will not work)
+  - wrong-stuff "("will not work)""
 
 after_script:
   - echo "After script section"
