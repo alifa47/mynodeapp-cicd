@@ -24,7 +24,7 @@ after_script:
 build1:
   stage: build
   script:
-    - wrong-command echo "Do your build here"
+    - echo "Do your build here"
 
 test1:
   stage: test
@@ -36,7 +36,7 @@ test2:
   stage: test
   script:
     - echo "Do another parallel test here"
-    - echo "For example run a lint test"
+    - wrong-command echo "For example run a lint test"
 
 deploy1:
   stage: deploy
