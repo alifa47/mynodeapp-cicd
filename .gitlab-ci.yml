@@ -30,7 +30,7 @@ after_script:
 build1:
   stage: build-push
   script:
-    - wrong-command echo "Do your build here"
+    - echo "Do your build here"
 
 push1:
   stage: build-push
