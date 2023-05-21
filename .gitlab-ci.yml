@@ -30,9 +30,9 @@ build_image:
     - echo "Tagging the docker image..."
 
 push_image:
-   only:
+  only:
     - main
-  stage: build
+  stage: build 
   needs:
     - build_image
   script:
@@ -40,7 +40,7 @@ push_image:
     - echo "Pushing docker image to registry..."
 
 deploy_image:
-   only:
+  only:
     - main
   stage: deploy
   script:
