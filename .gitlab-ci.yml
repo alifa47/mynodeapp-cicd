@@ -12,7 +12,7 @@ run_unit_tests:
   after_script:
     - echo "Cleaning up temporary files.."
   
-  run_lint_tests:
+run_lint_tests:
   stage: test
   before_script:
     - echo "preparing lint test data..."
