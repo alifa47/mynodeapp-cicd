@@ -7,9 +7,8 @@ run_unittest:
   stage: test
   before_script:
   - echo "Preparing test data..."
-  - pwd
-  - mkdir isreal
-  - ls
+  - chmod 755 prepare.sh
+  - ./prepare.sh
   script: 
   - echo "Running the unit test..."
   after_script:
