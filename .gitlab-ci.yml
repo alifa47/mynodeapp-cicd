@@ -1,18 +1,34 @@
-run_test:
+stages:
+- test
+- build
+- deploy
+
+run_unittest:
+  stage: test
   before_script:
   - echo "Preparing test data..."
   script: 
-  - echo "Running the test..."
-
+  - echo "Running the unit test..."
   after_script:
   - echo "cleaning up temporary files"
 
+run_lint_test:
+   stage: test
+   before_script:
+   - echo "Preparing test data..."
+   script: 
+   - echo "Running the lint test..."
+   after_script:
+   - echo "cleaning up temporary files"
+
 build_image:
+ stage: build
  script:
   - wrong "Building the docker image"
   - echo "Tagging the docker image"
 
 push_image:
+  stage: deploy
   script:
   - echo "Logging into docker hub"
   - echo "pushing into docker hub"
