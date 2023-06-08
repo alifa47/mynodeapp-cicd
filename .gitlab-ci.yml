@@ -40,6 +40,8 @@ push_image:
   - echo "Tagging the docker image"
 
 deploy_image:
+  only:
+  - main
   stage: deploy
   script:
   - echo "Logging into docker hub"
