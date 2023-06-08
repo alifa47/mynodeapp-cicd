@@ -24,10 +24,18 @@ run_lint_test:
 build_image:
  stage: build
  script:
-  - echo "Building the docker image"
+  - wrong "Building the docker image"
   - echo "Tagging the docker image"
 
 push_image:
+ stage: build
+ needs:
+   - build_image
+ script:
+  - echo "Building the docker image"
+  - echo "Tagging the docker image"
+
+deploy_image:
   stage: deploy
   script:
   - echo "Logging into docker hub"
