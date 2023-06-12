@@ -30,7 +30,7 @@ build_image:
 
 pushing_image:
   stage: build
-needs:  
+  needs:  
   - build_image
   script:
     - echo "logging into docker registry"
