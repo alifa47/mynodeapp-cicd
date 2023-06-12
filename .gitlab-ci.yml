@@ -53,4 +53,4 @@ deploy_iamge:
   stage: deploy
   script:
     - echo "deploying new docker image to $DEPLOYMENT_ENVIRONMENT using config file -$PROPERTIES_FILE"
-    - cat -$PROPERTIES_FILE
+    - cat $PROPERTIES_FILE
