@@ -6,11 +6,9 @@ stages:
 run_unit_tests: 
   stage: test
   before_script:
-    - echo "prepare test data"
-    - pwd
-    - ls
-    - mkdir test-data
-    - ls
+   - echo "prepare test data"
+   - chmod +x prepare-tests.sh
+   - ./prepare-tests.sh
   script: 
     - echo "Running tests"
   after_script:
