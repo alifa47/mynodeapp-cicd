@@ -11,11 +11,10 @@ stages:
 run_unit_tests: 
   stage: test
   before_script:
-   - echo "prepare test data"
-   - chmod +x prepare-tests.sh
-   - ./prepare-tests.sh
+   - echo "prepare test data "
+ 
   script: 
-    - echo "Running tests"
+    - echo "Running unit tests for $MICRO_SERVICE_NAME"
   after_script:
     - echo "Cleaning temp files"
     - rm-r test-data
@@ -53,4 +52,4 @@ deploy_iamge:
     - main
   stage: deploy
   script:
-    - echo "deploying new docker image to dev server"
+    - echo "deploying new docker image to $DEPLOYMENT_ENVIRONMENT"
