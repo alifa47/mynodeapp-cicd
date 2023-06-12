@@ -8,7 +8,7 @@ run_tests:
 
 build_image:
   script:
-    - echo "building docker image"
+    - wrong-command "building docker image"
     - echo "Tagging the docker image"
 
 pushing_image:
