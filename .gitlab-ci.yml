@@ -21,6 +21,7 @@ run_unit_tests:
  
   script: 
     - echo "Running unit tests for $MICRO_SERVICE_NAME"
+    - npm version
   after_script:
     - echo "Cleaning temp files"
     - rm-r test-data
