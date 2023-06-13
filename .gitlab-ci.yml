@@ -26,8 +26,6 @@ run_unit_tests:
     - npm version
   after_script:
     - echo "Cleaning temp files"
-    - rm-r test-data
-    - ls 
 run_lint_tests: 
   tags:
     - ec2
