@@ -14,9 +14,9 @@ variables:
 
 run_unit_tests: 
   tags:
-    - ec2
-    - aws
-    - remote
+    - arm
+    - windows
+    
   stage: test
   before_script:
    - echo "prepare test data "
@@ -28,9 +28,8 @@ run_unit_tests:
     - echo "Cleaning temp files"
 run_lint_tests: 
   tags:
-    - ec2
-    - aws
-    - remote
+    - arm
+    - windows
   stage: test
   before_script:
     - echo "prepare test data"
@@ -42,9 +41,9 @@ run_lint_tests:
 
 build_image:
   tags:
-    - ec2
-    - aws
-    - remote
+    - arm
+    - windows
+  
   only:
     - main
   stage: build
@@ -54,9 +53,8 @@ build_image:
 
 pushing_image:
   tags:
-    - ec2
-    - aws
-    - remote
+    - arm
+    - windows
   only:
     - main
   stage: build
@@ -68,9 +66,8 @@ pushing_image:
 
 deploy_iamge:
   tags:
-    - ec2
-    - aws
-    - remote
+    - arm
+    - windows
   only:
     - main
   stage: deploy
