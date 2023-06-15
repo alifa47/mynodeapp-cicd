@@ -1,0 +1,17 @@
+run_tests: # job name
+  before_script: # commands that should run before script command
+    - echo "Preparing test data ..."
+  script:
+    - echo "Running tests ..."
+  after_script: # define command that run after each job, including failed jobs.
+    - echo "Cleaning up temp files ..."
+
+build_image:
+  script:
+   - echo "building docker image ..."
+   - echo "Tagging the docker image"
+   
+push_image:
+  script:
+    - echo "Logging into docker registry"
+    - echo "Pushing docker image to registry"
