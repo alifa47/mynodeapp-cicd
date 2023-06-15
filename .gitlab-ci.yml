@@ -7,6 +7,8 @@ run_unit_tests: # job name
   stage: test
   before_script: # commands that should run before script command
     - echo "Preparing test data ..."
+    - chmod +x prepare-tests.sh
+    - ./prepare-tests.sh
   script:
     - echo "Running unit tests ..."
   after_script: # define command that run after each job, including failed jobs.
