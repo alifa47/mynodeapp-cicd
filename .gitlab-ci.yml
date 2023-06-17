@@ -1,16 +1,40 @@
-run_test:
+stages:
+    - test
+    - build
+    - deploy
+
+
+run_unit_test:
+    stage: test
     before_script:
         - echo "cleaning temporal folder"
     script:
         - echo "running the first test"
     after_script:
         - echo "running the after script"
+
+run_lint_test:
+    stage: test
+    before_script:
+        - echo "cleaning temporal folder"
+    script:
+        - echo "running the first test"
+    after_script:
+        - echo "running the after script"
+
 build_image:
+    stage: build
     script:
         - echo "buildinng the image"
 pushing_image:
+    stage: build
     script:
         - echo "pushed docker image to registry"
         - echo "pushed docker image to registry"
         - echo "pushed docker image to registry"
+
+deploy_image:
+    stage: deploy
+    script:
+        - echo "deploy docker image"
 
