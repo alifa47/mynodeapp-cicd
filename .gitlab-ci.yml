@@ -3,7 +3,7 @@ stages:
   - build
   - deploy
 
-run_unit_tests:
+run_unit_tests 1/2:
   stage: test
   before_script:
     - echo "Preparing test data..."
@@ -12,7 +12,7 @@ run_unit_tests:
   after_script:
     - echo "Cleaning up temporary file(s).."
 
-run_lint_tests:
+run_lint_tests 2/2:
   stage: test
   before_script:
     - echo "Preparing test data..."
