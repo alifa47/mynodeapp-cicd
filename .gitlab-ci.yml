@@ -5,6 +5,8 @@ stages:
 
 
 run_unit_test:
+    only:
+        - main
     stage: test
     before_script:
         - echo "cleaning temporal folder"
@@ -20,6 +22,8 @@ run_unit_test:
         - ls
 
 run_lint_test:
+    only:
+        - main
     stage: test
     before_script:
         - echo "cleaning temporal folder"
