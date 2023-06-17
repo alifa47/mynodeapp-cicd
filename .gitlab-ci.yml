@@ -1,3 +1,9 @@
+workflow:
+    rules:
+        - if: $CI_COMMIT_BRANCH != "main"
+          when: never
+        - when: always
+
 stages:
     - test
     - build
@@ -5,8 +11,7 @@ stages:
 
 
 run_unit_test:
-    only:
-        - main
+    
     stage: test
     before_script:
         - echo "cleaning temporal folder"
@@ -22,8 +27,7 @@ run_unit_test:
         - ls
 
 run_lint_test:
-    only:
-        - main
+    
     stage: test
     before_script:
         - echo "cleaning temporal folder"
@@ -33,14 +37,12 @@ run_lint_test:
         - echo "running the after script"
 
 build_image:
-    only:
-        - main
+    
     stage: build
     script:
         - echo "buildinng the image"
 pushing_image:
-    only:
-        - main
+    
     stage: build
     needs:
         - build_image
@@ -50,8 +52,7 @@ pushing_image:
         - echo "pushed docker image to registry"
 
 deploy_image:
-    only:
-        - main
+    
     stage: deploy
     script:
         - echo "deploy docker image"
