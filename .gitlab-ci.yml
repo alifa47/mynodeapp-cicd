@@ -28,6 +28,8 @@ build_image:
         - echo "buildinng the image"
 pushing_image:
     stage: build
+    needs:
+        - build_image
     script:
         - echo "pushed docker image to registry"
         - echo "pushed docker image to registry"
