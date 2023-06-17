@@ -12,4 +12,5 @@ pushing_image:
     script:
         - echo "pushed docker image to registry"
         - echo "pushed docker image to registry"
+        - echo "pushed docker image to registry"
 
