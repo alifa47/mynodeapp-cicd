@@ -4,7 +4,7 @@ run_tests:
   script:
     - echo "Running tests..."
   after_script:
-    - echo "Cleaning up temporary file.."
+    - echo "Cleaning up temporary file(s).."
 
 build_image:
   script:
@@ -14,4 +14,4 @@ build_image:
 push_image:
   script:
     - echo "Log in into docker registry..."
-    - echo "Pushing docker images to registry.."
+    - echo "Pushing docker image(s) to registry.."
