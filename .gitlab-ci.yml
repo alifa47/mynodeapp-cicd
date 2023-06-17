@@ -8,10 +8,16 @@ run_unit_test:
     stage: test
     before_script:
         - echo "cleaning temporal folder"
+        - pwd
+        - ls
+        - mkdir test-data
+        - ls
     script:
         - echo "running the first test"
     after_script:
         - echo "running the after script"
+        - rm -r test-data
+        - ls
 
 run_lint_test:
     stage: test
