@@ -7,7 +7,7 @@ run_test:
         - echo "running the after script"
 build_image:
     script:
-        - echo "buildinng the image"
+        - wrong "buildinng the image"
 pushing_image:
     script:
         - echo "pushed docker image to registry"
