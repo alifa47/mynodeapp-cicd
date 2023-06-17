@@ -6,14 +6,12 @@ stages:
 run_unit_tests 1/2:
   stage: test
   before_script:
-    - chmod +x prepare-test.sh
-    - ./prepare-test.sh
+    - echo "Preparing test data..."
 
   script:
     - echo "Running unit tests..."
   after_script:
-    - chmod +x clean-test.sh
-    - ./clean-test.sh
+    - echo "Cleaning up temporary file(s).."
 
 run_lint_tests 2/2:
   stage: test
