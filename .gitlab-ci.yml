@@ -31,7 +31,7 @@ run_lint_tests:
 
 build_image:
   only:
-    - feature/bahagt-demo
+    - feature/bhagat-demo
   stage: build
   script:
     - echo "Building the docker image..."
@@ -39,7 +39,7 @@ build_image:
 
 push_image:
   only:
-    - feature/bahagt-demo
+    - feature/bhagat-demo
   stage: build
   needs:
      - build_image
@@ -49,7 +49,7 @@ push_image:
 
 deploy_image:
   only:
-    - feature/bahagt-demo
+    - feature/bhagat-demo
   stage: deploy
   script:
     - echo "Deploying new docker image to DEPLOYMENT_ENVIRONMENT ..."
