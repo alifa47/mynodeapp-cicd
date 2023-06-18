@@ -31,16 +31,12 @@ run_lint_tests: # job name
 
 
 build_image:
-  only: # or except
-    - main
   stage: build
   script:
    - echo "building docker image ..."
    - echo "Tagging the docker image"
    
 push_image:
-  only:
-    - main
   stage: build
   needs:
     - build_image
@@ -49,8 +45,6 @@ push_image:
     - echo "Pushing docker image to registry"
 
 deploy_image:
-  only:
-    - main
   stage: deploy
   script:
     - echo "Deploying new docker image to the dev server"
