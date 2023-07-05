@@ -7,11 +7,11 @@ run_tests:
       - echo "Cleaning up temporary files..."
 
 build_image:
-  script:
-     -echo "Building the docker image..."
-     -echo "Tagging the docker image "
+   script:
+      - echo "Building the docker image..."
+      - echo "Tagging the docker image "
 
 push_image:
    script:
-      -echo "Logging into docker registry..."
-      -echo "pushing docker image to registry..."
+      - echo "Logging into docker registry..."
+      - echo "pushing docker image to registry..."
