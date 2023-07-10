@@ -20,7 +20,7 @@ run_unit_tests:
     - ubuntu-kalitek-server-d
   stage: test
   before_script:
-    - echo "Preparing test data..."
+    - echo "Changed Preparing test data..."
   script:
     - echo "Running unit tests for microservice $MICRO_SERVICE_NAME !"
     - npm version
