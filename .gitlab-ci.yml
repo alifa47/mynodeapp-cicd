@@ -75,8 +75,8 @@ push_image:
 
 deploy_image:
   tags:
-    - shell
-    - kalitek-laptop
+    - local
+    - laptop
     - linux
     - mint
   only:
