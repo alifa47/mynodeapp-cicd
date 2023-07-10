@@ -1,3 +1,5 @@
+image: alpine:3.15.1
+
 workflow:
   rules:
     - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
@@ -14,6 +16,10 @@ variables:
   image_tag: v1.0
 
 run_unit_tests:
+  tags:
+    - local
+    - mint
+  
   stage: test
   before_script:
     - echo "Preparing test data..."
@@ -23,6 +29,9 @@ run_unit_tests:
     - echo "Cleaning up temporary files..."
 
 run_lint_tests:
+  tags:
+    - local
+    - mint
   stage: test
   before_script:
     - echo "Preparing test data..."
@@ -32,6 +41,9 @@ run_lint_tests:
     - echo "Cleaning up temporary files..."
 
 build_image:
+  tags:
+    - local
+    - mint
   only:
     - main
   stage: build
@@ -40,6 +52,9 @@ build_image:
     - echo "Tagging the Docker image $image_repository:$image_tag"
 
 push_image:
+  tags:
+    - local
+    - mint
   only:
     - main
   stage: build
@@ -50,6 +65,9 @@ push_image:
     - echo "Pushing Docker image $image_repository:$image_tag..."
 
 deploy_image:
+  tags:
+    - local
+    - mint
   only:
     - main
   stage: deploy
