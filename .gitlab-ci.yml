@@ -23,7 +23,7 @@ run_unit_tests:
     - ubuntu
   stage: test
   before_script:
-    - echo "Preparing test data..."
+    - echo "Preparing test data now..."
   script:
     - echo "Running unit tests for microservice $MICRO_SERVICE_NAME !"
     - npm version
