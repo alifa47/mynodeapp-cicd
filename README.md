@@ -1,4 +1,5 @@
 #### This project is for the GitLab CI/CD course
+Added changes to the feature branch
 
 ##### Test
 The project uses jest library for tests. (see "test" script in package.json)
