@@ -1,10 +1,10 @@
 run_tests:
   before_script:
-    - echo "Preparing test data..."
+    - echo "Preparing test data....."
   script:
     - echo "Running tests..."
   after_script:
-    - echo "Cleaning up temporary files..."
+    - echo "Cleaning up temporary files....."
 
 build_image:
   script: 
