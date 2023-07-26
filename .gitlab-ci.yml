@@ -28,7 +28,12 @@ build_image:
     - wrong "Tagging the docker image..."
 
 push_image:
-  stage: deploy
+  stage: build
   script:
     - echo "Logging into docker registery..."
     - echo "Pushing docker image to registery..."
+
+deploy_image:
+  stage: deploy
+  script:
+    - echo "Deploying new docker image to dev server..."
