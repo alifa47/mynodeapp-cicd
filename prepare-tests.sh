@@ -1,4 +1,4 @@
-- pwd
-- ls
-- mkdir test-data
-- ls
+pwd
+ls
+mkdir test-data
+ls
