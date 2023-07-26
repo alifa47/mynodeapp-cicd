@@ -1,3 +1,10 @@
+workfolw:
+  rules:
+  - if: $CI_COMMIT_BRANCH != main
+    when: never
+  - when: always
+
+
 stages:
   - test
   - build 
