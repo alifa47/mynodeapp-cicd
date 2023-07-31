@@ -7,9 +7,7 @@ workflow:
 run_unit_tests:
   image: node:17-alpine3.14
   tags:
-    - kalitek-desktop
-    - linux
-    - ubuntu
+    - desktop
     - docker
   before_script:
     - cd app
