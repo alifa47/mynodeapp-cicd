@@ -34,7 +34,7 @@ build_image:
          - echo "fuck yuo ehhhhh"
             
 push_image:
-     only:
+    only:
         - main
     stage: build
     needs:
