@@ -23,12 +23,14 @@ run_lint_test:
 build_image:
     stage: build
     script:
-         - echo "Building the docker image.."
+         - echo1 "Building the docker image.."
          - echo "Tegging the docker image..."
          - echo "fuck yuo ehhhhh"
             
 push_image:
     stage: build
+    needs:
+        - build_image
     script:
         - echo "Logging into docker registry..."
         - echo "Pushing docker image to registry..."
