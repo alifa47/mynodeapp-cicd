@@ -6,6 +6,10 @@ run_unit_test:
     stage: test
     before_script:
         - echo "Preparing test data..." 
+        - pwd
+        - ls
+        - mkdir test-date
+        - ls
     script:
         - echo "\running unit tests...."
     after_script:
@@ -15,6 +19,8 @@ run_lint_test:
     stage: test
     before_script:
         - echo "Preparing test data..." 
+        - rm -r test-data
+        - ls
     script:
         - echo "\running lint tests...."
     after_script:
