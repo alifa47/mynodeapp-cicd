@@ -22,7 +22,7 @@ run_lint_test:
         
 build_image:
     stage: build
-        script:
+    script:
             - echo "Building the docker image.."
             - echo "Tegging the docker image..."
             - echo "fuck yuo ehhhhh"
