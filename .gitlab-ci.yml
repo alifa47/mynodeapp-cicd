@@ -10,6 +10,8 @@ stages:
     - build
     - deploy
 run_unit_test:
+    tags:
+        - ec2
     stage: test
     before_script:
         - echo "Preparing test data..." 
