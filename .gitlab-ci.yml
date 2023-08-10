@@ -11,7 +11,7 @@ stages:
     - deploy
 run_unit_test:
     tags:
-        - ec2
+        - arm
     stage: test
     before_script:
         - echo "Preparing test data..." 
