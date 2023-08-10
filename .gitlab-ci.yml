@@ -11,7 +11,7 @@ stages:
     - deploy
 run_unit_test:
     tags:
-        - arm
+        - linux
     stage: test
     before_script:
         - echo "Preparing test data..." 
@@ -26,9 +26,7 @@ run_unit_test:
 
 run_lint_test:
     tags:
-        - aws
-        - ec2
-        - remote
+        - linux
     stage: test
     before_script:
         - echo "Preparing test data..." 
@@ -39,9 +37,7 @@ run_lint_test:
         
 build_image:
     tags:
-        - aws
-        - ec2
-        - remote
+        - linux
     only:
       - main
     stage: build
@@ -52,9 +48,7 @@ build_image:
             
 push_image:
     tags:
-        - aws
-        - ec2
-        - remote
+        - linux
     only:
        - main
     stage: build
@@ -65,9 +59,7 @@ push_image:
         - echo "Pushing docker image to registry..."
 deploy_image:
     tags:
-        - aws
-        - ec2
-        - remote
+        - linux
     only:
        - main
     stage: deploy
