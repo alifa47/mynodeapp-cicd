@@ -35,8 +35,8 @@ run_unit_test:
 
 run_lint_test:
     tags:
-        - shell
         - ec2
+        - shell
         - remote
     stage: test
     before_script:
