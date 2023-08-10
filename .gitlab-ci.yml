@@ -1,0 +1,21 @@
+# image: node:alpine3.17
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+      when: never
+    - when: always  
+
+
+run_unit_test:
+  image: current-alpine3.16
+  tags:
+    - ec2
+    - docker
+    - remote
+  before_script:
+    - cd app
+    - npm install
+  script:
+    - npm test   
+  
