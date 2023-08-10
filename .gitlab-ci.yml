@@ -24,7 +24,7 @@ run_unit_tests:
 build_image:
   stage: build
   script:
-    - echo "Building the docker image..."
+    - wrong-commands "Building the docker image..."
     - echo "Tagging the docker image..."
 
 push_image:
