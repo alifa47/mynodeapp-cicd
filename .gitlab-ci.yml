@@ -10,8 +10,6 @@ stages:
     - build
     - deploy
 run_unit_test:
-    tags:
-        - linux
     stage: test
     before_script:
         - echo "Preparing test data..." 
@@ -25,8 +23,6 @@ run_unit_test:
         - ls
 
 run_lint_test:
-    tags:
-        - linux
     stage: test
     before_script:
         - echo "Preparing test data..." 
@@ -36,8 +32,6 @@ run_lint_test:
         - echo "Cleaning up temporary files"
         
 build_image:
-    tags:
-        - linux
     only:
       - main
     stage: build
@@ -47,8 +41,6 @@ build_image:
          - echo "fuck yuo ehhhhh"
             
 push_image:
-    tags:
-        - linux
     only:
        - main
     stage: build
@@ -59,7 +51,6 @@ push_image:
         - echo "Pushing docker image to registry..."
 deploy_image:
     tags:
-        - linux
     only:
        - main
     stage: deploy
