@@ -9,7 +9,16 @@ stages:
     - test
     - build
     - deploy
+
+variables:
+    image_repository: docker.io/my-docker-id/myapp
+    image_tag: v1.0
 run_unit_test:
+    image: node:17-alpine3.14
+    tags:
+        - ec2
+        - docker
+        - remote
     stage: test
     before_script:
         - echo "Preparing test data..." 
@@ -17,6 +26,7 @@ run_unit_test:
         - ./prepare-test.sh
     script:
         - echo "Running unit tests for micro service $MICRO_SERVICE_NAME...."
+        - npm version
     after_script:
         - echo "Cleaning up temporary files"
         - rm -r test-data
@@ -24,6 +34,10 @@ run_unit_test:
         - uptime
 
 run_lint_test:
+    tags:
+        - shell
+        - ec2
+        - remote
     stage: test
     before_script:
         - echo "Preparing test data..." 
