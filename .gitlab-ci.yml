@@ -6,7 +6,7 @@ workflow:
 
 
 run_unit_test:
-    image: node:17-alpin3.14
+    image: node:17-alpine3.14
     tags:
       - ec2
       - docker
