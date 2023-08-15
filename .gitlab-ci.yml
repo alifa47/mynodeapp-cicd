@@ -13,8 +13,8 @@ run_unit_tests:
   stage: test
   before_script:
     - echo "preparing unit tests"
-    - chmod +x prepare-tests-v2.sh
-    - ./prepare-tests-v2.sh
+    #- chmod +x prepare-tests-v2.sh
+    #- ./prepare-tests-v2.sh
   script:
     - echo "running unit tests"
   after_script:
