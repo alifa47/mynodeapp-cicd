@@ -35,6 +35,8 @@ build_image:
 
 push_image:
   stage: build
+  needs:
+    - build_image
   script:
     - echo "logging into docker"
     - echo "pusching docker image"
