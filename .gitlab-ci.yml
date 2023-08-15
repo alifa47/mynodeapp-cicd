@@ -30,7 +30,7 @@ run_lint_tests:
 build_image:
   stage: build
   script:
-    - wrong-commang "main"
+    - echo "building image"
     - echo "tagging the docker image"
 
 push_image:
