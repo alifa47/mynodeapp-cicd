@@ -34,7 +34,12 @@ build_image:
     - echo "tagging the docker image"
 
 push_image:
-  stage: deploy
+  stage: build
   script:
     - echo "logging into docker"
     - echo "pusching docker image"
+
+deploy_image:
+  stage: deploy
+  script:
+    - echo "deploying into aws"
