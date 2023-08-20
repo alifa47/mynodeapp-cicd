@@ -44,11 +44,13 @@ run_lint_test:
 build_image:
   stage: build
   script:
-    - echo "Building image..."
+    - alo "Building image..."
     - echo "Tagging image..."
 
 push_image:
   stage: build
+  needs: # job push_image sẽ phải chờ cho job build_image chạy xong (depend)
+    - build_image
   script:
     - echo "Logging in to docker registry..."
     - echo "Pushing image to registry"
