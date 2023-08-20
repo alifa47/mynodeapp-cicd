@@ -21,7 +21,14 @@
 
 # Thay vì đơn thuần chỉ chạy các script đơn giản, ta có thể thực thi file script
 
-# 
+# Giả sử ta muốn toàn bộ các job chỉ được thực thi ở các branch cụ thể. Thay vì sử dụng "only" để chỉ định cho từng job, ta có thể sử dụng "workflow"
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" # ==> Những branch khác main sẽ ko thực hiện toàn bộ job trong pipeline
+      when: never
+    - when: always
+
 
 stages:
   - test
