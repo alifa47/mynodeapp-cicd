@@ -35,7 +35,7 @@ run_test: # jobname
 build_image:
   stage: "build"
   script:
-    - echo "Building image..."
+    - alo "Building image..."
     - echo "Tagging image..."
 
 push_image:
