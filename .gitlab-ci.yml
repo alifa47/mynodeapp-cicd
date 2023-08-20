@@ -1,0 +1,38 @@
+# Job là block cơ bản nhất của một file .gitlab-ci.yml
+# tên job có thể được đặt bất kỳ nhưng sẽ có một vài tên đã được định nghĩa mặc định 
+# You can’t use these keywords as job names:
+  # image
+  # services
+  # stages
+  # types
+  # before_script
+  # after_script
+  # variables
+  # cache
+  # include
+  # true
+  # false
+  # nil
+  # pages:deploy configured for a deploy stage
+
+
+# Một job Phải bao gồm ít nhất là script clause. Script là các lệnh command mà ta muốn chạy trong job đó
+# Ta có thể định nghĩa bao nhiêu job cũng được
+
+run_test: # jobname
+  before_script: # thực thi trước rồi mới đến script
+    - echo "Preparing test..."
+  script:
+    - echo "Running test..."
+  after_script: # thực thi sau khi script được thực thi
+    - echo "Cleaning up temporary files..."
+
+build_image:
+  script:
+    - echo "Building image..."
+    - echo "Tagging image..."
+
+push_image:
+  script:
+    - echo "Logging in to docker registry..."
+    - echo "Pushing image to registry"
