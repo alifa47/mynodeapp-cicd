@@ -19,8 +19,9 @@
 # Một job Phải bao gồm ít nhất là script clause. Script là các lệnh command mà ta muốn chạy trong job đó
 # Ta có thể định nghĩa bao nhiêu job cũng được
 
-
 # Thay vì đơn thuần chỉ chạy các script đơn giản, ta có thể thực thi file script
+
+# 
 
 stages:
   - test
@@ -40,22 +41,26 @@ run_lint_test:
   stage: test
   before_script:
     - echo "Preparing lint test..."
-    - chmod +x ./prepare-tests.sh
-    - ./prepare-tests.sh
+    # - chmod +x ./prepare-tests.sh
+    # - ./prepare-tests.sh
   script:
     - echo "Running lint test..."
   after_script:
     - echo "Cleaning up temporary files..."
-    - rm -rf test-data
-    - ls
+    # - rm -rf test-data
+    # - ls
 
 build_image:
+  only:
+    - main
   stage: build
   script:
     - echo "Building image..."
     - echo "Tagging image..."
 
 push_image:
+  only:
+    - main
   stage: build
   needs: # job push_image sẽ phải chờ cho job build_image chạy xong (depend)
     - build_image
@@ -64,7 +69,10 @@ push_image:
     - echo "Pushing image to registry"
 
 deploy:
+  only:
+    - main
   stage: deploy
   script:
     - echo "Deploy new docker image to dev server"
+  
   
