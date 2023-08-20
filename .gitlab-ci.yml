@@ -18,8 +18,13 @@
 
 # Một job Phải bao gồm ít nhất là script clause. Script là các lệnh command mà ta muốn chạy trong job đó
 # Ta có thể định nghĩa bao nhiêu job cũng được
+stages:
+  - "test"
+  - "build"
+  - "push"
 
 run_test: # jobname
+  stage: "test"
   before_script: # thực thi trước rồi mới đến script
     - echo "Preparing test..."
   script:
@@ -28,11 +33,13 @@ run_test: # jobname
     - echo "Cleaning up temporary files..."
 
 build_image:
+  stage: "build"
   script:
     - echo "Building image..."
     - echo "Tagging image..."
 
 push_image:
+  stage: "push"
   script:
     - echo "Logging in to docker registry..."
     - echo "Pushing image to registry"
