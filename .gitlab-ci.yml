@@ -44,7 +44,7 @@ run_lint_test:
 build_image:
   stage: build
   script:
-    - alo "Building image..."
+    - echo "Building image..."
     - echo "Tagging image..."
 
 push_image:
