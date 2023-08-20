@@ -29,7 +29,7 @@ run_test: # jobname
 
 build_image:
   script:
-    - echo "Building image..."
+    - alo "Building image..."
     - echo "Tagging image..."
 
 push_image:
