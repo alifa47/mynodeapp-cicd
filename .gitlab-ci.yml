@@ -18,6 +18,10 @@
 
 # Một job Phải bao gồm ít nhất là script clause. Script là các lệnh command mà ta muốn chạy trong job đó
 # Ta có thể định nghĩa bao nhiêu job cũng được
+
+
+# Thay vì đơn thuần chỉ chạy các script đơn giản, ta có thể thực thi file script
+
 stages:
   - test
   - build
@@ -36,10 +40,8 @@ run_lint_test:
   stage: test
   before_script:
     - echo "Preparing lint test..."
-    - pwd
-    - ls
-    - mkdir test-data
-    - ls
+    - chmod +x ./prepare-tests.sh
+    - ./prepare-tests.sh
   script:
     - echo "Running lint test..."
   after_script:
