@@ -1,0 +1,87 @@
+# Job là block cơ bản nhất của một file .gitlab-ci.yml
+# tên job có thể được đặt bất kỳ nhưng sẽ có một vài tên đã được định nghĩa mặc định 
+# You can’t use these keywords as job names:
+  # image
+  # services
+  # stages
+  # types
+  # before_script
+  # after_script
+  # variables
+  # cache
+  # include
+  # true
+  # false
+  # nil
+  # pages:deploy configured for a deploy stage
+
+
+# Một job Phải bao gồm ít nhất là script clause. Script là các lệnh command mà ta muốn chạy trong job đó
+# Ta có thể định nghĩa bao nhiêu job cũng được
+
+# Thay vì đơn thuần chỉ chạy các script đơn giản, ta có thể thực thi file script
+
+# Giả sử ta muốn toàn bộ các job chỉ được thực thi ở các branch cụ thể. Thay vì sử dụng "only" để chỉ định cho từng job, ta có thể sử dụng "workflow"
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+      when: never
+    - when: always
+     # ==> Những branch khác main hoặc những event không phải là merge request sẽ ko thực hiện toàn bộ job trong pipeline
+     # ==> Chỉ branch là main hoặc khi thực hiện merge request thì mới thực hiện toàn bộ job trong pipeline
+
+
+stages:
+  - test
+  - build
+  - deploy
+
+run_unit_test: # jobname
+  stage: test
+  before_script: # thực thi trước rồi mới đến script
+    - echo "Preparing unit test..."
+  script:
+    - echo "Running unit test..."
+  after_script: # thực thi sau khi script được thực thi
+    - echo "Cleaning up temporary files..."
+
+run_lint_test: 
+  stage: test
+  before_script:
+    - echo "Preparing lint test..."
+    # - chmod +x ./prepare-tests.sh
+    # - ./prepare-tests.sh
+  script:
+    - echo "Running lint test..."
+  after_script:
+    - echo "Cleaning up temporary files..."
+    # - rm -rf test-data
+    # - ls
+
+build_image:
+  only:
+    - main
+  stage: build
+  script:
+    - echo "Building image..."
+    - echo "Tagging image..."
+
+push_image:
+  only:
+    - main
+  stage: build
+  needs: # job push_image sẽ phải chờ cho job build_image chạy xong (depend)
+    - build_image
+  script:
+    - echo "Logging in to docker registry..."
+    - echo "Pushing image to registry"
+
+deploy:
+  only:
+    - main
+  stage: deploy
+  script:
+    - echo "Deploy new docker image to dev server"
+  
+  
