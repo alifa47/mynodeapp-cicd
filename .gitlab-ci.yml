@@ -25,9 +25,11 @@
 
 workflow:
   rules:
-    - if: $CI_COMMIT_BRANCH != "main" # ==> Những branch khác main sẽ ko thực hiện toàn bộ job trong pipeline
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
       when: never
     - when: always
+     # ==> Những branch khác main hoặc những event không phải là merge request sẽ ko thực hiện toàn bộ job trong pipeline
+     # ==> Chỉ branch là main hoặc khi thực hiện merge request thì mới thực hiện toàn bộ job trong pipeline
 
 
 stages:
