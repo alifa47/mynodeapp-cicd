@@ -17,7 +17,7 @@ stages:
 run_unit_tests:
   tags:
     - ec2
-    - docker
+    - aws
     - remote
   stage: test
   before_script:
@@ -30,7 +30,7 @@ run_unit_tests:
 run_lint_tests:
   tags:
     - ec2
-    - docker
+    - aws
     - remote
   stage: test
   before_script:
@@ -43,7 +43,7 @@ run_lint_tests:
 build_image:
   tags:
     - ec2
-    - docker
+    - aws
     - remote
   only:
     - main
@@ -55,7 +55,7 @@ build_image:
 push_image:
   tags:
     - ec2
-    - docker
+    - aws
     - remote
   only:
     - main
@@ -69,7 +69,7 @@ push_image:
 deploy_image:
   tags:
     - ec2
-    - docker
+    - aws
     - remote
   only:
     - main
