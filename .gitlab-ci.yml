@@ -23,6 +23,8 @@
 
 # Giả sử ta muốn toàn bộ các job chỉ được thực thi ở các branch cụ thể. Thay vì sử dụng "only" để chỉ định cho từng job, ta có thể sử dụng "workflow"
 
+# https://docs.gitlab.com/ee/ci/variables/predefined_variables.html
+
 workflow:
   rules:
     - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
@@ -50,6 +52,7 @@ run_lint_test:
   stage: test
   before_script:
     - echo "Preparing lint test..."
+    - echo $DEPLOYMENT_ENVIRONMENT
     # - chmod +x ./prepare-tests.sh
     # - ./prepare-tests.sh
   script:
