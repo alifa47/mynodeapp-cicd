@@ -39,11 +39,14 @@ workflow:
      # ==> Những branch khác main hoặc những event không phải là merge request sẽ ko thực hiện toàn bộ job trong pipeline
      # ==> Chỉ branch là main hoặc khi thực hiện merge request thì mới thực hiện toàn bộ job trong pipeline
 
-
 stages:
   - test
   - build
   - deploy
+
+variables: # Định nghĩa các biến được sử dụng global
+  image_repository: docker.io/mynodeapp-cicd
+  image_tag: v1.0
 
 run_unit_test: # jobname
   stage: test
@@ -71,12 +74,15 @@ run_lint_test:
     # - ls
 
 build_image:
+  # variables: # Định nghĩa các biến chỉ được sử dụng trong job
+  #   image_repository: docker.io/mynodeapp-cicd
+  #   image_tag: v1.0
   only:
     - main
   stage: build
   script:
-    - echo "Building image..."
-    - echo "Tagging image..."
+    - echo "Building image $image_repository:$image_tag"
+    - echo "Tagging image $image_repository:$image_tag"
 
 push_image:
   only:
@@ -86,13 +92,13 @@ push_image:
     - build_image
   script:
     - echo "Logging in to docker registry..."
-    - echo "Pushing image to registry"
+    - echo "Pushing image $image_repository:$image_tag to registry"
 
 deploy:
   only:
     - main
   stage: deploy
   script:
-    - echo "Deploy new docker image to dev server"
+    - echo "Deploy new docker image $image_repository:$image_tag to dev server"
   
   
