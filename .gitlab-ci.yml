@@ -25,6 +25,12 @@
 
 # https://docs.gitlab.com/ee/ci/variables/predefined_variables.html
 
+# Ta có thể cấu hình custom variable trong phần Variables của Ci/CD settings.
+# Khi cần sử dụng custom variable ta chỉ cần sử dụng $VARIABLE là có thể lấy được giá trị (Chú ý protected value chỉ có thể được truy cập trong các protected branch)
+# Còn nếu muốn branch nào cũng có thể truy xuất được đến custom value thì chỉ cần bỏ tick protected value
+
+# Ta cũng có thể sử dụng custom value với dạng file. 
+
 workflow:
   rules:
     - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
@@ -57,7 +63,8 @@ run_lint_test:
     # - ./prepare-tests.sh
   script:
     - echo "Running lint test..."
-    - echo "Service is $MICRO_SERVICE_NAME" 
+    - echo "Service is $MICRO_SERVICE_NAME - $PROPERTIES_FILE" 
+    - cat "$PROPERTIES_FILE"
   after_script:
     - echo "Cleaning up temporary files..."
     # - rm -rf test-data
