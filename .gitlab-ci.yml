@@ -57,6 +57,7 @@ run_lint_test:
     # - ./prepare-tests.sh
   script:
     - echo "Running lint test..."
+    - echo $MICRO_SERVICE_NAME
   after_script:
     - echo "Cleaning up temporary files..."
     # - rm -rf test-data
