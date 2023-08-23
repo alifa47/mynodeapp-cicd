@@ -31,6 +31,14 @@
 
 # Ta cũng có thể sử dụng custom value với dạng file. 
 
+
+# Gitlab Architect là sẽ có một Gitlab server và các Gitlab Runner. Các Gitlab runner sẽ thực hiện chạy các job.
+# Gitlab runner được install lên machine khác với machine mà host gitlab instance. Hoặc Gilab cũng offer những Shared Runner, có thể sử dụng bởi nhiều projects
+
+# Gitlab hỗ trợ nhiều environment executer ví dụ như: Shell, Docker, Kubernetes, Docker machine... Nếu ta sử dụng docker executer, mỗi khi job được run, nó sẽ chạy trong 1 container hoàn toàn mới
+
+# Mỗi runner chỉ được chọn một executer. Mỗi host có thể install nhiều gitlab runner
+
 workflow:
   rules:
     - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
