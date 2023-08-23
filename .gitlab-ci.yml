@@ -15,6 +15,7 @@ stages:
   - deploy
 
 run_unit_tests:
+  image: node:17-alpine3.14
   tags:
     - ec2
     - docker
@@ -29,10 +30,9 @@ run_unit_tests:
     - echo "Cleaning up temporary files..."
 
 run_lint_tests:
-  image: node:17-alpine3.14
   tags:
     - ec2
-    - docker
+    - shell
     - remote
   stage: test
   before_script:
