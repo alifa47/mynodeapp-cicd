@@ -16,3 +16,8 @@ run_unit_tests:
     - npm version
   script:
     - npm test
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - app/junit.xml
