@@ -39,6 +39,25 @@
 
 # Mỗi runner chỉ được chọn một executer. Mỗi host có thể install nhiều gitlab runner
 
+
+# ===> Cấu trúc chính của Gitlab: Gitlab server <- Gitlab runner -> Executor
+# 1. Gitlab runner request new job from Gitlab instance
+# 2. Gitlab runner compile and send job's payload to Executor
+# 3. Executor clones sources or download artifact from Gitlab instance and execute the job
+# 4. Executor return job ouput and status to the Runner
+# 5. Runner updates job output and status to Gitlab instance
+
+
+# Scope of runner
+# - Shared runner: available tới tất cả các group và project bên trong Gitlab instance
+# - Group runner: available tới tất cả các project bên trong group
+# - Specific runner: associate với project cụ thể
+
+
+# Ta cũng có thể override docker image mà ta muồn 
+
+image: node:17-alpine
+
 workflow:
   rules:
     - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
