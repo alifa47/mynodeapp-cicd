@@ -51,10 +51,12 @@
 # Scope of runner
 # - Shared runner: available tới tất cả các group và project bên trong Gitlab instance
 # - Group runner: available tới tất cả các project bên trong group
-# - Specific runner: associate với project cụ thể
+# - Specific runner: associate với project cụ thể (có thể với nhiều project khác nhau)
 
 
 # Ta cũng có thể override docker image mà ta muồn 
+
+# Gitlab runner có thể được install trên nhiều môi trường khác nhau như local, cloud, windown, linux,... Sau đó Gitlab runner sẽ register đến Gitlab server (Binding đến một Gitlab instance)
 
 image: alpine:3.14
 
