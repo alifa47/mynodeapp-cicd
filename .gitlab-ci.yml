@@ -1,17 +1,40 @@
-run_tests:
+stages:
+  - test
+  - build
+  - deploy
+
+run__unit_tests:
+  stage: test 
   before_script:
     - echo "Preparing test data.."
   script:
     - echo "Running tests..."
   after_script:
     - echo "cleaning up temporary files.."  
+
+run__lint_tests:
+  stage: test
+  before_script:
+    - echo "Preparing test data.."
+  script:
+    - echo "Running tests..."
+  after_script:
+    - echo "cleaning up temporary files.."      
   
 build_image:
+  stage: build
   script:
     - echo "Building the docker image.."
     - echo "Tagging the docker image.."
 
 push_image:
+  stage: build
   script:
     - echo "Logging ino docker registery"
     - echo "Pushing docker image to registery"
+
+deploy_image:
+  stage: deploy
+  script:
+    - echo "Deploying new docker image to dev server"
+
