@@ -7,14 +7,10 @@ run__unit_tests:
   stage: test 
   before_script:
     - echo "Preparing test data.."
-    - chmod +x prepare-tests-part1.sh
-    - ./prepare-tests-part1.sh
   script:
     - echo "Running tests..."
   after_script:
     - echo "cleaning up temporary files.."  
-    - rm test-data
-    - ls
 
 run__lint_tests:
   stage: test
