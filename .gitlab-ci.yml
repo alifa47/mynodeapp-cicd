@@ -79,6 +79,7 @@ run_unit_test: # jobname
   stage: test
   before_script: # thực thi trước rồi mới đến script
     - echo "Preparing unit test..."
+    - npm version
   script:
     - echo "Running unit test..."
   after_script: # thực thi sau khi script được thực thi
