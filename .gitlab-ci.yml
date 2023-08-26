@@ -56,7 +56,7 @@
 
 # Ta cũng có thể override docker image mà ta muồn 
 
-image: node:17-alpine
+image: alpine:3.14
 
 workflow:
   rules:
@@ -76,6 +76,7 @@ variables: # Định nghĩa các biến được sử dụng global
   image_tag: v1.0
 
 run_unit_test: # jobname
+  image: node:17-alpine # Ta cũng có thể định nghĩa image cụ thể cho từng job
   stage: test
   before_script: # thực thi trước rồi mới đến script
     - echo "Preparing unit test..."
