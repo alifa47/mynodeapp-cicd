@@ -78,7 +78,7 @@ variables: # Định nghĩa các biến được sử dụng global
   image_tag: v1.0
 
 run_unit_test: # jobname
-  tags:
+  tags: # Chỉ định runner nào có task trùng với tag này mới được run job này
     - ec2-runner
   # image: node:17-alpine # Ta cũng có thể định nghĩa image cụ thể cho từng job
   stage: test
