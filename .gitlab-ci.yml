@@ -9,6 +9,10 @@ stages:
   - build
   - deploy
 
+variables:
+  image_repository: docker.io/registery/image_name
+  image_tag: v1.0 
+
 run__unit_tests:
   stage: test 
   before_script:
@@ -32,8 +36,8 @@ build_image:
     - main
   stage: build
   script:
-    - echo "Building the docker image.."
-    - echo "Tagging the docker image.."
+    - echo "Building the docker image .."
+    - echo "Tagging the docker image $image_repository:$image_tag.."
 
 push_image:
   only:
@@ -43,7 +47,7 @@ push_image:
     - build_image
   script:
     - echo "Logging ino docker registery"
-    - echo "Pushing docker image to registery"
+    - echo "Pushing docker image $image_repository:$image_tag to registery"
 
 deploy_image:
   only:
