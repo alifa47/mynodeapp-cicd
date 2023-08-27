@@ -78,7 +78,9 @@ variables: # Định nghĩa các biến được sử dụng global
   image_tag: v1.0
 
 run_unit_test: # jobname
-  image: node:17-alpine # Ta cũng có thể định nghĩa image cụ thể cho từng job
+  tags:
+    - ec2-runner
+  # image: node:17-alpine # Ta cũng có thể định nghĩa image cụ thể cho từng job
   stage: test
   before_script: # thực thi trước rồi mới đến script
     - echo "Preparing unit test..."
@@ -89,6 +91,8 @@ run_unit_test: # jobname
     - echo "Cleaning up temporary files..."
 
 run_lint_test: 
+  tags:
+    - ec2-runner
   stage: test
   before_script:
     - echo "Preparing lint test..."
@@ -105,6 +109,8 @@ run_lint_test:
     # - ls
 
 build_image:
+  tags:
+    - ec2-runner
   # variables: # Định nghĩa các biến chỉ được sử dụng trong job
   #   image_repository: docker.io/mynodeapp-cicd
   #   image_tag: v1.0
@@ -116,6 +122,8 @@ build_image:
     - echo "Tagging image $image_repository:$image_tag"
 
 push_image:
+  tags:
+    - ec2-runner
   only:
     - main
   stage: build
@@ -126,6 +134,8 @@ push_image:
     - echo "Pushing image $image_repository:$image_tag to registry"
 
 deploy:
+  tags:
+    - ec2-runner
   only:
     - main
   stage: deploy
