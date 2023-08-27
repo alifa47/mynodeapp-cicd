@@ -58,6 +58,8 @@
 
 # Gitlab runner có thể được install trên nhiều môi trường khác nhau như local, cloud, windown, linux,... Sau đó Gitlab runner sẽ register đến Gitlab server (Binding đến một Gitlab instance)
 
+# Ta hoàn toàn có thể chỉ định tag runner khác nhau cho từng job khác nhau
+
 image: alpine:3.14
 
 workflow:
@@ -110,7 +112,8 @@ run_lint_test:
 
 build_image:
   tags:
-    - ec2-runner
+    - local
+    - macos
   # variables: # Định nghĩa các biến chỉ được sử dụng trong job
   #   image_repository: docker.io/mynodeapp-cicd
   #   image_tag: v1.0
@@ -123,7 +126,8 @@ build_image:
 
 push_image:
   tags:
-    - ec2-runner
+    - local
+    - macos
   only:
     - main
   stage: build
@@ -135,7 +139,8 @@ push_image:
 
 deploy:
   tags:
-    - ec2-runner
+    - local
+    - macos
   only:
     - main
   stage: deploy
