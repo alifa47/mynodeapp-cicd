@@ -60,6 +60,9 @@
 
 # Ta hoàn toàn có thể chỉ định tag runner khác nhau cho từng job khác nhau
 
+# Best pratice là ta có nhiều runner với nhiều executor khác nhau, ví dụ linux runner với tag là linux sẽ chạy 3 node (để đảm bảo tính high availability và scalebility). 
+# Khi một job chỉ định tag nào được run job, nếu ta chạy 3 node runner thì một trong 3 node đó sẽ thực thi job
+
 image: alpine:3.14
 
 workflow:
@@ -80,9 +83,11 @@ variables: # Định nghĩa các biến được sử dụng global
   image_tag: v1.0
 
 run_unit_test: # jobname
+  image: node:17-alpine # Ta cũng có thể định nghĩa image cụ thể cho từng job
   tags: # Chỉ định runner nào có task trùng với tag này mới được run job này
-    - ec2-runner
-  # image: node:17-alpine # Ta cũng có thể định nghĩa image cụ thể cho từng job
+    - docker
+    - ec2
+    - remote
   stage: test
   before_script: # thực thi trước rồi mới đến script
     - echo "Preparing unit test..."
@@ -94,7 +99,9 @@ run_unit_test: # jobname
 
 run_lint_test: 
   tags:
-    - ec2-runner
+    - shell
+    - ec2
+    - remote
   stage: test
   before_script:
     - echo "Preparing lint test..."
