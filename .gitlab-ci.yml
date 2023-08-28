@@ -119,8 +119,9 @@ run_lint_test:
 
 build_image:
   tags:
-    - local
-    - macos
+    - shell
+    - ec2
+    - remote
   # variables: # Định nghĩa các biến chỉ được sử dụng trong job
   #   image_repository: docker.io/mynodeapp-cicd
   #   image_tag: v1.0
@@ -133,8 +134,9 @@ build_image:
 
 push_image:
   tags:
-    - local
-    - macos
+    - shell
+    - ec2
+    - remote
   only:
     - main
   stage: build
@@ -146,8 +148,9 @@ push_image:
 
 deploy:
   tags:
-    - local
-    - macos
+    - shell
+    - ec2
+    - remote
   only:
     - main
   stage: deploy
