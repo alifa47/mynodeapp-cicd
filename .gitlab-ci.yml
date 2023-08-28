@@ -33,7 +33,7 @@ run__lint_tests:
   before_script:
     - echo "Preparing test data.."
   script:
-    - echo "Running tests..."
+    - echo "Running tests.."
   after_script:
     - echo "cleaning up temporary files.."      
   
