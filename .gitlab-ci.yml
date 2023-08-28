@@ -17,6 +17,8 @@ run__unit_tests:
   image: node:17-alpine3.14
   tags:
     - docker
+    - linux
+    - remote
   stage: test 
   before_script:
     - echo "Preparing test data.."
