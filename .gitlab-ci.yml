@@ -15,6 +15,7 @@ run_unit_tests:
     - cd app
     - npm install   
   script:
+    - echo "testing app..."
     - npm test
   artifacts:
     when: always
