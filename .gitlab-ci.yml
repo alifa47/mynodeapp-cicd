@@ -31,7 +31,7 @@ push_image:
   script:
     - echo "logging into docker registry..."
     - echo "pushing image to docker resitry..."
-
+# why
 deploy_image:
   stage: deploy
   after_script:
