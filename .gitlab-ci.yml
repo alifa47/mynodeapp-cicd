@@ -34,5 +34,5 @@ push_image:
 
 deploy_image:
   stage: deploy
-  before_script:
+  script:
     - echo "deploying new docker image to Dev serve..."
