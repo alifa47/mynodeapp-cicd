@@ -20,7 +20,7 @@ run_lint_tests:
   after_script:
     - echo "cleaning up temporary files..."
 
-Build_image:
+build_image:
   stage: build
   script:
     - wrong_command "Building the docker image..."
