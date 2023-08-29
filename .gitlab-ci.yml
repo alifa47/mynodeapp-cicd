@@ -28,8 +28,6 @@ Build_image:
 
 push_image:
   stage: build
-  needs: 
-    - build_image
   script:
     - echo "logging into docker registry..."
     - echo "pushing image to docker resitry..."
