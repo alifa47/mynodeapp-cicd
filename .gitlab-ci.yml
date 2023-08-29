@@ -4,62 +4,15 @@ workflow:
       when: never
     - when: always  
 
-stages:
-  - test
-  - build
-  - deploy
-
-variables:
-  image_repository: docker.io/registery/image_name
-  image_tag: v1.0 
-
-run__unit_tests:
-  image: node:17-alpine3.14
+run_unit_tests:
+  image: node:17-alpine
   tags:
     - docker
-    - linux
     - remote
-  stage: test 
   before_script:
-    - echo "Preparing test data.."
+    - cd app
+    - npm install   
   script:
-    - echo "Running tests $MICRO_SERVICE_NAME..."
-    - npm version
-  after_script:
-    - echo "cleaning up temporary files..."  
+    - npm test
 
-run__lint_tests:
-  stage: test
-  before_script:
-    - echo "Preparing test data.."
-  script:
-    - echo "Running tests..."
-  after_script:
-    - echo "cleaning up temporary files.."      
-  
-build_image:
-  only:
-    - main
-  stage: build
-  script:
-    - echo "Building the docker image .."
-    - echo "Tagging the docker image $image_repository:$image_tag.."
-
-push_image:
-  only:
-    - main
-  stage: build
-  needs: 
-    - build_image
-  script:
-    - echo "Logging ino docker registery"
-    - echo "Pushing docker image $image_repository:$image_tag to registery"
-
-deploy_image:
-  only:
-    - main
-  stage: deploy
-  script:
-    - echo "Deploying new docker image to $DEPLOYMENT_ENVIRONMENT server using the following configuration file - $PROPERTIES_FILE"
-    - cat $PROPERTIES_FILE
 
