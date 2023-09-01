@@ -37,7 +37,7 @@ build_image:
   services:
     - docker:dind 
   script:
-    - export DOCKER_HOST=tcp://localhost:2375 
+    - export DOCKER_HOST=tcp://172.16.16.102:2375 
     - docker build -t registry.gitlab.com/ahmed_akram/mynodeapp-cicd-project:1.0 .
 
 push_image:
@@ -53,7 +53,7 @@ push_image:
   before_script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com  
   script:
-    - export DOCKER_HOST=tcp://localhost:2375
+    - export DOCKER_HOST=tcp://172.16.16.102:2375
     - docker push registry.gitlab.com/ahmed_akram/mynodeapp-cicd-project:1.0   
 
 
