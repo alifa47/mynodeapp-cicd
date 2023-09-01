@@ -74,7 +74,7 @@ deploy_to_dev:
     - chmod 400 $SSH_PRIVATE_KEY
     - ls -l $SSH_PRIVATE_KEY
     - cat $SSH_PRIVATE_KEY
-    - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY vagrant@$DEV_SERVER_HOST "
+    - ssh -o StrictHostKeyChecking=no vagrant@$DEV_SERVER_HOST "
        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
        docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG"
 
