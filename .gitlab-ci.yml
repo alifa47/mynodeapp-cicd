@@ -72,7 +72,7 @@ deploy_to_dev:
     - docker:dind
   script:
     - chmod 400 $SSH_PRIVATE_KEY
-    - ll $SSH_PRIVATE_KEY
+    - ls -l $SSH_PRIVATE_KEY
     - cat $SSH_PRIVATE_KEY
     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY vagrant@$DEV_SERVER_HOST "
        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
