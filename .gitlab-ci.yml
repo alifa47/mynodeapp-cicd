@@ -35,6 +35,9 @@ build_image:
     - remote
   image: 
     name: docker:dind
+  services:
+    - name: docker:dind
+      entrypoint: ["dockerd-entrypoint.sh", "--tls=false"]  
   script:
     - docker build -t registry.gitlab.com/ahmed_akram/mynodeapp-cicd-project:1.0 .
 
@@ -46,7 +49,10 @@ push_image:
   needs:
     - build_image 
   image: 
-    name: docker:dind 
+    name: docker:dind
+  services:
+    - name: docker:dind
+      entrypoint: ["dockerd-entrypoint.sh", "--tls=false"]  
   before_script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com  
   script:
