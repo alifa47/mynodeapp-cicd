@@ -34,12 +34,12 @@ build_image:
     - docker
     - remote
   image: 
-    name: docker:dind
+    name: docker:19-dind
   services:
     - name: docker:dind
       entrypoint: ["dockerd-entrypoint.sh", "--tls=false"]  
   script:
-    - export DOCKER_HOST=tcp://127.0.0.1:2375 && docker build --pull -t ${CI_REGISTRY_IMAGE} .
+    - export DOCKER_HOST=tcp://localhost:2375 
     - docker build -t registry.gitlab.com/ahmed_akram/mynodeapp-cicd-project:1.0 .
 
 push_image:
@@ -50,14 +50,14 @@ push_image:
   needs:
     - build_image 
   image: 
-    name: docker:dind
+    name: docker:19-dind
   services:
     - name: docker:dind
       entrypoint: ["dockerd-entrypoint.sh", "--tls=false"]  
   before_script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com  
   script:
-    - export DOCKER_HOST=tcp://127.0.0.1:2375 && docker build --pull -t ${CI_REGISTRY_IMAGE} .
+    - export DOCKER_HOST=tcp://localhost:2375
     - docker push registry.gitlab.com/ahmed_akram/mynodeapp-cicd-project:1.0   
 
 
