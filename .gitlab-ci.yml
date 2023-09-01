@@ -30,6 +30,8 @@ run_unit_tests:
 
 build_image:
   stage: build
+  image: 
+    name: node:20-alpine3.17
   tags:
     - docker
     - remote
@@ -39,7 +41,9 @@ build_image:
 push_image:
   stage: build
   needs:
-    - build_image  
+    - build_image 
+  image: 
+    name: node:20-alpine3.17   
   tags:
     - docker
     - remote
