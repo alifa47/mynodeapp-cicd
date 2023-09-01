@@ -9,8 +9,7 @@ stages:
   - build
 
 run_unit_tests:
-  stage:
-    - test
+  stage: test
   image: 
     name: node:20-alpine3.17
   tags:
@@ -30,8 +29,7 @@ run_unit_tests:
       junit: app/junit.xml
 
 build_image:
-  stage:
-    - build
+  stage: build
   tags:
     - docker
     - remote
@@ -39,8 +37,7 @@ build_image:
     - docker build -t registry.gitlab.com/ahmed_akram/mynodeapp-cicd-project:1.0 .
 
 push_image:
-  stage:
-    - build
+  stage: build
   needs:
     - build_image  
   tags:
