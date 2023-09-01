@@ -40,7 +40,7 @@ build_image:
       entrypoint: ["dockerd-entrypoint.sh", "--tls=false"]  
   script:
     # - export DOCKER_HOST=tcp://localhost:2375 
-    - sudo systemctl status docker
+    - systemctl status docker
     - docker build -t registry.gitlab.com/ahmed_akram/mynodeapp-cicd-project:1.0 .
 
 push_image:
