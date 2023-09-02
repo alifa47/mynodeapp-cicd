@@ -10,7 +10,7 @@ stages:
   - deploy
 
 variables:
-  DOCKER_HOST: tcp://172.16.8.11:2375 
+  DOCKER_HOST: tcp://172.0.0.1:2375 
   IMAGE_NAME: $CI_REGISTRY_IMAGE
   IMAGE_TAG: "1.1"
   DEV_SERVER_HOST: 172.16.16.101 
