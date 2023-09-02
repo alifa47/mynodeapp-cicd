@@ -21,7 +21,8 @@ run_unit_tests:
     name: node:20-alpine3.17
   tags:
     - docker
-    - remote
+    - linux
+    - vagrant
   before_script:
     - cd app
     - npm install   
@@ -39,7 +40,8 @@ build_image:
   stage: build
   tags:
     - docker
-    - remote
+    - linux
+    - vagrant
   image: docker:stable
   services:
     - docker:dind 
@@ -50,7 +52,8 @@ push_image:
   stage: build
   tags:
     - docker
-    - remote
+    - linux
+    - vagrant
   needs:
     - build_image 
   image: docker:stable
@@ -66,7 +69,8 @@ deploy_to_dev:
   stage: deploy
   tags:
     - docker
-    - remote
+    - linux
+    - vagrant
   image: docker:stable
   services:
     - docker:dind
