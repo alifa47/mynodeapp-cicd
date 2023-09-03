@@ -46,7 +46,7 @@ build_image:
   services:
     - docker:dind 
   before_script:
-    - sudo apt-get install jq
+    - apt-get install jq
     - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version) 
     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
     - echo $VERSION > version-file.txt
