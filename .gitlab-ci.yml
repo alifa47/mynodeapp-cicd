@@ -6,11 +6,11 @@ run_tests:
     after_script:
         -echo "Cleaning up temporary files...."
 
-    builds_images:
-        script:
-            - echo "Building the docker images..."
-            - echo "Tagging the  docker image..."
-    push_image:
-        script:
-            - echo "Logging into docker imade..."
-            - echo "" Pushing docker image ...
+builds_images:
+    script:
+        - echo "Building the docker images..."
+        - echo "Tagging the  docker image..."
+push_image:
+    script:
+        - echo "Logging into docker regestry..."
+        - echo "" Pushing docker registry ...
