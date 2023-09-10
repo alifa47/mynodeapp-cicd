@@ -1,0 +1,16 @@
+run_tests:
+    before_script:
+        - echo "Preparing test data...."
+    script:
+        - echo "Running test...."
+    after_script:
+        -echo "Cleaning up temporary files...."
+
+    builds_images:
+        script:
+            - echo "Building the docker images..."
+            - echo "Tagging the  docker image..."
+    push_image:
+        script:
+            - echo "Logging into docker imade..."
+            - echo "" Pushing docker image ...
