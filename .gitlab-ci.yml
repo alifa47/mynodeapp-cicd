@@ -31,6 +31,8 @@ builds_images:
         - echo "Tagging the  docker image..."
 
 push_image:
+    only:
+        - main
     stage: build
     needs:
         - builds_images
@@ -39,6 +41,8 @@ push_image:
         - echo "" Pushing docker registry ...
 
 deploy_app:
+    only: 
+        - main
     stage: deploy
     script:
         - echo "Deploy new docker images to the dev server"
