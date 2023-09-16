@@ -14,7 +14,7 @@ run_unit_tests:
     script:
         - echo "Running test...."
     after_script:
-        -echo "Cleaning up temporary files...."
+        - echo "Cleaning up temporary files...."
         - rm -rf test-data
 
 run_lint_tests:
@@ -24,7 +24,7 @@ run_lint_tests:
     script:
         - echo "Running lint test...."
     after_script:
-        -echo "Cleaning up temporary files...."
+        - echo "Cleaning up temporary files...."
 
 
 builds_images:
