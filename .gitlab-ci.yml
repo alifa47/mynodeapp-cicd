@@ -49,3 +49,6 @@ deploy_image:
   stage: deploy
   script:
     - echo "deploying new docker image to Dev serve..."
+
+
+# Test
