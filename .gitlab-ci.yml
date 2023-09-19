@@ -12,7 +12,7 @@ run_unit_tests:
   before_script:
     - echo "preparing test data..."
   script:
-    - echo "Running unit tests..."
+    - echo "Running unit tests for micro service $MICRO_SERVICE_NAME..."
   after_script:
     - echo "cleaning up temporary files..."
 
@@ -48,7 +48,7 @@ deploy_image:
     - main
   stage: deploy
   script:
-    - echo "deploying new docker image to Dev serve..."
+    - echo "deploying new docker image to $DEPLOYMENT_ENVIRONMENT..."
 
 
 # Test
