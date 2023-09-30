@@ -22,7 +22,7 @@ run_lint_tests:
     - run_unit_tests
   before_script:
     - echo "Preparing test data..."
-    - rm my-file
+    - rm -r my-file
     - ls
   script:
     - echo "Running lint tests..."
