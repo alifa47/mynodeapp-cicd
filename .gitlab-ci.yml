@@ -20,6 +20,7 @@ run_unit_tests:
      - echo "Preaparing test data..."
   script:
     - echo "Running unit tests for microsrvice $MICRO_SERVICE_NAME ..."
+    - npm version
   after_script:
     -  echo "Cleaning up temporary files..."
 
