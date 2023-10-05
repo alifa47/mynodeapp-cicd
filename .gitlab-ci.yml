@@ -1,106 +1,164 @@
-workflow:
-  rules:
-    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
-      when: never
-    - when: always 
+# workflow:
+#   rules:
+#     - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+#       when: never
+#     - when: always 
+
+# stages:
+#   - test
+#   - build
+#   - deploy
+
+# variables:
+#   DOCKER_HOST: tcp://172.16.16.101:2375 
+#   IMAGE_NAME: $CI_REGISTRY_IMAGE
+#   DEV_SERVER_HOST: 172.16.16.101
+#   DEV_ENDPOINT: http://172.16.16.101:3000 
+
+# run_unit_tests:
+#   stage: test
+#   image: 
+#     name: node:20-alpine3.17
+#   tags:
+#     - docker
+#     - linux
+#     - vagrant
+#   before_script:
+#     - cd app
+#     - npm install   
+#   script:
+#     - echo "testing app..."
+#     - npm test
+#   artifacts:
+#     when: always
+#     paths:
+#       - app/junit.xml
+#     reports:
+#       junit: app/junit.xml
+
+# build_image:
+#   stage: build
+#   tags:
+#     - docker
+#     - linux
+#     - vagrant
+#   image: docker:stable
+#   services:
+#     - docker:dind 
+#   before_script:
+#     - apk add jq
+#     - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version) 
+#     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
+#     - echo $VERSION > version-file.txt
+#   script:
+#     - docker build -t $IMAGE_NAME:$VERSION .
+#   artifacts:
+#     paths:
+#       - version-file.txt
+
+# push_image:
+#   stage: build
+#   tags:
+#     - docker
+#     - linux
+#     - vagrant
+#   needs:
+#     - build_image 
+#   image: docker:stable
+#   services:
+#     - docker:dind
+#   before_script:
+#     - export VERSION=$(cat version-file.txt)
+#     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY 
+#   script:
+#     - docker push $IMAGE_NAME:$VERSION  
+
+
+# deploy_to_dev:
+#   stage: deploy
+#   tags:
+#     - docker
+#     - linux
+#     - vagrant
+#   image: docker:stable
+#   services:
+#     - docker:dind
+#   before_script:
+#     - chmod 400 $SSH_PRIVATE_KEY
+#     - export VERSION=$(cat version-file.txt)
+  
+#   script:
+#     - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ./docker-compose.yaml vagrant@$DEV_SERVER_HOST:/home/vagrant
+#     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY vagrant@$DEV_SERVER_HOST "
+#        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+
+#        export IMAGE_NAME=$IMAGE_NAME &&
+#        export IMAGE_TAG=$VERSION &&
+       
+#        docker-compose -f docker-compose.yaml down &&
+#        docker-compose -f docker-compose.yaml up -d"
+
+#   environment:
+#     name: development 
+#     url: $DEV_ENDPOINT
+
 
 stages:
-  - test
   - build
-  - deploy
+  - test
+  - deploy-dev
+  - deploy-staging
+  - deploy-prod
 
 variables:
-  DOCKER_HOST: tcp://172.16.16.101:2375 
-  IMAGE_NAME: $CI_REGISTRY_IMAGE
-  DEV_SERVER_HOST: 172.16.16.101
-  DEV_ENDPOINT: http://172.16.16.101:3000 
+  DEV_ENV_NAME: "dev"
+  STAGING_ENV_NAME: "staging"
+  PROD_ENV_NAME: "prod"
 
-run_unit_tests:
+build_job:
+  stage: build
+  script:
+    - # Build your application or container image
+
+test_job:
   stage: test
-  image: 
-    name: node:20-alpine3.17
-  tags:
-    - docker
-    - linux
-    - vagrant
-  before_script:
-    - cd app
-    - npm install   
   script:
-    - echo "testing app..."
-    - npm test
-  artifacts:
-    when: always
-    paths:
-      - app/junit.xml
-    reports:
-      junit: app/junit.xml
+    - # Run your tests
 
-build_image:
-  stage: build
-  tags:
-    - docker
-    - linux
-    - vagrant
-  image: docker:stable
-  services:
-    - docker:dind 
-  before_script:
-    - apk add jq
-    - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version) 
-    - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
-    - echo $VERSION > version-file.txt
-  script:
-    - docker build -t $IMAGE_NAME:$VERSION .
-  artifacts:
-    paths:
-      - version-file.txt
-
-push_image:
-  stage: build
-  tags:
-    - docker
-    - linux
-    - vagrant
-  needs:
-    - build_image 
-  image: docker:stable
-  services:
-    - docker:dind
-  before_script:
-    - export VERSION=$(cat version-file.txt)
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY 
-  script:
-    - docker push $IMAGE_NAME:$VERSION  
-
-
-deploy_to_dev:
-  stage: deploy
-  tags:
-    - docker
-    - linux
-    - vagrant
-  image: docker:stable
-  services:
-    - docker:dind
-  before_script:
-    - chmod 400 $SSH_PRIVATE_KEY
-    - export VERSION=$(cat version-file.txt)
-  
-  script:
-    - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ./docker-compose.yaml vagrant@$DEV_SERVER_HOST:/home/vagrant
-    - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY vagrant@$DEV_SERVER_HOST "
-       docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
-
-       export IMAGE_NAME=$IMAGE_NAME &&
-       export IMAGE_TAG=$VERSION &&
-       
-       docker-compose -f docker-compose.yaml down &&
-       docker-compose -f docker-compose.yaml up -d"
-
+deploy_dev:
+  stage: deploy-dev
   environment:
-    name: development 
-    url: $DEV_ENDPOINT
+    name: "DEV"
+    url: https://dev.example.com
+  script:
+    - echo "development"
 
+deploy_staging:
+  stage: deploy-staging
+  environment:
+    name: "STAGING"
+    url: https://staging.example.com
+  script:
+    - echo "staging"
 
+deploy_prod:
+  stage: deploy-prod
+  environment:
+    name: "PROD"
+    url: https://prod.example.com
+  script:
+    - echo "prod"
 
+# Define rules to control the pipeline flow based on branch and merge request
+rules:
+  - if: '$CI_COMMIT_REF_NAME == "dev" && $CI_PIPELINE_SOURCE == "merge_request_event"'
+    when: manual
+    start_in: dev
+
+  - if: '$CI_COMMIT_REF_NAME == "staging" && $CI_PIPELINE_SOURCE == "merge_request_event"'
+    when: manual
+    start_in: staging
+
+  - if: '$CI_COMMIT_REF_NAME == "prod" && $CI_PIPELINE_SOURCE == "merge_request_event"'
+    when: manual
+    start_in: prod
