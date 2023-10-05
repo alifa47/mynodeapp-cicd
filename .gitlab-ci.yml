@@ -120,6 +120,7 @@ job_one:
   stage: build
   script:
     - echo "job 1"
+    - echo "$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME"
 
 job_two:
   stage: test
