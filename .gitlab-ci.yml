@@ -105,23 +105,7 @@
 workflow:
   rules:
     - if: $CI_COMMIT_BRANCH != "develop" && $CI_PIPELINE_SOURCE != "merge_request_event"
-      when: never
-      exists:
-       - job_one
-    - if: $CI_COMMIT_BRANCH != "staging" && $CI_PIPELINE_SOURCE != "merge_request_event"
-      when: never
-      exists:
-       - job_two
-    - if: $CI_COMMIT_BRANCH != "security" && $CI_PIPELINE_SOURCE != "merge_request_event"
-      when: never
-      exists:
-       - job_three
-    - if: $CI_COMMIT_BRANCH != "preprod" && $CI_PIPELINE_SOURCE != "merge_request_event"
-      when: never
-      exists:
-        - job_four
-    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
-      when: never        
+      when: never      
     - when: always 
         
 stages:
