@@ -111,7 +111,7 @@ stages:
 job_one:
   stage: build
   script:
-    - echo "job 1"
+    - echo "job1"
 
 job_two:
   stage: test
