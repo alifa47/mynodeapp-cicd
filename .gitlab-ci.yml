@@ -1,7 +1,7 @@
 # workflow:
 #   rules:
 #     - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
-#       when: neversd
+#       when: nevers
 #     - when: always 
 
 # stages:
@@ -10,7 +10,7 @@
 #   - deploy
 
 # variables:
-#   DOCKER_HOST: tcp://172.16.16.101:2375 x
+#   DOCKER_HOST: tcp://172.16.16.101:2375 
 #   IMAGE_NAME: $CI_REGISTRY_IMAGE
 #   DEV_SERVER_HOST: 172.16.16.101
 #   DEV_ENDPOINT: http://172.16.16.101:3000 
