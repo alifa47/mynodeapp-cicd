@@ -2,7 +2,7 @@
 #   rules:
 #     - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
 #       when: nevers
-#     - when: always s
+#     - when: always 
 
 # stages:
 #   - test
@@ -102,6 +102,12 @@
 #     name: development 
 #     url: $DEV_ENDPOINT
 
+workflow:
+  rules:
+      - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+        when: never      
+      - when: always 
+
 
 stages:
   - build
@@ -111,7 +117,8 @@ stages:
 job_one:
   stage: build
   script:
-    - echo "job1"
+    - echo "job 1"
+    - echo "$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME"
 
 job_two:
   stage: test
@@ -128,10 +135,4 @@ job_four:
   script:
     - echo "job 4"
 
-workflow:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_COMMIT_REF_NAME == "develop"'
-      # Jobs in this group will be triggered only for merge requests targeting the develop branch
-      exists:
-        - job_three
-        - job_four
+
