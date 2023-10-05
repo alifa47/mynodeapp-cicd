@@ -108,22 +108,22 @@ stages:
   - test
   - deploy
 
-job1:
+job_one:
   stage: build
   script:
     - echo "job 1"
 
-job2:
+job_two:
   stage: test
   script:
     - echo "job 2"
 
-job3:
+job_three:
   stage: deploy
   script:
     - echo "job 3"
 
-job4:
+job_four:
   stage: deploy
   script:
     - echo "job 4"
@@ -133,5 +133,5 @@ workflow:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_COMMIT_REF_NAME == "develop"'
       # Jobs in this group will be triggered only for merge requests targeting the develop branch
       exists:
-        - job3
-        - job4
+        - job_three
+        - job_four
