@@ -102,13 +102,13 @@
 #     name: development 
 #     url: $DEV_ENDPOINT
 
-# workflow:
-#   rules:
-#     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop"'
-#       # Jobs in this group will be triggered only for merge requests targeting the develop branch-
-#       exists:
-#         - job_three
-#         - job_four
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop"
+      # Jobs in this group will be triggered only for merge requests targeting the develop branch-
+      exists:
+        - job_three
+        - job_four
         
 stages:
   - build
