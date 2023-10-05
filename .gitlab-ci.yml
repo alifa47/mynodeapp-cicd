@@ -111,12 +111,12 @@ stages:
 job1:
   stage: build
   script:
-    - # Build your application
+    - echo "job 1"
 
 job2:
   stage: test
   script:
-    - # Run tests
+    - echo "job 2"
 
 job3:
   stage: deploy
