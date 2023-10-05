@@ -2,7 +2,7 @@
 #   rules:
 #     - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
 #       when: nevers
-#     - when: always s
+#     - when: always 
 
 # stages:
 #   - test
@@ -104,9 +104,10 @@
 
 workflow:
   rules:
-    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME != "develop"
-      when: never      
-    - when: always 
+    # - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME != "develop"
+      - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "feature/test"
+    #   when: never      
+    # - when: always 
 
 
 stages:
@@ -118,7 +119,6 @@ job_one:
   stage: build
   script:
     - echo "job 1"
-    - echo "$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME"
 
 job_two:
   stage: test
