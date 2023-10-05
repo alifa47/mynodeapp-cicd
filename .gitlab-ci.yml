@@ -10,7 +10,7 @@
 #   - deploy
 
 # variables:
-#   DOCKER_HOST: tcp://172.16.16.101:2375 
+#   DOCKER_HOST: tcp://172.16.16.101:2375 x
 #   IMAGE_NAME: $CI_REGISTRY_IMAGE
 #   DEV_SERVER_HOST: 172.16.16.101
 #   DEV_ENDPOINT: http://172.16.16.101:3000 
