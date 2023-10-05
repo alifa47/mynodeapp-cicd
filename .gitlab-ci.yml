@@ -104,7 +104,7 @@
 
 workflow:
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" '
       # Jobs in this group will be triggered only for merge requests targeting the develop branch
       when: always
 
