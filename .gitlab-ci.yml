@@ -16,7 +16,7 @@ variables:
   image_tag: v1.0
 
 run_unit_tests:
-  imaghe: node:20-alpine3.17
+  image: node:20-alpine3.17
   tags:
     - ec2
     - docker
