@@ -75,5 +75,5 @@ deploy_image:
     - main
   stage: deploy
   script:
-    - echo "Deploying new docker image $image_repository:$image_tag to $DEPLOYMENT_ENVIRONMENT using the following configuration file $PROPERTIES_FILE ..." 
+    - echo "Deploying new docker image %$image_repository%%:%%$image_tag% to $DEPLOYMENT_ENVIRONMENT using the following configuration file $PROPERTIES_FILE ..." 
     - cat $PROPERTIES_FILE
