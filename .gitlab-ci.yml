@@ -13,5 +13,5 @@ run_unit_tests:
   before_script:
     - cd app
     - npm install
-    script:
+  script:
     - npm test
