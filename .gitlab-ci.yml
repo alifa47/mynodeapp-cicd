@@ -11,7 +11,7 @@ run_unit_tests:
     - docker
     - remote
   before_script:
-    - npm install
     - cd app
-  script:
+    - npm install
+    script:
     - npm test
