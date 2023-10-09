@@ -7,7 +7,7 @@ run_unit_test:
   stage: test
   before_script:
     - echo "Preparing test data..."
-  script:
+  scripts:
     - echo "Running unit tests..."
   after_script:
     - echo "Cleaning up temporary files..."
