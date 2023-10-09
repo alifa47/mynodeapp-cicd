@@ -7,7 +7,7 @@ run_unit_test:
   stage: test
   before_script:
     - echo "Preparing test data..."
-    - chmod +x prepare-tests.sh
+    - chmod +x prepare-test.sh
     - ./prepare-test.sh
   script:
     - echo "Running unit tests..."
