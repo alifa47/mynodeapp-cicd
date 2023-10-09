@@ -23,7 +23,7 @@ run_lint_test:
 
 build_image:
   stage: build
-  scripts:
+  script:
     - echo "Building the docker image"
     - echo "Tagging the docker image"
 
