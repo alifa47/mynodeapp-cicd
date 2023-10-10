@@ -43,6 +43,6 @@ push_image:
 deploy_image:
   only:
     - main
-    stage: deploy
-    script:
+  stage: deploy
+  script:
       - echo "Deploying new docker image to dev server..."
