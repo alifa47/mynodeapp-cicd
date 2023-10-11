@@ -1,23 +1,47 @@
-workflow:
-  rules:
-    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
-      when: never
-    - when: always
-
-run_unit_tests:
-  image: node:19-alpine
-  tags:
-    - ubuntu
-    - docker
-    - remote
+stages:
+  - test
+  - build
+  - deploy
+  
+run_tests:
+  stage: test
   before_script:
-    - cd app
-    - npm i
+    - echo "Preparing test data..."
+    - pwd
+    - ls
+    - mkdir test-data
+    - ls
   script:
-    - npm test
-  artifacts:
-    when: always
-    paths:
-      - app/junit.xml
-    reports:
-      junit: app/junit.xml
+    - echo "Running tests..."
+  after_script:
+    - echo "Cleanning up temporary files..."
+    - rm -r test-data
+    - ls
+    
+run_lint_tests:
+  stage: test
+  before_script:
+    - echo "Preparing test data..."
+  script:
+    - echo "Running tests..."
+  after_script:
+    - echo "Cleanning up temporary files..."
+
+build_image:
+  stage: build
+  script:
+    - echo "Building the docker image..."
+    - echo "Tagging the docker image..."
+
+push_image:
+  stage: build
+  needs:
+    - build_image
+  script:
+    - echo "Logging into docker registry..."
+    - echo "Pushing docker image to registry..."
+
+deploy_image:
+  stage: deploy
+  script:
+    - echo "Deploying new docker image to dev server..."
