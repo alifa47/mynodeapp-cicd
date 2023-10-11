@@ -5,7 +5,8 @@ workflow:
     - when: always
 
 run_unit_tests:
-  image: node:20-alpine3.17
+#  image: node:20-alpine3.17
+  image: node:17-alpine3.14
   tags:
     - docker
     - remote
