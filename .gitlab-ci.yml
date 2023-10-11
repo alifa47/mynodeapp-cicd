@@ -10,7 +10,6 @@ run_unit_tests:
     - docker
     - webgram
     - remote
-  stage: test
   before_script:
     - cd app
     - npm install
