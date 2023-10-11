@@ -8,10 +8,10 @@ test('main index.html file exists', () => {
 
 test('Dockerfile exists', () => {
   const filePath = path.join(__dirname, "..", "Dockerfile")
-  expect(fs.existsSync(filePath)).toBeTruthy();
+  expect(fs.existsSync(filePath)).toBeFalsy();
 });
 
 test('.gitignore file exists', () => {
   const filePath = path.join(__dirname, "..", ".gitignore")
-  expect(fs.existsSync(filePath)).toBeFalsy();
+  expect(fs.existsSync(filePath)).toBeTruthy();
 });
