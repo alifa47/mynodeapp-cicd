@@ -16,8 +16,9 @@ variables:
   image_tag: v1.0
 
 run_unit_tests:
+  image: node:17-alpine3.14
   tags:
-    - dev
+    - docker
     - webgram
     - remote
   stage: test
@@ -31,7 +32,7 @@ run_unit_tests:
     
 run_lint_tests:
   tags:
-    - dev
+    - docker
     - webgram
     - remote
   stage: test
@@ -44,7 +45,7 @@ run_lint_tests:
 
 build_image:
   tags:
-    - dev
+    - docker
     - webgram
     - remote
   only:
@@ -56,7 +57,7 @@ build_image:
 
 push_image:
   tags:
-    - dev
+    - docker
     - webgram
     - remote
   only:
@@ -70,7 +71,7 @@ push_image:
 
 deploy_image:
   tags:
-    - dev
+    - docker
     - webgram
     - remote
   only:
