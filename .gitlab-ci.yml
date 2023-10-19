@@ -1,4 +1,4 @@
-image : 20-alpine3.17
+image : 20.8-alpine3.17
 
 workflow:
   rules:
