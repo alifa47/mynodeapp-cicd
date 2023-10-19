@@ -58,4 +58,5 @@ deploy_image:
     - main
   stage: deploy
   script: 
-    - echo "Deploying docker image to dev server..."
+    - echo "Deploying docker image to dev server... to $MICRO_SERVICES     using The Following Configration File $PROPERTIES_FILE"
+    - cat $PROPERTIES_FILE
