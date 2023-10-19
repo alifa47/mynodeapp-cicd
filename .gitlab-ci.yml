@@ -17,11 +17,13 @@ run_unit_tests:
   stage: test
   before_script:
     - echo "Preparing test data..."
+    - npm --version
+    
     - chmod +x ./prepare-tests.sh
     - ./prepare-tests.sh
-
   script:
     - echo "Running unit tests..."
+    - node --version
     - echo "$MICRO_SERVICES"
   after_script:
     - echo "Cleaning up temporary files..."
