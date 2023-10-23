@@ -7,9 +7,8 @@ run_tests:
   stage: test
   before_script:
    - echo "preping tests data.."
-   - pwd
-   - ls
-   - mkdir test-data
+   - chmod +x script-file.sh
+   - ./script-file.sh
   script:
     - echo "Running tests....."
   after_script:
