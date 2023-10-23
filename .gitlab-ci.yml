@@ -7,15 +7,11 @@ run_tests:
   stage: test
   before_script:
    - echo "preping tests data.."
-   - chmod +x script-file.sh
-   - ./script-file.sh
   script:
     - echo "Running tests....."
   after_script:
     - echo " Cleaning up.."
-    - rm -r test-data
-    - ls
-
+    
 run_lint_tests:
   stage: test
   before_script:
