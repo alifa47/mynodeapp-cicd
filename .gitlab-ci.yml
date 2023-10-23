@@ -8,7 +8,7 @@ run_tests:
 
 build image:
     script:
-        - echo "Building the docker image..."
+        - mistir "Building the docker image..."
         - echo "Tagging the docker image..."
 
 push_image:
