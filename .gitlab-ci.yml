@@ -7,7 +7,7 @@ run_tests:
     - echo " Cleaning up.."
 build-image:
   script:
-    - wrong-command "Building docker image.."
+    - echo "Building docker image.."
     - echo " Tagging image.."
 
 push_image:
