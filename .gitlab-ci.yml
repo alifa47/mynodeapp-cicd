@@ -21,7 +21,7 @@ run_lint_tests:
     after_script:
         - echo "Cleaning up temporary files..."
 
-build image:
+build_image:
     stage: build
     script:
         - mistir "Building the docker image..."
