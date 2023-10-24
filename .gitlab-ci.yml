@@ -1,3 +1,9 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH !="main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+      when: never
+    - when: always
+
 stages:
   - test
   - build
@@ -11,7 +17,7 @@ run_tests:
     - echo "Running tests....."
   after_script:
     - echo " Cleaning up.."
-    
+
 run_lint_tests:
   stage: test
   before_script:
