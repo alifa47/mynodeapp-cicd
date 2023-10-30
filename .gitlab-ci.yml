@@ -1,6 +1,6 @@
 workflow:
     rules:
-        - if: $CI_COMMIT_BRANCH	!= "main"  # if branch is not main
+        - if: $CI_COMMIT_BRANCH	!= "main" && $CI_PIPELINE_SOURCE != "merge_request_event"  # if branch is not main
           when: never
         - when: always
 
