@@ -3,5 +3,15 @@ run_tasks:
     - echo "preparing test data"
   script:
     - echo "runninng tests..."
-  after_scrpt:
+  after_script:
     - echo "cleaning up after run tasks"
+
+build_image:
+  script:
+    - echo "building docker image..."
+    - echo "tagging docker image..."
+    
+push_image:
+  script: 
+    - echo "logging into docker registry.."
+    - echo "pushing docker image..."
