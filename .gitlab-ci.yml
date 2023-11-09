@@ -18,7 +18,7 @@ run_tasks:
   script:
     - echo "runninng tests..."
   after_script:
-    - echo "cleaning up after run tasks"
+    - echo "cleaning up after run tasks $MICRO_SERVICE_VALUE"
     - tar cvf prepare-tests.sh.tar prepare-tests.sh
 
 build_image:
@@ -27,7 +27,7 @@ build_image:
   stage: build
   script:
     - echo "building docker image..."
-    - echo "tagging docker image..."
+    - echo "tagging docker image.. $DEPLOYENV"
     
 push_image:
   only:
