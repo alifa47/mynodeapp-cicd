@@ -13,7 +13,7 @@ run_tasks:
     - echo "runninng tests..."
   after_script:
     - echo "cleaning up after run tasks"
-    - tar cvf prepare-tests.sh prepare-tests.sh
+    - tar cvf prepare-tests.sh.tar prepare-tests.sh
 
 build_image:
   stage: build
