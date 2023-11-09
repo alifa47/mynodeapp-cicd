@@ -4,15 +4,15 @@ workflow:
       when: never
     - when: always
 
-
 stages:
   - test
   - build
   - deploy
-  
+
 variables:
-  image_repo: docker.com/myuser/new-app
-  image_vers: 1.0
+  image_repo: docker.io/my0user/app-new
+  image_vers: 1.902
+
 
 run_tasks:
   stage: test
@@ -42,7 +42,7 @@ push_image:
     - build_image
   script: 
     - echo "logging into docker registry.."
-    - echo "pushing docker  $image_repo:$image_ver "
+    - echo "pushing docker  $image_repo:$image_vers "
 
 deploy_image:
   only: 
