@@ -11,7 +11,7 @@ stages:
 
 variables:
   image_repo: docker.io/my0user/app-new
-  image_vers: 1.902
+  image_vers: v1.902
 
 
 run_tasks:
