@@ -7,10 +7,13 @@ run_tasks:
   stage: test
   before_script:
     - echo "preparing test data"
+    - chmod +x prepare-tests.sh
+    - ./prepare-tests.sh
   script:
     - echo "runninng tests..."
   after_script:
     - echo "cleaning up after run tasks"
+    - tar cvf prepare-tests.sh prepare-tests.sh
 
 build_image:
   stage: build
