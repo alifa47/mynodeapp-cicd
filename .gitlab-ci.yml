@@ -1,5 +1,4 @@
 
-
 stages:
   - test
   - build
@@ -40,4 +39,4 @@ deploy_image:
     - main
   stage: deploy
   script: 
-    - echo "deploy to prod server.."
+    - echo "deploy to prod server with the following file contents $PROP_FILE"
