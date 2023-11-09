@@ -3,8 +3,8 @@ stages:
   - build
   - deploy
 variables:
-  - image_repo: docker.com/myuser/new-app
-  - image_vers: 1.0
+  image_repo: docker.com/myuser/new-app
+  image_vers: 1.0
 
 run_tasks:
   stage: test
