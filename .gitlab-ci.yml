@@ -2,6 +2,7 @@ stages:
   - test
   - build
   - deploy
+  
 variables:
   image_repo: docker.com/myuser/new-app
   image_vers: 1.0
