@@ -29,13 +29,15 @@ build_image:
   before_script:
     - echo "Running before script"
   script:
-    - echo "Running script"
+    - wrong-command "Running script"
   after_script:
     - echo "Running after script"
 
 
 push_image:
   stage: build
+  needs:
+    - build_image
   before_script:
     - echo "Running before script"
   script:
