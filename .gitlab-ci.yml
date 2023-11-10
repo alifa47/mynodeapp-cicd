@@ -1,3 +1,9 @@
+stages:
+  - run_tests
+  - build
+  - push
+
+
 run_tests:
   before_script:
     - echo "Running before script"
