@@ -1,0 +1,26 @@
+run_tests:
+  before_script:
+    - echo "Running before script"
+  script:
+    - echo "Running script"
+  after_script:
+    - echo "Running after script"
+
+
+build:
+  before_script:
+    - echo "Running before script"
+  script:
+    - echo "Running script"
+  after_script:
+    - echo "Running after script"
+
+
+push:
+  before_script:
+    - echo "Running before script"
+  script:
+    - echo "Running script"
+  after_script:
+    - echo "Running after script"
+```
