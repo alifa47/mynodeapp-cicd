@@ -6,10 +6,10 @@ run_test:
 
 building_image:
   script: 
-    - echo "Building the docker image in the job called "building_image"
+    - echo "Building the docker image in the job called building_image"
     - echo "Tagging the docker image"
 
 pushing_image:
   script:
-    - echo "Logging into the docker registry in the job called "push_image"
+    - echo "Logging into the docker registry in the job called push_image"
     - echo "Pushing the docker image into the docker registry"
