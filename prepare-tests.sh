@@ -1,5 +1,5 @@
 pwd
 ls
 mkdir "test-data"
-echo "##########################"
+echo 1
 ls
