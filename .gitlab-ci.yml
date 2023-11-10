@@ -33,7 +33,7 @@ build_image:
   before_script:
     - echo "Running before script"
   script:
-    - wrong-command "Running script"
+    - echo "Running script"
   after_script:
     - echo "Running after script"
 
