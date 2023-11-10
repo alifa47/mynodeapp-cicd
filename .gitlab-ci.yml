@@ -1,0 +1,15 @@
+run_test:
+  before_script:
+    - echo "Task need to run before script of this job"
+  script:
+    - echo "Running test in the job called run_test"
+
+building_image:
+  script: 
+    - echo "Building the docker image in the job called "building_image"
+    - echo "Tagging the docker image"
+
+pushing_image:
+  script:
+    - echo "Logging into the docker registry in the job called "push_image"
+    - echo "Pushing the docker image into the docker registry"
