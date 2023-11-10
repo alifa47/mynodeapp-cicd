@@ -23,4 +23,3 @@ push:
     - echo "Running script"
   after_script:
     - echo "Running after script"
-```
