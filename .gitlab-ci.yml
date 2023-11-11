@@ -24,7 +24,7 @@ run_lnit_tests:
 build_image: 
   stage: build
   script:
-    - write "building the docker image..."
+    - echo "building the docker image..."
     - echo "tagging the docker image"
 push_image:
   stage: build
