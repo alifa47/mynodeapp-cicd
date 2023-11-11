@@ -22,10 +22,18 @@ run_lnit_tests:
     - echo "cleaning up temporary files.."
 
 build_image: 
+  stage: build
   script:
     - echo "building the docker image..."
     - echo "tagging the docker image"
 push_image:
+  stage: build
   script:
     - echo "logging into a docker registry..."
     - echo "pushing docker image to registry"
+
+
+deploy_image:
+  stage: deploy
+  script:
+    - echo "deploying into a docker registry..."
