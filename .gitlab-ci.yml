@@ -30,7 +30,7 @@ building_image:
 pushing_image:
   stage: build
   script:
-    - echo "Logging into the docker registry in the job called "push_image"
+    - echo "Logging into the docker registry in the job called push_image"
     - echo "Pushing the docker image into the docker registry"
 
 deplotyment:
