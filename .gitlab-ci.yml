@@ -30,7 +30,7 @@ building_image:
   script:
     - echo "Building the docker image in the job called building_image"
     - echo "Tagging the docker image"
-    - rm  -r test_dir
+    - rm  -rf test_dir
     - ls
 
 pushing_image:
