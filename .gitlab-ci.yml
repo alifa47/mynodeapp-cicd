@@ -40,8 +40,6 @@ pushing_image:
     - echo "Pushing the docker image into the docker registry"
 
 deplotyment:
-  only:
-    - main
   stage:  deploy
   script:
     - echo  "Deploying the pipeline into dev server"
