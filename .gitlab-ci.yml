@@ -22,12 +22,16 @@ run_lint_test:
     - echo "Running lint test in the job called run_lint_test"
 
 building_image:
+  only:
+    - main
   stage: build
   script:
     - echo "Building the docker image in the job called building_image"
     - echo "Tagging the docker image"
 
 pushing_image:
+  only:
+    - main
   stage: build
   needs:
     - building_image
@@ -36,6 +40,8 @@ pushing_image:
     - echo "Pushing the docker image into the docker registry"
 
 deplotyment:
+  only:
+    - main
   stage:  deploy
   script:
     - echo  "Deploying the pipeline into dev server"
