@@ -1,3 +1,9 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH	!= "main" ##The env variable used to check if branch is not main, Dont run. Otherwise run everywhere.
+      when: never
+    - when: always
+
 stages: ##Need to define all stages which we want to have.
   - test
   - build
