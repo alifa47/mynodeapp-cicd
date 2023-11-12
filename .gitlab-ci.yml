@@ -7,7 +7,7 @@ run_unit_tests:
   stage: test
   before_script:
     - echo "preparing test data..."
-    - pwd
+    - ./prepare-tests.sh
   script:
     - echo "running unit tests..."
   after_script:
