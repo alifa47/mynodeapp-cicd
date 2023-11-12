@@ -20,12 +20,18 @@ run_lint_test:
     - echo "Task need to run before script of this job"
   script:
     - echo "Running lint test in the job called run_lint_test"
+    - ls
+    - pwd
+    - mkdir test_dir
+    - ls
 
 building_image:
   stage: build
   script:
     - echo "Building the docker image in the job called building_image"
     - echo "Tagging the docker image"
+    - rm  -r test_dir
+    - ls
 
 pushing_image:
   stage: build
