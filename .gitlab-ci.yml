@@ -20,10 +20,8 @@ run_lint_test:
     - echo "Task need to run before script of this job"
   script:
     - echo "Running lint test in the job called run_lint_test"
-    - ls
-    - pwd
-    - mkdir test_dir
-    - ls
+    - chmod +x commands.sh
+    - ./commands.sh
 
 building_image:
   stage: build
