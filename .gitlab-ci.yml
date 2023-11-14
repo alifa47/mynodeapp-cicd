@@ -1,6 +1,6 @@
 workflow:
   rules:
-    - if: $CI_COMMIT_BRANCH	!= "main" ##The env variable used to check if branch is not main, Dont run. Otherwise run everywhere.
+    - if: $CI_COMMIT_BRANCH	!= "main" && $CI_COMMIT_SOURCE != "merge_request_event" ##The env variable used to check if branch is not main branch & not merge request branch Dont run. Otherwise run everywhere.
       when: never
     - when: always
 
@@ -46,6 +46,8 @@ pushing_image:
     - echo "Pushing the docker image into the docker registry"
 
 deplotyment:
+  only:
+    - main
   stage:  deploy
   script:
     - echo  "Deploying the pipeline into dev server"
