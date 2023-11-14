@@ -1,0 +1,53 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH	!= "main" && $CI_COMMIT_SOURCE != "merge_request_event" ##The env variable used to check if branch is not main branch & not merge request branch Dont run. Otherwise run everywhere.
+      when: never
+    - when: always
+
+stages: ##Need to define all stages which we want to have.
+  - test
+  - build
+  - deploy  
+
+run_unit_test:
+  stage: test
+  script:
+  - echo "Running unit test"
+  before_script:
+    - echo "Task need to run before script of this job"
+  script:
+    - echo "Running test in the job called run_test"
+
+run_lint_test:
+  stage: test
+  script:
+  - echo "Running lintt test"
+  before_script:
+    - echo "Task need to run before script of this job"
+  script:
+    - echo "Running lint test in the job called run_lint_test"
+
+building_image:
+  only:
+    - main
+  stage: build
+  script:
+    - echo "Building the docker image in the job called building_image"
+    - echo "Tagging the docker image"
+
+pushing_image:
+  only:
+    - main
+  stage: build
+  needs:
+    - building_image
+  script:
+    - echo "Logging into the docker registry in the job called push_image"
+    - echo "Pushing the docker image into the docker registry"
+
+deplotyment:
+  only:
+    - main
+  stage:  deploy
+  script:
+    - echo  "Deploying the pipeline into dev server"
