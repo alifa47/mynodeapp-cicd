@@ -36,12 +36,20 @@ run_tasks:
 build_image:
   only:
     - main
+  tags:
+    - ec2
+    - remote
+    - aws
   stage: build
   script:
     - echo "building docker image... $image_repo:$image_vers "
     - echo "tagging docker image.. $DEPLOYENV"
     
 push_image:
+  tags:
+    - ec2
+    - remote
+    - aws
   only:
     - main
   stage: build
@@ -52,6 +60,10 @@ push_image:
     - echo "pushing docker  $image_repo:$image_vers "
 
 deploy_image:
+  tags:
+    - ec2
+    - remote
+    - aws
   only: 
     - main
   stage: deploy
