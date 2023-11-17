@@ -17,10 +17,11 @@ variables:
 
 
 run_tasks:
+  image: node:17-alpine3.14
   tags:
     - ec2
     - remote
-    - aws
+    - docker
   stage: test
   before_script:
     - echo "preparing test data"
@@ -39,7 +40,7 @@ build_image:
   tags:
     - ec2
     - remote
-    - aws
+    - shell
   stage: build
   script:
     - echo "building docker image... $image_repo:$image_vers "
