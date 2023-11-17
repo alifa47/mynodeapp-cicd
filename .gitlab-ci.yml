@@ -50,7 +50,7 @@ push_image:
   tags:
     - ec2
     - remote
-    - aws
+    - shell
   only:
     - main
   stage: build
@@ -64,7 +64,7 @@ deploy_image:
   tags:
     - ec2
     - remote
-    - aws
+    - shell
   only: 
     - main
   stage: deploy
