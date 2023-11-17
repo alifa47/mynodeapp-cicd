@@ -17,6 +17,10 @@ variables:
 
 
 run_tasks:
+  tags:
+    - ec2
+    - remote
+    - aws
   stage: test
   before_script:
     - echo "preparing test data"
