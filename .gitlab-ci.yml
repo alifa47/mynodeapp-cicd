@@ -1,4 +1,4 @@
-image: node:17-alpine
+image: ubuntu:22.04
 
 workflow:
   rules:
