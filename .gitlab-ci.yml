@@ -1,9 +1,9 @@
 run_tests:
-  before script: #Commands that should run before script command
+  before_script: #Commands that should run before script command
     - echo "Preparing test data..." 
   script:
     - echo "Running test..."
-  after script: #Define commands that run after each job, including failed jobs.
+  after_script: #Define commands that run after each job, including failed jobs.
     - echo "Cleaning up temporary files..." 
 
 build_image:
