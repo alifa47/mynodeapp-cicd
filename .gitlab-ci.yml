@@ -1,0 +1,17 @@
+run_test: #jobs
+ before_script:
+  - echo "Preparing test data..."
+ script:   #attributes of jobs
+  - echo "Running tests..." #list of commands
+
+ after_script:
+    - echo "Cleaning up temporary files..."
+build_image:
+ script:
+  - echo "Building the docker image..."
+  - echo "Tagging the docker image"
+
+push_image:
+ script:
+  - echo "Logging into docker registry..."
+  - ehoc "Pushing docker image to registry..."
