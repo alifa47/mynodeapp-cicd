@@ -1,8 +1,8 @@
-run_test: #jobs
+run_test:
  before_script:
   - echo "Preparing test data..."
- script:   #attributes of jobs
-  - echo "Running tests..." #list of commands
+ script:
+  - echo "Running tests..."
 
  after_script:
     - echo "Cleaning up temporary files..."
