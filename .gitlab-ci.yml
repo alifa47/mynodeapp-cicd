@@ -31,10 +31,10 @@ push_image:
   stage: build
   script:
    - echo "Logging into docker registry..."
-   - ehoc "Pushing docker image to registry..."
+   - echo "Pushing docker image to registry..."
 
 deploy_image:
   stage: deploy
   script:
-    - echo "Deploying new docker image to dev server..."
+   - echo "Deploying new docker image to dev server..."
 
