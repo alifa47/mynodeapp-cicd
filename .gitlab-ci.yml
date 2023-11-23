@@ -13,7 +13,7 @@ run_unit_tests:
    - echo "Running tests..."
   after_script:
    - echo "Cleaning up temporary files..."
-   - rm -r test-data
+   - rm -r prepare-tests.sh
    - ls
 
 run_lint_tests:
