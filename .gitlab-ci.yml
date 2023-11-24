@@ -1,73 +1,16 @@
-image: node
-
-workflow:
-  rules:
-    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"      
-      when: never
-    - when: always
-
-stages:
-  - test
-  - build
-  - deploy
-
-variables:
-  image_repo: docker.io/my0user/app-new
-  image_vers: v1.902
-
-
-run_tasks:
+run_unit_tests:
   image: node:17-alpine3.14
   tags:
     - ec2
-    - remote
     - docker
-  stage: test
+    - remote
   before_script:
-    - echo "preparing test data"
-    - chmod +x prepare-tests.sh
-    - ./prepare-tests.sh
-    - npm version
+    - cd app
+    - npm install
   script:
-    - echo "runninng tests..."
-  after_script:
-    - echo "cleaning up after run tasks $MICRO_SERVICE_VALUE"
-    - tar cvf prepare-tests.sh.tar prepare-tests.sh
-
-build_image:
-  only:
-    - main
-  tags:
-    - ec2
-    - remote
-    - shell
-  stage: build
-  script:
-    - echo "building docker image... $image_repo:$image_vers "
-    - echo "tagging docker image.. $DEPLOYENV"
-    
-push_image:
-  tags:
-    - ec2
-    - remote
-    - shell
-  only:
-    - main
-  stage: build
-  needs: 
-    - build_image
-  script: 
-    - echo "logging into docker registry.."
-    - echo "pushing docker  $image_repo:$image_vers "
-
-deploy_image:
-  tags:
-    - ec2
-    - remote
-    - shell
-  only: 
-    - main
-  stage: deploy
-  script: 
-    - echo "deploy to prod server with the following file contents $PROP_FILE"
-    - cat $PROP_FILE
+    - npm run test
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - app/junit.xml
