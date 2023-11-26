@@ -7,8 +7,8 @@ run_unit_tests:
   stage: test
   before_script: #Commands that should run before script command
     - echo "Preparing unit test data..." 
-    - pwd
-    - ls
+    - chmod +x ./prepare-tests.sh #Granting permission to execute this script
+    - ./prepare-tests.sh #The script execution itself 
   script:
     - echo "Running unit test..."
   after_script: #Define commands that run after each job, including failed jobs.
