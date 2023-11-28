@@ -23,7 +23,7 @@ run_lint_tests:
 build_image:
     stage: build
     script:
-        - wawaecho "Building docker image..."
+        - echo "Building docker image..."
         - echo "Taggin docker image..."
 
 push_image:
