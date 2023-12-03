@@ -29,6 +29,8 @@ build:
 
 push_image:
  stage: build
+ needs:
+    - build_image
  script:
     - echo "Pushing the application..."
 
