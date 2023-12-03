@@ -1,0 +1,16 @@
+run_test:
+ before_script:
+  - echo "Preparing test data..."
+ script:
+    - echo "Testing the application..."
+ after_script:
+    - echo "Cleaning up temporary files..."
+
+build:
+ script:
+    - echo "Building the application..."
+
+
+push_image:
+ script:
+    - echo "Pushing the application..."
