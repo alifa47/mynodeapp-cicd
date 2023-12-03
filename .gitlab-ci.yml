@@ -1,0 +1,52 @@
+workflow:
+   rules:
+      - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+        when: never
+      - when: always
+
+stages:
+  - test
+  - build
+  - deploy
+
+run_test:
+ stage: test
+ before_script:
+  - echo "Preparing test data..."
+ script:
+    - echo "Testing the application..."
+ after_script:
+    - echo "Cleaning up temporary files..."
+
+run_lint_test:
+ stage: test
+ before_script:
+  - echo "Preparing test data..."
+ script:
+    - echo "running linting tests..."
+ after_script:
+    - echo "Cleaning up temporary files..."
+
+build:
+ only:
+    - main
+ stage: build
+ script:
+    - echo "Building the application..."
+
+
+push_image:
+ only:
+    - main
+ stage: build
+ needs:
+    - build
+ script:
+    - echo "Pushing the application..."
+
+deploy_image:
+ only:
+    - main
+ stage: deploy
+ script:
+    - echo "Deploying the application..."
