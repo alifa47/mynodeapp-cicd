@@ -1,4 +1,10 @@
+stages:
+  - test
+  - build
+  - deploy
+
 run_test:
+ stage: test
  before_script:
   - echo "Preparing test data..."
  script:
@@ -6,11 +12,27 @@ run_test:
  after_script:
     - echo "Cleaning up temporary files..."
 
+run_lint_test:
+ stage: test
+ before_script:
+  - echo "Preparing test data..."
+ script:
+    - echo "running linting tests..."
+ after_script:
+    - echo "Cleaning up temporary files..."
+
 build:
+ stage: build
  script:
     - echo "Building the application..."
 
 
 push_image:
+ stage: build
  script:
     - echo "Pushing the application..."
+
+deploy_image:
+ stage: deploy
+ script:
+    - echo "Deploying the application..."
