@@ -22,6 +22,7 @@ run_unit_tests:
     - echo "Running unit tests for micro service $MICRO_SERVICE_NAME ..."
   after_script:
     - echo "Cleaning up temporary files..."
+    - npm version
 
 run_lint_tests:
   stage: test
