@@ -1,6 +1,6 @@
 workflow:
   rules:
-    - if: $CI_COMMIT_BRANCH != main #workflow rule condition that describes that if this commit isn't executed from main so the pipeline won't run. 
+    - if: $CI_COMMIT_BRANCH != main #workflow rule condition that describes that if this commit isn't executed from main so the pipeline won't run.# 
       when: never
     - when: always
 
