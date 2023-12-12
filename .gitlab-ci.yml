@@ -25,9 +25,20 @@ build_image:
   stage: build
   script:
     - echo "Building the docker image..."
-    - echo "Tagging the docker image..."
+    - echo "Tagging the docker image..." 
 
 push_image:
-  stage: deploy
+  stage: build
+  needs:
+    - build_image
+  before_script:
+    - echo "Logging into docker registry"
   script:
     - echo "Logging into docker image to dev server..."
+  after_script:
+    -echo "Logging out of docker registry"
+ 
+deploy_image:
+  stage: deploy
+  script:
+    - echo "Deploying the docker image to dev server..."
