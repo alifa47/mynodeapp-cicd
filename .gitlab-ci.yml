@@ -25,7 +25,7 @@ run_unit_tests:
   after_script:
     - echo "Cleaning up temporary files..."
     - date
-    - java version
+    - java --version
     - hostnamectl
     - npm version
     
