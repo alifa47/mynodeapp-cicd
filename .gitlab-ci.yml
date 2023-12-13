@@ -1,4 +1,4 @@
-image: node:17-alpine
+image: alpine:3.15.1
 
 workflow:
   rules:
@@ -15,6 +15,8 @@ variables:
   image_tag: v1.0
 
 run_unit_tests:
+  tags: 
+    - local
   stage: test
   before_script:
   - echo "Preparing test data..."
@@ -25,6 +27,8 @@ run_unit_tests:
     - npm version
 
 run_lint_tests:
+  tags: 
+    - local
   stage: test
   before_script:
   - echo "Preparing test data..."
@@ -34,6 +38,8 @@ run_lint_tests:
     echo "Cleaning up temporary files..."
 
 build_image:
+  tags: 
+    - local
   only:
     - main
   stage: build
@@ -42,6 +48,8 @@ build_image:
     - echo "Tagging the docker image $image_repository:$image_tag"
 
 push_image:
+  tags: 
+    - local
   only:
    - main
   stage: build
@@ -52,6 +60,8 @@ push_image:
     - echo "Pushing docker image $image_repository:$image_tag to registry"
     
 deploy_image:
+  tags: 
+    - local
   only:
    - main
   stage: deploy
