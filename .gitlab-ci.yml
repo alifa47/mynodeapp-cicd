@@ -24,9 +24,6 @@ run_unit_tests:
     - echo "Running unit tests for micro service $MICRO_SERVICE_NAME ..."
   after_script:
     - echo "Cleaning up temporary files..."
-    - date
-    - java --version
-    - hostnamectl
     - npm version
     
 
