@@ -52,4 +52,4 @@ deploy_image:
     - main
   stage: deploy
   script:
-    - echo "deploying image docker to $DEPLOYMENT_ENVIRMENT ..."
+    - echo "deploying image docker to $DEPLOYMENT_ENVIRNMENT ..."
