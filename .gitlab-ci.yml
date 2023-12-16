@@ -42,9 +42,8 @@ run_lent_tests:
 
 build_image:
   tags:
-    - ec2
-    - aws
-    - remote
+    - ubuntu
+    - local
   only:
     - main
   stage: build
@@ -54,9 +53,8 @@ build_image:
 
 push_image:
   tags:
-    - ec2
-    - aws
-    - remote
+    - ubuntu
+    - local
   only:
     - main
   stage: build
@@ -68,9 +66,8 @@ push_image:
 
 deploy_image:
   tags:
-    - ec2
-    - aws
-    - remote
+    - ubuntu
+    - local
   only:
     - main
   stage: deploy
