@@ -13,7 +13,7 @@ stages:
 run_unit_tests:
   tags:
     - ec2
-    - aws
+    - docker
     - remote
 
   stage: test
@@ -28,6 +28,7 @@ run_unit_tests:
 
 
 run_lent_tests:
+  image: node:17-apline3.14
   tags:
     - ec2
     - aws
