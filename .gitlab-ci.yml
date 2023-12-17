@@ -11,7 +11,7 @@ stages:
   - deploy
 
 run_unit_tests:
-  image: node:17-apline3.14
+  image: node:20-alpine3.19
   tags:
     - ec2
     - docker
