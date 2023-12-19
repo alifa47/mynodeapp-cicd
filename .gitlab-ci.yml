@@ -5,3 +5,11 @@ run_tests:
     - echo "sivalakshmi"
   after_script:
     - echo "dasireddy"
+
+build_tests:
+  before_script:
+    - echo "pasala"
+  script:
+    - echo "sivalakshmi"
+  after_script:
+    - echo "dasireddy"
