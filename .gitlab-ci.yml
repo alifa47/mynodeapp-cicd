@@ -2,6 +2,6 @@ run_tests:
   before_script:
     - echo "pasala"
   script:
-    - echo "sivalakshmi
+    - echo "sivalakshmi"
   after_script:
     - echo "dasireddy"
