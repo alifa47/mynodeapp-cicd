@@ -33,7 +33,7 @@ build_tests:
 build_tests1:
   stage: build
   needs:
-    - build_tests:
+    - build_tests
   before_script:
     - echo "pasala"
   script:
