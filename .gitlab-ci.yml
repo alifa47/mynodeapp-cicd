@@ -32,6 +32,8 @@ build_tests:
 
 build_tests1:
   stage: build
+  only:
+    - main
   needs:
     - build_tests
   before_script:
