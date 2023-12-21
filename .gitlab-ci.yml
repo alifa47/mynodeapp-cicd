@@ -32,6 +32,7 @@ run_unit_tests:
 run_lint_tests:
   tags: 
     - local
+    - shell
   stage: test
   before_script:
   - echo "Preparing test data..."
