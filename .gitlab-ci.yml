@@ -8,7 +8,7 @@ workflow:
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
   IMAGE_TAG: "1.1"
-  DEV_SERVER_HOST: 13.49.228.227
+  DEV_SERVER_HOST: 16.171.182.56
 
 stages:
   - test
