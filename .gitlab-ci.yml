@@ -51,8 +51,6 @@ deploy_to_dev:
       ssh -o StrictHostKeyChecking=no -i "$SSH_PRIVATE_KEY" ubuntu@$DEV_SERVER_HOST "
       # Se connecter à Docker Registry
       docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
-      # Arrêter et supprimer l'ancien conteneur (remplacer 'mon-conteneur' par le nom réel de votre conteneur)
-      docker stop altados || true &&
-      docker rm altados || true &&
+
       # Exécuter un nouveau conteneur avec la nouvelle image
-      docker run -d -p 3000:3000 --name altados $IMAGE_NAME:$IMAGE_TAG"
+      docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG"
