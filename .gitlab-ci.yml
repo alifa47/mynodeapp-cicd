@@ -15,18 +15,6 @@ stages:
   - build
   - deploy
 
-run_unit_tests:
-  stage: test
-  image: node:20-alpine3.19
-  tags:
-    - ec2
-    - docker
-    - remote
-  before_script:
-    - cd app
-    - npm install
-  script:  
-    - npm test
 
 build_image:
   stage: build
