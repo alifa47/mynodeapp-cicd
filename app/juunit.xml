@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="3" failures="0" errors="0" time="0.983">
+  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2023-12-17T10:16:54" time="0.425" tests="3">
+    <testcase classname=" main index.html file exists" name=" main index.html file exists" time="0.003">
+    </testcase>
+    <testcase classname=" Dockerfile exists" name=" Dockerfile exists" time="0.001">
+    </testcase>
+    <testcase classname=" .gitignore file exists" name=" .gitignore file exists" time="0">
+    </testcase>
+  </testsuite>
+</testsuites>

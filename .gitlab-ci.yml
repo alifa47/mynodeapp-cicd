@@ -30,9 +30,9 @@ run_unit_tests:
   artifacts:
     when: always
     paths:
-      - app/junit.xml
+      - app/juunit.xml
     reports:
-      junit: app/junit.xml
+      junit: app/juunit.xml
 
 build_image:
   stage: build
