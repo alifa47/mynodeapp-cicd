@@ -27,12 +27,6 @@ run_unit_tests:
     - npm install
   script:  
     - npm test
-  artifacts:
-    when: always
-    paths:
-      - app/juunit.xml
-    reports:
-      junit: app/juunit.xml
 
 build_image:
   stage: build
