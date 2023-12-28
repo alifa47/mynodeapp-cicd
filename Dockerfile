@@ -5,12 +5,12 @@ WORKDIR /usr/src/app
 
 COPY ./app/package*.json ./
 RUN npm install
-COPY ./app .
+COPY . .
 
 RUN npm run build
 
-EXPOSE 4321
+EXPOSE 3000
 
-CMD ["npx", "serve", "dist"]
-#CMD ["npm", "start"]
+CMD ["npm", "start"]
+
 
