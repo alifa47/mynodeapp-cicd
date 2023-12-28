@@ -1,0 +1,41 @@
+---
+interface Props {
+  titleText: string;
+  id?: string;
+  isRight?: boolean;
+}
+
+const { titleText, id, isRight = false } = Astro.props;
+---
+
+<div class:list={["title-section", { reverse: isRight }]} id={id}>
+  <div class="title-text">{titleText}</div>
+  <div class="line"></div>
+</div>
+
+<style>
+  .title-section {
+    display: flex;
+    color: var(--caribbean-200);
+    transition: var(--transition);
+    margin-bottom: 4rem;
+
+    &:hover {
+      color: var(--caribbean-100);
+    }
+  }
+
+  .reverse {
+    flex-direction: row-reverse;
+  }
+
+  .title-text {
+    padding: 0 3rem;
+    font-size: 4rem;
+  }
+
+  .line {
+    flex-grow: 1;
+    border-bottom: 1px solid;
+  }
+</style>

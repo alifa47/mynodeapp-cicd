@@ -1,0 +1,50 @@
+---
+import { BsArrowRight } from "react-icons/bs";
+import politique from "../data/politique";
+---
+
+<div class="politique">
+  {
+    politique.map((item) => (
+      <div id={item.id} class="politique-content">
+        <div class="politique-title">{item.title}</div>
+        <p class="politique-text">{item.content}</p>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .politique {
+    margin: 3rem 0;
+  }
+
+  .politique-content {
+    width: 70%;
+    /* border: 1px solid var(--blue-500); */
+    margin: 2rem auto;
+    padding: 1rem 2rem;
+    transition: var(--transition);
+
+    &:hover {
+      background-color: #ffffff18;
+      .politique-title {
+        color: var(--caribbean-100);
+        scale: 1.02;
+      }
+    }
+  }
+
+  .politique-title {
+    color: var(--purple-100);
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    white-space: nowrap;
+    text-align: center;
+    transition: var(--transition);
+  }
+
+  .politique-text {
+    font-size: 1.2rem;
+  }
+</style>

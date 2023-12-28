@@ -1,0 +1,23 @@
+---
+import Hero from "../components/Hero.astro";
+import ContactInfo from "../components/contact/ContactInfo.astro";
+import ContactForm from "../components/contact/ContactForm";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Altados | Contact">
+  <Hero title="Contactez-nous" subtitle="et sécuriser votre avenir numérique" />
+  <div class="contact">
+    <ContactInfo/>
+    <ContactForm/>
+  </div>
+</Layout>
+
+<style>
+ .contact {
+  display: flex;
+  gap: 50px;
+  margin: 4rem 4rem;
+ }
+
+</style>

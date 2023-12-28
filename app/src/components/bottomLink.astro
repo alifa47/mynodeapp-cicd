@@ -1,0 +1,60 @@
+---
+// @ts-nocheck
+
+interface Props {
+  headerText: string;
+  linkText: string;
+  url: string;
+}
+import { BsArrowDownRight } from "react-icons/bs";
+import { motion } from "framer-motion";
+
+const { headerText, linkText, url } = Astro.props;
+---
+
+<div class="bottom-link">
+  <h1>{headerText}</h1>
+  <div class="btn-bottom">
+    <a href={url}>{linkText}</a>
+    <motion.div
+      client:visible
+      animate={{ x: [0, -20, 0], y: [0, -20, 0] }}
+      transition={{
+        duration: 0.5,
+        ease: "linear",
+        repeat: "Infinity",
+      }}
+    >
+      <BsArrowDownRight />
+    </motion.div>
+  </div>
+</div>
+
+<style>
+  .bottom-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin: 4rem 0;
+    h1 {
+      color: var(--text-primary);
+      margin-bottom: 2rem;
+      font-size: 3rem;
+    }
+  }
+  .btn-bottom {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--caribbean-200);
+    transition: var(--transition);
+
+    &:hover {
+      scale: 1.1;
+      color: var(--caribbean-100);
+    }
+  }
+</style>

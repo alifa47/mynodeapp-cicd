@@ -1,0 +1,141 @@
+---
+import { Image } from "astro:assets";
+import { BsQuestionCircle } from "react-icons/bs";
+import { HiOutlineRocketLaunch } from "react-icons/hi2";
+
+import logoWhite from "../assets/logo/logo_altados_white.png";
+import logoBlack from "../assets/logo/logo_altados_black.png";
+import Toggle from "../components/Toggle.tsx";
+
+const theme = Astro.cookies.get("theme")?.value ?? "";
+---
+
+<header class="header">
+  <div class="header-space_between">
+    <div class="logo">
+      <a href="/">
+        <Image
+          src={theme === "eco-theme" ? logoBlack : logoWhite}
+          alt="altados logo"
+          width={180}
+          height={60}
+        />
+      </a>
+    </div>
+
+    <div class="flex">
+      <div class="mode-basse">
+        <span>Mode basse consommation</span>
+        <div class="tooltip">
+          <BsQuestionCircle size={20} style={{ color: "var(--blue-500)" }} />
+          <span class="tooltiptext">
+            <p>
+              Ce site est conçu pour optimiser votre consommation d'énergie, en
+              fonction du niveau de votre batterie, et vous donne également la
+              possibilité de réduire volontairement votre impact.
+            </p>
+            <br />
+            <p>
+              L'activation du mode basse consommation appliquera des
+              restrictions lors du chargement d'images afin de rendre votre
+              navigation plus fluide et plus sobre.
+            </p>
+            <br />
+            <a href="/demarche">COMPRENDRE LA DÉMARCHE.</a>
+          </span>
+        </div>
+      </div>
+      <span> <Toggle isEcoMode={!!theme} client:load /></span>
+      <a href="/contact" class="btn-secondary"> Contactez-nous</a>
+    </div>
+  </div>
+
+  <div class="header-space_between">
+    <nav class="navbar">
+      <a href="/">/Accueil</a>
+      <a href="/expertises">/Nos expertises</a>
+      <a href="/culture">/Notre culture</a>
+      <a href="/blog">/Notre blog</a>
+      <a href="/realisations">/Nos Réalisations</a>
+    </nav>
+    <div class="join">
+      <a href="/rejoignez" class="btn-primary"
+        >Rejoignez-nous ! <HiOutlineRocketLaunch /></a
+      >
+      <button class="btn-primary">FR</button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    margin: 1rem 2rem;
+    border-bottom: 1px solid var(--text-primary);
+  }
+  .header-space_between {
+    margin: 1rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tooltip {
+    position: relative;
+    display: inline-block;
+  }
+
+  .tooltip .tooltiptext {
+    visibility: hidden;
+    width: 400px;
+    background-color: var(--blue-500);
+    color: #fff;
+    padding: 1.5rem;
+
+    /* Position the tooltip */
+    position: absolute;
+    right: 1rem;
+    top: 0.5rem;
+    z-index: 1;
+  }
+
+  .tooltip:hover .tooltiptext {
+    visibility: visible;
+  }
+
+  .logo {
+    margin-left: 2rem;
+  }
+
+  .mode-basse {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 0.3rem 1rem;
+    border-right: 1px solid var(--caribbean-100);
+  }
+
+  .navbar {
+    display: flex;
+    gap: 2.5rem;
+    font-size: 1.5rem;
+
+    a {
+      transition: var(--transition);
+      &:hover {
+        color: var(--caribbean-100);
+      }
+    }
+  }
+
+  .join {
+    width: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+  }
+
+  .flex {
+    gap: 10px;
+  }
+</style>

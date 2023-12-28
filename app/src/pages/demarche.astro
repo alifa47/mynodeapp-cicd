@@ -1,0 +1,102 @@
+---
+import Layout from "../layouts/Layout.astro";
+import demarche from "../data/demarche";
+---
+
+<Layout title="Altados | Notre Demarche">
+  <div class="demarche">
+    <ul class="demarche-list">
+      <h1>Notre site s'engage dans une démarche RSE et environnementale</h1>
+      {
+        demarche.map((item) => (
+          <li class="demarche-link">
+            <a href={`#${item.id}`}>{item.title}</a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="demarche-content">
+      {
+        demarche.map((item) => (
+          <div id={item.id} class="demarche-text">
+            <h1>{item.title}</h1>
+            <p>{item.content}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .demarche {
+    position: relative;
+    display: flex;
+    height: 90vh;
+    gap: 30px;
+    margin: 3rem;
+  }
+
+  .demarche-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 50%;
+
+    h1 {
+      font-size: 4rem;
+      margin-bottom: 4rem;
+    }
+  }
+
+  .demarche-link {
+    margin-bottom: 0.5rem;
+    text-align: center;
+    align-self: flex-start;
+
+    a {
+      display: inline-block;
+      width: 200px;
+      color: var(--purple-100);
+      font-size: 1.5rem;
+      white-space: nowrap;
+      padding: 0.5rem 0;
+      border: 1px solid var(--blue-500);
+      transition: var(--transition);
+
+      &:hover {
+        background-color: #00000052;
+        scale: 1.02;
+      }
+    }
+  }
+
+  .demarche-content {
+    width: 50%;
+    margin: 0 1rem;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .demarche-text {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+
+    h1 {
+      margin-bottom: 3rem;
+      font-size: 3rem;
+    }
+
+    p {
+      font-size: 1.7rem;
+    }
+  }
+</style>

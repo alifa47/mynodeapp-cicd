@@ -1,0 +1,30 @@
+---
+import Hero from "../../components/Hero.astro";
+import Table from "../../components/Table.astro";
+import BottomLink from "../../components/bottomLink.astro";
+import Layout from "../../layouts/Layout.astro";
+import realisation from "../../data/realisation";
+---
+
+<Layout title="Altados | Nos Realisations">
+  <Hero
+    title="Nos réalisations"
+    subtitle="Découvrir l'inspiration à son état pur"
+  />
+  <Table data={realisation} buttonText="Découvrir le projet" page='realisations'/>
+  <BottomLink
+    headerText="UNE QUESTION, UN PROJET ?"
+    linkText="Contactez-nous"
+    url="/contact"
+  />
+</Layout>
+
+<style>
+  h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    margin-bottom: 1em;
+  }
+</style>

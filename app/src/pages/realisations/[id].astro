@@ -1,0 +1,113 @@
+---
+import type { GetStaticPaths } from "astro";
+
+import realisations from "../../data/realisation";
+import Layout from "../../layouts/Layout.astro";
+import BottomLink from "../../components/bottomLink.astro";
+import projectImage from "../../assets/images/project.png";
+import projectImageBlack from "../../assets/images/project_black.png";
+import { Image } from "astro:assets";
+
+export const getStaticPaths = (() => {
+  const paths = realisations.map(({ id }) => ({ params: { id } }));
+
+  return paths;
+}) satisfies GetStaticPaths;
+
+const { id } = Astro.params;
+
+const project = realisations.filter((item) => item.id === id)[0];
+
+const theme = Astro.cookies.get("theme")?.value ?? "";
+---
+
+<Layout title="Altados | Fiche Projet">
+  <div class="project">
+    <div class="header-page">
+      <h1>{project.title}</h1>
+      <Image
+        src={theme === "eco-theme" ? projectImageBlack : projectImage}
+        alt="project Image"
+        width={500}
+        height={300}
+      />
+    </div>
+    <div class="context">
+      <h2>CONTEXT</h2>
+      <p>{project.context}</p>
+    </div>
+
+    <div class="text-box">
+      <h3>prestations</h3>
+      {project.prestations?.map((text) => <p>{text}</p>)}
+    </div>
+
+    <div class="text-box">
+      <h3>technologie</h3>
+      <p>{project.technologie?.map((text) => <p>{text}</p>)}</p>
+      <h4>tags</h4>
+      <p>{project.tags}</p>
+    </div>
+  </div>
+  <BottomLink
+    headerText="UNE QUESTION, UN PROJET ?"
+    linkText="Contactez-nous"
+    url="/contact"
+  />
+</Layout>
+
+<style>
+  .project {
+    margin: 6rem auto;
+    max-width: 70%;
+  }
+
+  .header-page {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+    h1 {
+      text-transform: uppercase;
+      font-size: 2.5rem;
+      font-weight: 500;
+      color: var(--caribbean-100);
+    }
+  }
+
+  .context {
+    max-width: 600px;
+    margin: 3rem 0;
+    h2 {
+      text-transform: uppercase;
+      margin: 2rem 1rem;
+    }
+    p {
+      font-weight: 200;
+    }
+  }
+
+  .text-box {
+    background-color: #ffffff18;
+    padding: 2rem 1rem;
+    margin: 4rem 0;
+    line-height: 30px;
+    border-top: 4px solid var(--caribbean-100);
+
+    h3 {
+      margin: 2rem 1rem;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    h4 {
+      margin: 2rem 1rem;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    p {
+      font-weight: 200;
+      margin-left: 3rem;
+    }
+  }
+</style>

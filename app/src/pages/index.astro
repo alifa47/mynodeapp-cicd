@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import SectionTitle from "../components/SectionTitle.astro";
+import Expertises from "../components/expertises/expertises.astro";
+import Publication from "../components/publication/Publication.astro";
+import Partenaires from "../components/partenaires.astro";
+import Rejoindre from "../components/rejoindre.astro";
+import BottomLink from "../components/bottomLink.astro";
+import Ecoconcu from "../components/Ecoconcu.tsx";
+
+const theme = Astro.cookies.get("theme")?.value ?? "";
+---
+
+<Layout title="Altados | Home">
+  <Hero
+    title="Speed up"
+    subtitle="your digital <strong>transformation</strong> with ALTADOS by niji"
+    content="ALTADOS est votre partenaire de confiance pour <b>la transformation numérique</b>. Notre équipe d'experts met tout en œuvre pour vous accompagner sur le chemin du succès grâce à <b>des solutions adaptées</b> à vos besoins en matière d’outsoursing de <b>conseil digital et recrutement.</b>"
+  >
+    <Ecoconcu isEcoMode={!!theme} client:load />
+  </Hero>
+  <SectionTitle titleText="/Nos Expertises" />
+  <Expertises />
+  <SectionTitle titleText="/Nos publications" isRight />
+  <Publication />
+  <SectionTitle titleText="/Nos Partenaires" />
+  <Partenaires />
+  <SectionTitle titleText="/Nous Rejoindre" isRight />
+  <Rejoindre />
+  <BottomLink
+    headerText="Notre site est écoconçu"
+    linkText="Découvrez notre démarche"
+    url="/demarche"
+  />
+</Layout>
+
+<style>
+  h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    margin-bottom: 1em;
+    color: var(--primary-color);
+  }
+</style>

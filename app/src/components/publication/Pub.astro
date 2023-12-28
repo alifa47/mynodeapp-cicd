@@ -1,0 +1,84 @@
+---
+interface Props {
+  isLarge: boolean;
+}
+
+import { Image } from "astro:assets";
+import { motion } from "framer-motion";
+
+import largePub from "../../assets/images/pub.png";
+import largePubBlack from "../../assets/images/pub_black.png";
+
+const { isLarge } = Astro.props;
+
+const theme = Astro.cookies.get("theme")?.value ?? "";
+---
+
+<motion.div
+  client:visible
+  className="large-pub"
+  initial={{ scale: 0 }}
+  animate={{ scale: 1 }}
+  transition={{ duration: 1.5, ease: "easeInOut" }}
+>
+  <div>
+    <div class="date">30 novembre 2022</div>
+    <h2>Lorem ipsum dolor sit amet.</h2>
+    <p>
+      Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nihil, incidunt
+      quas sunt harum ea consectetur pariatur molestiae repudiandae quidem
+      explicabo?
+    </p>
+    <div class="decouvrir">
+      <a href="#">Découvrir</a>
+    </div>
+  </div>
+
+  {
+    isLarge && (
+      <Image
+        src={theme === "eco-theme" ? largePubBlack : largePub}
+        alt="large Pub"
+        height={420}
+        width={420}
+      />
+    )
+  }
+</motion.div>
+
+<style>
+  .large-pub {
+    display: flex;
+    padding: 1rem;
+
+    &:hover {
+      background-color: #fff;
+      color: var(--blue-900);
+    }
+
+    img {
+      width: 25rem;
+      height: 25rem;
+    }
+  }
+
+  .date {
+    opacity: 0.5;
+  }
+
+  .decouvrir {
+    margin: 2rem 0;
+    a {
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      color: var(--blue-900);
+      border: 1px solid var(--blue-900);
+      transition: var(--transition);
+      &:hover {
+        border: none;
+        color: var(--text-secondary);
+        background-color: var(--caribbean-100);
+      }
+    }
+  }
+</style>
