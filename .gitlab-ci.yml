@@ -1,52 +1,37 @@
-image: node:20-alpine3.19
-workflow:
-  rules:
-    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
-      when: never
-    - when: always
-
-variables:
-  IMAGE_NAME: $CI_REGISTRY_IMAGE
-  IMAGE_TAG: "1.2"
-  DEV_SERVER_HOST: 16.171.182.56
-
 stages:
-  - test
   - build
   - deploy
 
+variables:
+  DEPLOY_SERVER: http://16.171.182.56/
+  DEPLOY_USER: ubuntu
+  DEPLOY_PATH: /var/www/altados
 
-build_image:
+before_script:
+  - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
+  - eval $(ssh-agent -s)
+  - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add - > /dev/null
+  - mkdir -p ~/.ssh
+  - chmod 700 ~/.ssh
+
+build:
   stage: build
-  tags:
-    - ec2
-    - aws
-    - remote
+  image: node:latest
   script:
-    - docker build -t $IMAGE_NAME:$IMAGE_TAG .
+    - npm install
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+  only:
+    - main
 
-push_image:
-  stage: build
-  needs:
-    - build_image
-  tags:
-    - ec2
-    - aws
-    - remote
-  before_script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-  script:
-    - docker push $IMAGE_NAME:$IMAGE_TAG
-
-deploy_to_dev:
+deploy:
   stage: deploy
-  tags:
-    - ec2
-    - aws
-    - remote
   before_script:
-    - chmod 400 "$SSH_PRIVATE_KEY"
+    - 'which rsync || ( apt-get update -y && apt-get install rsync -y )'
   script:
-    - ssh -o StrictHostKeyChecking=no -i "$SSH_PRIVATE_KEY" ubuntu@$DEV_SERVER_HOST "
-       docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
-       docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG"
+    - rsync -av --delete dist/ $DEPLOY_USER@$DEPLOY_SERVER:$DEPLOY_PATH
+    - ssh $DEPLOY_USER@$DEPLOY_SERVER "pm2 restart altados || pm2 start altados"
+  only:
+    - main
