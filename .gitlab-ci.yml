@@ -3,7 +3,7 @@ stages:
   - deploy
 
 variables:
-  DEPLOY_SERVER: http://16.171.182.56/
+  DEPLOY_SERVER: 16.171.182.56
   DEPLOY_USER: ubuntu
   DEPLOY_PATH: /var/www/altados
 
