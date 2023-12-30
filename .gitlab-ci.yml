@@ -3,7 +3,7 @@ run_tests:
     - echo "Prepearing test data"
   script:
     - echo "Running tests..."
-  after_sscript:
+  after_script:
     - echo "Cleaning up temporary files"  
 
 build_image:
