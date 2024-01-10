@@ -11,7 +11,7 @@ build_image:
     - echo "Tagging the docker image"
 
 
-  push_image:
-    script:
-      - echo "Logging into docker registry..."
-      - echo "Pushing docker image to registry..."
+push_image:
+  script:
+    - echo "Logging into docker registry..."
+    - echo "Pushing docker image to registry..."
