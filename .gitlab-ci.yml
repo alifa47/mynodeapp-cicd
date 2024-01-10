@@ -10,7 +10,7 @@ run_unit_tests:
     - echo "Preparing test data..."
     - pwd
     - ls
-    - mkdir test-dat
+    - mkdir test-data
     - ls
   script:
     - echo "Running tests..."
