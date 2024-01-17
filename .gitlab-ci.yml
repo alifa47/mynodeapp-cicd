@@ -22,7 +22,7 @@ run_lint_test:
 build_images:
   stage: build
   script:
-  - wrong  " building the docker images..."
+  - echo  " building the docker images..."
   - echo "tagging the docker images ..."
 
 push_image:
