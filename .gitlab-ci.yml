@@ -5,6 +5,13 @@ stages:
 run_unit_test:
   stage: test
   before_script:
+<<<<<<< HEAD
+=======
+  - pwd
+  - ls
+  - mkdir test-data
+  - ls
+>>>>>>> 5a8a13031bcfcea3b00cb16b2bc967ec86d3bdaf
   - echo "preparing test data...."
   - chmod +x ./prepare-test.sh
   - ./prepare-test.sh
