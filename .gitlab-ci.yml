@@ -22,11 +22,13 @@ run_lint_test:
 build_images:
   stage: build
   script:
-  - echo " building the docker images..."
+  - wrong  " building the docker images..."
   - echo "tagging the docker images ..."
 
 push_image:
   stage: build
+  needs:
+    - build_images
   script:
   - echo "Logging into docker registry "
   - echo " pushing dcker image to refitry"
