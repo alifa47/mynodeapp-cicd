@@ -5,7 +5,7 @@ stages:
 run_unit_test:
   stage: test
   before_script:
-  - pws
+  - pwd
   - ls
   - mkdir test-data
   - ls
