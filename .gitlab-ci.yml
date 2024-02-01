@@ -7,15 +7,12 @@ stages:
 run_unit_test:
   stage: test
   before_script:
-    - chmod +x prepear-test.sh
-    - ./prepear-test.sh
+    - echo "Prepearing test data"
   script:
     - echo "Running unit tests..."
   after_script:
     - echo "Cleaning up temporary files" 
-    - rm -rf test_data
-    - ls     
-
+    
 run_lnit_test:
   stage: test
   before_script:
