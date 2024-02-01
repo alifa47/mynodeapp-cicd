@@ -7,8 +7,8 @@ stages:
 run_unit_test:
   stage: test
   before_script:
-    - chmod +x prepera-test.ah
-    - ./prepera-test.sh
+    - chmod +x prepear-test.ah
+    - ./prepear-test.sh
   script:
     - echo "Running unit tests..."
   after_script:
