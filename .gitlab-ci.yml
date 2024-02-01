@@ -7,15 +7,14 @@ stages:
 run_unit_test:
   stage: test
   before_script:
-    - echo "Prepearing test data"
-    - pwd
-    - ls
-    - mkdir test_data
+    - chmod +x prepera-test.ah
+    - ./prepera-test.sh
   script:
     - echo "Running unit tests..."
   after_script:
     - echo "Cleaning up temporary files" 
-    - rm -rf test_data     
+    - rm -rf test_data
+    - ls     
 
 run_lnit_test:
   stage: test
