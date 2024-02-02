@@ -14,7 +14,9 @@ variables:
 stages:
   - test
   - build
+  - scan
   - deploy
+
 run_unit_tests:
   stage: test
   image: node:20-alpine3.19
@@ -58,11 +60,14 @@ push_image:
     - docker push $CI_REGISTRY_IMAGE/$CI_COMMIT_REF_NAME:$CI_COMMIT_SHA
 
 container_scanning:
+  stage : scan
   variables:
     CS_IMAGE: $CI_REGISTRY_IMAGE/$CI_COMMIT_REF_NAME:$CI_COMMIT_SHA
     
 deploy_to_dev:
   stage: deploy
+  needs: 
+    - container_scanning
   tags:
     - ec2
     - aws
