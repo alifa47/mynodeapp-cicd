@@ -33,10 +33,6 @@ run_unit_tests:
       - app/junit.xml
     reports:
       junit: app/junit.xml
-      
-container_scanning:
-  variables:
-    CS_IMAGE: $CI_REGISTRY_IMAGE/$CI_COMMIT_REF_NAME:$CI_COMMIT_SHA
 
 build_image:
   stage: build
@@ -60,6 +56,11 @@ push_image:
   script:
     - docker push $IMAGE_NAME:latest
     - docker push $CI_REGISTRY_IMAGE/$CI_COMMIT_REF_NAME:$CI_COMMIT_SHA
+
+container_scanning:
+  variables:
+    CS_IMAGE: $CI_REGISTRY_IMAGE/$CI_COMMIT_REF_NAME:$CI_COMMIT_SHA
+    
 deploy_to_dev:
   stage: deploy
   tags:
