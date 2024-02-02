@@ -1,5 +1,3 @@
-
-1.29 KiB
 image: node:20-alpine3.19
 workflow:
   rules:
