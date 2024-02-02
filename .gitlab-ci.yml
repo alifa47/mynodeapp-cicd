@@ -33,14 +33,17 @@ run_unit_tests:
       
 trivy_scan:
   stage: test
-  image: aquasec/trivy:latest
+  image: docker:latest
+  services:
+    - docker:dind
   tags:
     - ec2
     - docker
     - remote
   script:
-    - trivy filesystem --exit-code 1 --no-progress /
+    - docker run --rm aquasec/trivy:latest filesystem --exit-code 1 --no-progress /
   allow_failure: true
+
 
 build_image:
   stage: build
