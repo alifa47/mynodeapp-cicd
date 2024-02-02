@@ -1,17 +1,10 @@
-FROM node:18-alpine
+FROM node:16-alpine
 
 WORKDIR /usr/src/app
 
 COPY ./app/package*.json ./
 RUN npm install
-
-COPY . .
-RUN npm run build
-
-# Install http-server
-RUN npm install -g http-server
+COPY ./app .
 
 EXPOSE 3000
-
-# Serve the content of the dist directory on port 3000
-CMD ["http-server", "dist", "-p 3000"]
+CMD ["npm", "start"]

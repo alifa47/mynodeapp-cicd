@@ -1,0 +1,30 @@
+{
+  "name": "altados",
+  "type": "module",
+  "version": "0.9.2",
+  "browserslist": [
+    "defaults"
+  ],
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro build && astro preview --port 3000 --host 0.0.0.0",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/netlify": "^4.0.1",
+    "@astrojs/react": "^3.0.3",
+    "@emotion/styled": "^11.11.0",
+    "@types/react": "^18.2.28",
+    "@types/react-dom": "^18.2.13",
+    "astro": "^3.2.4",
+    "framer-motion": "^10.16.4",
+    "postcss": "^8.4.31",
+    "postcss-preset-env": "^9.2.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-icons": "^4.11.0",
+    "swiper": "^11.0.3"
+  }
+}

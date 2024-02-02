@@ -1,20 +1,26 @@
-image: node:20-alpine3.19
-workflow:
-  rules:
-    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
-      when: never
-    - when: always
-
-variables:
-  IMAGE_NAME: $CI_REGISTRY_IMAGE
-  IMAGE_TAG: "1.2"
-  DEV_SERVER_HOST: 16.171.182.56
-
 stages:
   - test
   - build
   - deploy
 
+run_unit_tests:
+  stage: test
+  image: node:20-alpine3.19
+  tags:
+    - ec2
+    - docker
+    - remote
+  before_script:
+    - cd app
+    - npm install
+  script:  
+    - npm test
+  artifacts:
+    when: always
+    paths:
+      - app/junit.xml
+    reports:
+      junit: app/junit.xml
 
 build_image:
   stage: build

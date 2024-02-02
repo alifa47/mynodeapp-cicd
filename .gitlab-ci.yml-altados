@@ -1,0 +1,52 @@
+image: node:20-alpine3.19
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+      when: never
+    - when: always
+
+variables:
+  IMAGE_NAME: $CI_REGISTRY_IMAGE
+  IMAGE_TAG: "1.2"
+  DEV_SERVER_HOST: 16.171.182.56
+
+stages:
+  - test
+  - build
+  - deploy
+
+
+build_image:
+  stage: build
+  tags:
+    - ec2
+    - aws
+    - remote
+  script:
+    - docker build -t $IMAGE_NAME:$IMAGE_TAG .
+
+push_image:
+  stage: build
+  needs:
+    - build_image
+  tags:
+    - ec2
+    - aws
+    - remote
+  before_script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - docker push $IMAGE_NAME:$IMAGE_TAG
+
+deploy_to_dev:
+  stage: deploy
+  tags:
+    - ec2
+    - aws
+    - remote
+  before_script:
+    - chmod 400 "$SSH_PRIVATE_KEY"
+  script:
+    - ssh -o StrictHostKeyChecking=no -i "$SSH_PRIVATE_KEY" ubuntu@$DEV_SERVER_HOST "
+       docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+       docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG"
