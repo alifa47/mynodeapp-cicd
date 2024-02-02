@@ -30,6 +30,18 @@ run_unit_tests:
       - app/junit.xml
     reports:
       junit: app/junit.xml
+      
+trivy_scan:
+  stage: test
+  image: aquasec/trivy:latest
+  tags:
+    - ec2
+    - docker
+    - remote
+  script:
+    - trivy filesystem --exit-code 1 --no-progress /
+  allow_failure: true
+
 build_image:
   stage: build
   tags:
