@@ -36,7 +36,7 @@ run_unit_tests:
       
 container_scanning:
   variables:
-    CS_DEFAULT_BRANCH_IMAGE: $CI_REGISTRY_IMAGE/$CI_DEFAULT_BRANCH:$CI_COMMIT_SHA
+    CS_IMAGE: $CI_REGISTRY_IMAGE/$CI_COMMIT_REF_NAME:$CI_COMMIT_SHA
 
 build_image:
   stage: build
@@ -76,5 +76,5 @@ deploy_to_dev:
          docker stop \$CONTAINER_ID &&
          docker rm \$CONTAINER_ID;
        fi &&
-       docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG"
+       docker run -d -p 3000:3000 $IMAGE_NAME:latest"
 
