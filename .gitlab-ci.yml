@@ -8,6 +8,7 @@ variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
   IMAGE_TAG: "1.1"
   DEV_SERVER_HOST: 16.171.27.154
+
 stages:
   - test
   - build
@@ -36,13 +37,12 @@ trivy_scan:
   image: docker:latest
   services:
     - docker:dind
-  tags:
-    - ec2
-    - docker
-    - remote
+  before_script:
+    - docker info
   script:
     - docker run --rm aquasec/trivy:latest filesystem --exit-code 1 --no-progress /
   allow_failure: true
+
 
 
 build_image:
