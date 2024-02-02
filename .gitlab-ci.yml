@@ -1,3 +1,5 @@
+include:
+  - trivy-scan-gitlab-ci.yml
 image: node:20-alpine3.19
 workflow:
   rules:
@@ -32,18 +34,9 @@ run_unit_tests:
     reports:
       junit: app/junit.xml
       
-trivy_scan:
-  stage: test
-  image: docker:latest
-  services:
-    - docker:dind
-  before_script:
-    - docker info
-  script:
-    - docker run --rm aquasec/trivy:latest filesystem --exit-code 1 --no-progress /
-  allow_failure: true
-
-
+container_scanning:
+  variables:
+    CS_DEFAULT_BRANCH_IMAGE: $CI_REGISTRY_IMAGE/$CI_DEFAULT_BRANCH:$CI_COMMIT_SHA
 
 build_image:
   stage: build
