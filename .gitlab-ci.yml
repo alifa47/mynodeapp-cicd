@@ -1,8 +1,19 @@
+
+1.29 KiB
+image: node:20-alpine3.19
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+      when: never
+    - when: always
+variables:
+  IMAGE_NAME: $CI_REGISTRY_IMAGE
+  IMAGE_TAG: "1.1"
+  DEV_SERVER_HOST: 16.171.182.56
 stages:
   - test
   - build
   - deploy
-
 run_unit_tests:
   stage: test
   image: node:20-alpine3.19
@@ -21,7 +32,6 @@ run_unit_tests:
       - app/junit.xml
     reports:
       junit: app/junit.xml
-
 build_image:
   stage: build
   tags:
@@ -30,7 +40,6 @@ build_image:
     - remote
   script:
     - docker build -t $IMAGE_NAME:$IMAGE_TAG .
-
 push_image:
   stage: build
   needs:
@@ -43,7 +52,6 @@ push_image:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
     - docker push $IMAGE_NAME:$IMAGE_TAG
-
 deploy_to_dev:
   stage: deploy
   tags:
