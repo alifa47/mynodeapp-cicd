@@ -16,7 +16,7 @@ build_image:
   stage: build_push
   script:
     - echo "Building the docker image..."
-    - echo "Tagging the docker image..."
+    - somd "Tagging the docker image..."
 
 push_image:
   stage: build_push
