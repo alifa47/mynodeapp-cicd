@@ -7,13 +7,9 @@ stages:
 run_tests:
   stage: test
   before_script:
-    - apt install -y net-tools
     - echo "Preparing test data..."
   script:
     - echo "Running tests..."
-    - pwd
-    - ifconfig
-    - cat /etc/os-release
   after_script:
     - echo "Cleaning up temporary files..."
 
