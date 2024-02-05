@@ -20,6 +20,7 @@ build_image:
 
 push_image:
   stage: build_push
+  needs: [build_image]
   script:
     - echo "Logging into docker registry..."
     - echo "Pushing docker image to registry..."
