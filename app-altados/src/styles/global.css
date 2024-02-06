@@ -1,0 +1,73 @@
+:root {
+  --primary-color: #85f0ff;
+  --primary-color-hover: #1487d3;
+  --primary-color-light: #44cab2;
+  --contrast-text: #fff;
+
+  --backround-color: url('../assets/background/normal.png');
+
+  --transition: all 200ms ease-in-out;
+
+  --text-primary: #fff;
+  --text-secondary: #000;
+  --transparent: transparent;
+
+  --caribbean-100: #06fff0;
+  --caribbean-200: #94ebff;
+  --purple-100: #9fb7f1;
+  --yellow-500: #e1c21b;
+  --blue-500: #007aff;
+  --blue-900: #004080;
+}
+
+.eco-theme {
+  --primary-color: #000;
+  --primary-color-hover: #fff;
+  --primary-color-light: #fff;
+  --contrast-text: #000;
+
+  --backround-color: url('../assets/background/eco_mode.png');
+
+  --text-primary: #000;
+  --text-secondary: #fff;
+  --transparent: #000;
+
+  --caribbean-100: #000;
+  --caribbean-200: #5b5b5b;
+  --purple-100: #000;
+  --yellow-500: #000;
+  --blue-500: #000;
+  --blue-900: #000;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@media only screen and (max-width: 1366px) {
+  html {
+    font-size: 62.5%;
+  }
+}
+
+body {
+  font-family: "Lexend", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background-image: var(--backround-color);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: var(--text-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style-type: none;
+}

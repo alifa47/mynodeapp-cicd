@@ -1,0 +1,103 @@
+---
+import { Image } from "astro:assets";
+import { motion } from "framer-motion";
+
+import Arrow from "../assets/images/arrow.png";
+import ArrowBlack from "../assets/images/arrow_black.png";
+
+interface Props {
+  title: string;
+  subtitle: string;
+  content?: string;
+}
+
+const { title, subtitle, content } = Astro.props;
+
+const theme = Astro.cookies.get("theme")?.value ?? "";
+---
+
+<div class="hero">
+  <motion.div
+    className="title"
+    animate={{ x: [2000, 0] }}
+    transition={{ ease: "easeOut", duration: 0.5, delay: 1 }}
+    client:visible
+  >
+    <motion.div
+      whileHover={{ color: "var(--purple-100)", x: -10, y: -10 }}
+      transition={{ ease: "easeOut", duration: 0.2 }}
+      client:load
+    >
+      {title}
+    </motion.div>
+  </motion.div>
+  <div class="subtitle" set:html={subtitle} />
+  <hr />
+  <div class="content" set:html={content} />
+  <slot />
+  <motion.div
+    className="hero-image"
+    animate={{ x: -100, y: -30 }}
+    transition={{ ease: "easeOut", duration: 0.5, delay: 1 }}
+    client:visible
+  >
+    <Image
+      src={theme === "eco-theme" ? ArrowBlack : Arrow}
+      alt="hero-image"
+      width={600}
+      height={160}
+    />
+  </motion.div>
+</div>
+
+<style>
+  .hero {
+    margin: 4rem 4rem 0 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    p {
+      padding: 1rem;
+      font-size: 1.5rem;
+      font-weight: 200;
+    }
+
+    hr {
+      width: 5rem;
+      color: var(--contrast-text);
+      margin: 1.5rem 0;
+    }
+  }
+
+  .hero-image {
+    margin: 0 3rem 0 0;
+    img {
+      float: right;
+      width: 35rem;
+      height: 10rem;
+    }
+  }
+  .title {
+    text-transform: uppercase;
+    font-size: 7rem;
+    color: var(--caribbean-200);
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 3px;
+  }
+
+  .subtitle {
+    text-transform: uppercase;
+    font-size: 2.5rem;
+    margin-left: 10rem;
+    white-space: nowrap;
+    color: var(--text-primary);
+  }
+
+  .content {
+    margin-top: 2rem;
+    font-weight: 200;
+    font-size: 1.5rem;
+    max-width: 90%;
+  }
+</style>

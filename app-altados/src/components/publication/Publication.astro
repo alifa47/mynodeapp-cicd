@@ -1,0 +1,47 @@
+---
+import LargePub from "./Pub.astro";
+---
+
+<div class="publication">
+  <div class="pub-area-1">
+    <LargePub isLarge />
+    <div class="vertical"/>
+    <LargePub isLarge={false} />
+  </div>
+
+    <hr>
+    <div class="pub-area-2">
+      <LargePub isLarge={false} />
+      <div class="vertical"/>
+      <LargePub isLarge />
+    </div>
+
+  <style>
+    .publication {
+      width: 80%;
+      margin: 2rem auto;
+
+      hr {
+        margin: 2rem 0;
+        color: var(--blue-500);
+      }
+    }
+
+    .vertical {
+      background-color: var(--blue-500);
+      width: 1px;
+      height: 100%;
+    }
+
+    .pub-area-1 {
+      display: grid;
+      grid-template-columns: 2fr 1px 1fr;
+      gap: 4rem;
+    }
+    .pub-area-2 {
+      display: grid;
+      grid-template-columns: 1fr 1px 2fr;
+      gap: 4rem;
+    }
+  </style>
+</div>

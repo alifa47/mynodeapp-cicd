@@ -1,0 +1,58 @@
+---
+import Hero from "../../components/Hero.astro";
+import SectionTitle from "../../components/SectionTitle.astro";
+import Layout from "../../layouts/Layout.astro";
+import Services from '../../components/services.astro'
+import BottomLink from "../../components/bottomLink.astro";
+---
+
+<Layout title="Altados | Nos Expertises">
+  <Hero
+    title="SPÉCIALISTE"
+    subtitle="EN CONSEILS ET SERVICES DU NUMÉRIQUE."
+    content="ALTADOS by niji <b>accompagne</b> la transformation de ses clients depuis <b>la réflexion stratégique</b> jusqu'à <b>l’exécution technologique et opérationnelle,</b> en faisant appel aux expertises de tous ses consultants."
+  >
+    <div class="expertise-buttons">
+      <a href="#services" class="btn-expertise">Services</a>
+      <a href="/expertises/savoir-faire" class="btn-expertise">Savoir-faire</a>
+      <a href="/culture" class="btn-expertise">Découvrir notre culture</a>
+    </div>
+  </Hero>
+  <SectionTitle titleText="/Services" id="services"/>
+  <Services/>
+  <BottomLink headerText="UNE QUESTION, UN PROJET ?" linkText="Contactez-nous" url="/contact"/>
+</Layout>
+
+<style>
+  h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    margin-bottom: 1em;
+  }
+
+  .expertise-buttons {
+    margin: 5rem 2rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+
+  .btn-expertise {
+    text-transform: capitalize;
+    text-align: center;
+    width: 25rem;
+    padding: 1rem 2rem;
+    font-size: 1.5rem;
+    border-radius: 5px;
+    color: var(--caribbean-200);
+    border: 1px solid var(--caribbean-200);
+    transition: var(--transition);
+    &:hover {
+      color: var(--text-secondary);
+      background-color: var(--caribbean-100);
+      scale: 1.05;
+    }
+  }
+</style>

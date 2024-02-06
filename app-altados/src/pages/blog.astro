@@ -1,0 +1,13 @@
+---
+import Hero from "../components/Hero.astro";
+import Layout from "../layouts/Layout.astro";
+import Table from '../components/Table.astro'
+import BottomLink from '../components/bottomLink.astro'
+import blogs from '../data/blogs'
+---
+
+<Layout title="Altados | Notre Blog">
+  <Hero title="Notre blog" subtitle="Découvrir l’actualité de secteur IT" />
+  <Table data={blogs} buttonText="lire l'article" page='blog'/>
+  <BottomLink headerText="UNE QUESTION, UN PROJET ?" linkText="Contactez-nous" url="/contact"/>
+</Layout>

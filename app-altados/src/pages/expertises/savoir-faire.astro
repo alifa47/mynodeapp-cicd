@@ -1,0 +1,144 @@
+---
+import { BsArrowRight } from "react-icons/bs";
+import savoirPlus from "../../data/savoirPlus";
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout title="Altados | Savoir Plus">
+  <div class="savoir-faire">
+    <ul class="savoir-list">
+      {
+        savoirPlus.map((item) => (
+          <li class="skill-link">
+            <>
+              <BsArrowRight />
+              <a href={`#${item.id}`}>{item.title}</a>
+            </>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="savoir-content">
+      {
+        savoirPlus.map((item) => (
+          <div id={item.id} class="skill">
+            <p class="skill-slogo">{item.slogo}</p>
+            <h2>{item.offer}</h2>
+            <div class="skill-container">
+              {item.content.map((skill) => (
+                <div class="skill-content">
+                  <h3>{skill.subtitle}</h3>
+                  <p>{skill.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .savoir-faire {
+    position: relative;
+    display: flex;
+    height: 90vh;
+    gap: 30px;
+    margin: 3rem;
+  }
+
+  .savoir-list {
+    display: flex;
+    margin-left: 3rem;
+    justify-content: center;
+    flex-direction: column;
+    width: 50%;
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.5rem;
+      color: var(--caribbean-200);
+      transition: var(--transition);
+
+      &:hover {
+        font-weight: bold;
+      }
+    }
+  }
+
+  .savoir-content {
+    width: 50%;
+    margin: 0 1rem;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .skill {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    font-size: 1.2rem;
+    margin-bottom: 4rem;
+    h2 {
+      margin: 1rem 0;
+    }
+  }
+
+  .skill-slogo {
+    font-size: 1.5rem;
+    margin: 2rem 0;
+    color: var(--purple-100);
+  }
+
+  .skill-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .skill-content {
+    margin-bottom: 1rem;
+  }
+
+  .active {
+    color: var(--caribbean-100);
+  }
+</style>
+
+<!-- <script type="module">
+  // JavaScript to add "active" class to the current section in the navigation menu
+  document.addEventListener("DOMContentLoaded", function () {
+    var links = document.querySelectorAll(".skill-link a");
+    var sections = document.querySelectorAll(".skill");
+    console.log({ sections });
+
+    window.addEventListener("scroll", function () {
+      var currentSection = "";
+
+      sections.forEach(function (section) {
+        var sectionTop = section.offsetTop;
+        var sectionHeight = section.clientHeight;
+
+        if (scrollY >= sectionTop - sectionHeight / 2) {
+          console.log({ section });
+
+          currentSection = section.getAttribute("id");
+        }
+      });
+
+      links.forEach(function (link) {
+        link.classList.remove("active");
+        if (link.getAttribute("href").substring(1) === currentSection) {
+          link.classList.add("active");
+        }
+      });
+    });
+  });
+</script> -->

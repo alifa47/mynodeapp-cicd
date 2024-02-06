@@ -1,0 +1,36 @@
+---
+import Slider from "./slider.tsx";
+---
+
+<div class="partenaires">
+  <div class="content">
+    <hr />
+    <p>
+      Notre défi est de maximiser la valeur métier et contribuer à la maîtrise
+      du retour sur investissement.
+    </p>
+  </div>
+  <Slider client:visible/>
+</div>
+
+<style>
+  .partenaires {
+    margin: 3rem 2rem;
+  }
+
+  .content {
+    display: flex;
+    margin-bottom: 3rem;
+    p {
+      font-size: 1.5rem;
+      font-weight: 500;
+    }
+    hr {
+      width: 50px;
+      height: 16px;
+      margin-right: 0.5rem;
+      border: none;
+      border-bottom: 1px solid var(--caribbean-200);
+    }
+  }
+</style>

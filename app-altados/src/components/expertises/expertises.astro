@@ -1,0 +1,58 @@
+---
+import {BsArrowRight} from 'react-icons/bs'
+
+import expertises from "../../data/expertises";
+import ExpertiseCard from "./ExpertiseCard.astro";
+---
+
+<div class="expertise">
+  <div class="expertise-cards">
+    {
+      expertises.map((expertise) => (
+        <ExpertiseCard
+          expertiseTitle={expertise.title}
+          expertiseContent={expertise.content}
+        />
+      ))
+    }
+  </div>
+  <div>
+    <a href="" class="savoir-plus"><span>En savoir plus</span><BsArrowRight/></a>
+  </div>
+</div>
+
+<style>
+  .expertise {
+    text-align: center;
+    margin: 2rem;
+  }
+  .expertise-cards {
+    text-align: left;
+    margin-bottom: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+  .savoir-plus {
+    text-transform: capitalize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: fit-content;
+    margin: 3rem auto;
+    padding: 1rem 2rem;
+    font-size: 2rem;
+    font-weight: 200;
+    border-radius: 5px;
+    color: var(--caribbean-200);
+    border: 1px solid var(--caribbean-200);
+    transition: var(--transition);
+
+    &:hover {
+      color: var(--text-secondary);
+      background-color: var(--caribbean-100);
+      scale: 1.1;
+    }
+  }
+</style>

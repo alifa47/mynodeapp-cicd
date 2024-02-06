@@ -1,0 +1,58 @@
+---
+import Hero from "../components/Hero.astro";
+import SectionTitle from "../components/SectionTitle.astro";
+import NotreMission from "../components/NotreMission.astro";
+import NosValeurs from "../components/NosValeurs.astro";
+import PolitiqueRh from "../components/PolitiqueRh.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Altados | Nos Culture">
+  <Hero title="Notre Culture" subtitle="Notre feuille de  route">
+    <div class="culture-buttons">
+      <a href="#mission" class="btn-culture">Mission</a>
+      <a href="#valeurs" class="btn-culture">Valeurs</a>
+      <a href="#politique" class="btn-culture">Politique RH</a>
+    </div>
+  </Hero>
+  <SectionTitle titleText="/Notre mission" id="mission"/>
+  <NotreMission/>
+  <SectionTitle titleText="/Nos valeurs" id="valeurs" isRight/>
+  <NosValeurs/>
+  <SectionTitle titleText="/Notre politique RH" id="politique"/>
+  <PolitiqueRh/>
+</Layout>
+
+<style>
+  h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    margin-bottom: 1em;
+  }
+
+  .culture-buttons {
+    margin: 5rem 2rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+
+  .btn-culture {
+    text-transform: capitalize;
+    text-align: center;
+    width: 25rem;
+    padding: 1rem 2rem;
+    font-size: 1.5rem;
+    border-radius: 5px;
+    color: var(--caribbean-200);
+    border: 1px solid var(--caribbean-200);
+    transition: var(--transition);
+    &:hover {
+      color: var(--text-secondary);
+      background-color: var(--caribbean-100);
+      scale: 1.05;
+    }
+  }
+</style>

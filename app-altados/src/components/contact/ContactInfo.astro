@@ -1,0 +1,91 @@
+---
+import { FaLinkedinIn, FaInstagram, FaFacebook } from "react-icons/fa";
+---
+
+<div class="contact-info">
+  <div class="contact-address">
+    <h3>Contact</h3>
+    <div class="address-card">
+      <h4>Adresse Maroc :</h4>
+      <p>
+        3, Rue Van Zeeland, 7ème étage, Boulevard Abdelmoumen 20360 Casablanca -
+        Maroc
+      </p>
+      <div><b>E-mail :</b> contact@altados.com</div>
+      <div><b>Téléphone :</b> +212 522 26 75 45</div>
+    </div>
+    <div class="address-card">
+      <h4>Adresse France :</h4>
+      <p>58, Boulevard de Reuilly, 75012 Paris – France</p>
+      <div><b>E-mail :</b> contact@altados.com</div>
+      <div><b>Téléphone :</b> +33 1 82 83 35 30</div>
+    </div>
+  </div>
+  <div class="contact-social">
+    <h3>Suivez-nous</h3>
+    <div class="social">
+      <a href="https://www.linkedin.com/company/altados/" target="_blank"
+        ><FaLinkedinIn /></a
+      >
+      <a
+        href="https://www.instagram.com/altados_by_niji?igsh=MWdkdmU3b2NuZjJxNw=="
+        target="_blank"><FaInstagram /></a
+      >
+      <a
+        href="https://www.facebook.com/altadosofficiel?mibextid=9R9pXO"
+        target="_blank"><FaFacebook /></a
+      >
+    </div>
+  </div>
+</div>
+
+<style>
+  .contact-info {
+    width: 40%;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+  }
+
+  .contact-address {
+    h3 {
+      color: var(--caribbean-200);
+      font-size: 2rem;
+    }
+  }
+
+  .address-card {
+    background-color: #ffffff18;
+    width: 90%;
+    font-size: 0.9rem;
+    padding: 1rem;
+    margin: 3rem 0;
+    line-height: 30px;
+    border-top: 4px solid var(--caribbean-100);
+
+    p {
+      font-weight: 700;
+    }
+
+    h4 {
+      color: var(--caribbean-100);
+    }
+  }
+
+  .contact-social {
+    h3 {
+      color: var(--caribbean-200);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+  }
+
+  .social {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+    font-size: 2rem;
+    color: var(--text-primary);
+  }
+</style>

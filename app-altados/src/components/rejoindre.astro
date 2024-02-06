@@ -1,0 +1,108 @@
+---
+import { BsArrowDownRight } from "react-icons/bs";
+import { motion } from "framer-motion";
+---
+
+<div class="rejoindre">
+  <div class="content">
+    <hr />
+    <p>
+      Derriere chaque projet Altados reussi se trouve notre communaute de
+      consultants passionnes et engages, une communaute qui ne cesse de
+      s'agrandir.
+    </p>
+  </div>
+  <motion.div
+    className="btn-link"
+    whileHover={{ scale: 1.1 }}
+    whileTap={{ scale: 0.9 }}
+    client:load
+  >
+    <a href="#">Parcourir nos offres d'emploi</a>
+    <motion.div
+      className="arrow"
+      whileHover={{ x: [0, -20, 0], y: [0, -20, 0] }}
+      client:load
+    >
+      <BsArrowDownRight />
+    </motion.div>
+  </motion.div>
+  <motion.div
+    className="btn-link"
+    whileHover={{ scale: 1.1 }}
+    whileTap={{ scale: 0.9 }}
+    client:load
+  >
+    <a href="#">Soumettre votre candidature</a>
+    <motion.div
+      className="arrow"
+      whileHover={{ x: [0, -20, 0], y: [0, -20, 0] }}
+      client:load
+    >
+      <BsArrowDownRight />
+    </motion.div>
+  </motion.div>
+  <motion.div
+    className="btn-link"
+    whileHover={{ scale: 1.1 }}
+    whileTap={{ scale: 0.9 }}
+    client:load
+  >
+    <a href="#">Notre politique RH</a>
+    <motion.div
+      className="arrow"
+      whileHover={{ x: [0, -20, 0], y: [0, -20, 0] }}
+      client:load
+    >
+      <BsArrowDownRight />
+    </motion.div>
+  </motion.div>
+</div>
+
+<style>
+  .rejoindre {
+    margin: 3rem auto;
+    width: 80%;
+  }
+  .content {
+    display: flex;
+    p {
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+    hr {
+      width: 50px;
+      height: 16px;
+      margin-right: 0.5rem;
+      border: none;
+      border-bottom: 1px solid var(--caribbean-200);
+    }
+  }
+
+  .btn-link {
+    display: flex;
+    position: relative;
+    padding: 1rem 2rem;
+    margin: 1rem 0;
+    color: var(--caribbean-100);
+    font-weight: 600;
+    border-bottom: 1px solid var(--caribbean-100);
+    transition: var(--transition);
+    a {
+      font-size: 2rem;
+      color: var(--text-primary);
+    }
+    div {
+      font-size: 2.5rem;
+    }
+  }
+  .arrow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: -20px;
+    svg {
+      float: right;
+    }
+  }
+</style>

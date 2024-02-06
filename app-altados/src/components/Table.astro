@@ -1,0 +1,77 @@
+---
+interface Props {
+  data: any[];
+  buttonText: string;
+  page: string;
+}
+
+const { data, buttonText, page } = Astro.props;
+---
+
+<div class="table">
+  {
+    data.map((item) => (
+      <div class="table-row">
+        <div class="table-content">
+          <h3>{item.title}</h3>
+          <div class="table-date">{item.date}</div>
+        </div>
+        <div class="table-btn">
+          <a href={`/${page}/${item.id}`}>{buttonText}</a>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .table {
+    margin: 0rem 5rem;
+  }
+
+  .table-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--contrast-text);
+
+   
+
+    &:last-child {
+      border-bottom: 1px solid var(--contrast-text);
+    }
+  }
+
+  .table-content {
+    width: 70%;
+    h3 {
+      font-weight: 500;
+      color: var(--caribbean-100);
+      margin: 1rem 0;
+    }
+  }
+
+  .table-date {
+    font-weight: 200;
+  }
+
+  .table-btn {
+    width: 30%;
+    text-align: center;
+    a {
+      width: 100%;
+      text-transform: uppercase;
+      padding: 0.5rem 3rem;
+      color: var(--text-secondary);
+      background-color: var(--caribbean-100);
+      transition: var(--transition);
+      white-space: nowrap;
+
+      &:hover{
+        opacity: 0.8;
+      }
+    }
+  }
+</style>
