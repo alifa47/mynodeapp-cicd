@@ -14,12 +14,16 @@ run_tests:
     - echo "Cleaning up temporary files..."
 
 build_image:
+  only:
+    - main
   stage: build_push
   script:
     - echo "Building the docker image..."
     - echo "Tagging the docker image..."
 
 push_image:
+  only:
+    - main
   stage: build_push
   needs: [build_image]
   script:
@@ -27,6 +31,8 @@ push_image:
     - echo "Pushing docker image to registry..."
 
 deploy:
+  only:
+    - main
   stage: deploy
   script:
     - echo "ssh to the production server"
