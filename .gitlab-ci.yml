@@ -22,6 +22,8 @@ run_liit_tests:
         - echo "Running Tests..."
 
 build_image: 
+    only:
+        - init
     stage: build
     script:
         - echo "Building the docker image"
@@ -36,6 +38,8 @@ push_image:
         - echo "Pushing docker image to registry"
 
 deploy_image:
+    only:
+        - init
     stage: deploy
     script:
         - echo "Deploying newly created docker image to dev server"
