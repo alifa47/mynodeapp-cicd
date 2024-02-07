@@ -10,6 +10,8 @@ stages:
 
 
 run_tests:
+  tags:
+    - remote
   stage: test
   before_script:
     - echo "Preparing test data..."
@@ -19,6 +21,8 @@ run_tests:
     - echo "Cleaning up temporary files..."
 
 build_image:
+  tags:
+    - remote
   only:
     - main
   stage: build_push
