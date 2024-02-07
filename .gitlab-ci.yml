@@ -30,6 +30,8 @@ build_image:
         - echo "Tagging the docker image"
    
 push_image:
+    only:
+        - init
     stage: build
     needs:
         - build_image
