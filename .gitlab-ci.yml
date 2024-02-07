@@ -35,10 +35,7 @@ push_image:
   script:
     - echo "Logging into docker registry..."
     - echo "Pushing docker image to registry..."
-    - pwd
 
-  tags:
-    - local
 
 deploy:
   only:
