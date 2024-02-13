@@ -28,15 +28,17 @@ run_lint_tests:
 
 
 build_image:
+  only:
+    - main
   stage: build
-  only: main
   script:
     - echo "Build image..."
     - echo "tagging docker image"
     
 push_image:
-  stage: build
-  only: main 
+  only: 
+    - main
+  stage: build 
   needs:
     - build_image 
   script:
@@ -44,7 +46,8 @@ push_image:
     - echo "Pushing docker image to registry..."
   
 deploy_image:
+  only: 
+    - main
   stage: deploy
-  only: main
   script:
     - echo "deploying new docker image to the web server"
