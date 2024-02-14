@@ -1,4 +1,4 @@
-#### This project is for the GitLab CI/CD course
+#### This project is for the GitLab CI/CD course (edited)
 
 ##### Test
 The project uses jest library for tests. (see "test" script in package.json)
@@ -13,3 +13,6 @@ Make sure to download jest library before running test, otherwise jest command d
     npm install
 
 In order to see failing test, remove index.html or rename it and run tests.
+
+
+# Added some features
