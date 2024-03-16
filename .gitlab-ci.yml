@@ -5,7 +5,7 @@ workflow:
     - when: always
 
 run_unit_test:
-  image: node:17-alpine3.14
+  image: node:latest
   tags:
     - test
   before_script:
