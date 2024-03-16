@@ -6,8 +6,6 @@ workflow:
 
 run_unit_test:
   image: node:latest
-  tags:
-    - test
   before_script:
     - cd app
     - npm install 
