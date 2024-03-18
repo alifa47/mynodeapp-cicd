@@ -11,7 +11,7 @@ test('Dockerfile exists', () => {
   expect(fs.existsSync(filePath)).toBeTruthy();
 });
 
-test('.gitignore file exists', () => {
+test('.gitignore file existsss', () => {
   const filePath = path.join(__dirname, "..", ".gitignore")
   expect(fs.existsSync(filePath)).toBeTruthy();
 });
