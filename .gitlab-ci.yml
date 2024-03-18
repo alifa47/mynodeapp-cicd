@@ -15,5 +15,8 @@ run_unit_test:
     - npm test
     - echo "DI"
   artifacts:
+     when: always
+     reports: 
+       junit: app/junit.xml
      paths:
       - app/junit.xml
