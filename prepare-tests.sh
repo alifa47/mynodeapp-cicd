@@ -1,5 +1,5 @@
 pwd
+ls 
+mkdir tests_folder
 ls
-mkdir "test-data"
-echo "##########################"
-ls
+rm -r tests_folder
