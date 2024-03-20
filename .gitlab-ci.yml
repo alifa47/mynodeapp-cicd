@@ -12,6 +12,8 @@ run_lint_tests:
   stage: test
   script:
     - echo "Running lint tests ..."
+    - chmod +x prepare-test.sh
+    - ./prepare-test.sh
 
 build_image:
   stage: build
