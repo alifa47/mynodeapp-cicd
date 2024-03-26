@@ -7,7 +7,7 @@ run_test:
     - echo "Cleaning up TEMP FILES.."
 build_image:
   script:
-    - echo "Building The Docker Image..."
+    - ec "Building The Docker Image..."
     - echo "Tagging Docker Image..."
 
 push_image:
