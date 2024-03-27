@@ -1,6 +1,6 @@
 workflow:
   rules:
-    - if: $CI_COMMIT_BRANCH !="main"
+    - if: $CI_COMMIT_BRANCH !="main" && $SCI_PIPELINE_SOURCE !="merge_request_event"
       when: never 
     - when: always
 stages:
@@ -9,6 +9,8 @@ stages:
   - deploy
 
 run_unit_test:
+  only:
+    - main
   stage: test
   before_script:
     - echo "Prep test Data.."  
@@ -17,6 +19,8 @@ run_unit_test:
   after_script:
     - echo "Cleaning up TEMP FILES.."
 run_lint_test:
+  only:
+    - main
   stage: test
   before_script:
     - echo "Prep test Data.."
@@ -26,12 +30,16 @@ run_lint_test:
     - echo "Cleaning up TEMP FILES.."
 
 build_image:
+  only:
+    - main
   stage: build
   script:
     - echo "Building The Docker Image..."
     - echo "Tagging Docker Image..."
 
 push_image:
+  only:
+    - main
   stage: build
   needs:
     - build_image
@@ -40,6 +48,8 @@ push_image:
     - echo "Pushing The Image"
 
 deploy_image:
+  only:
+    - main
   stage: deploy
   script:
     - echo "DEPLOYING THE docker IMAGE TO dev SERVER..."
