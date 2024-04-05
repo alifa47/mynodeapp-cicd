@@ -1,15 +1,17 @@
 workflow:
   rules:
-    - if:  $CI_COMMIT_BRANCH != "main"
+    - if:  $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
       when: never
     - when: always
 
 stages:          # List of stages for jobs, and their order of execution
-  - build
   - test
+  - build
   - deploy
 
-build-job:       # This job runs in the build stage, which runs first.
+build-job:
+  only:
+    - main       # This job runs in the build stage, which runs first.
   stage: build
   script:
     - echo "Compiling the code..."
@@ -30,7 +32,8 @@ test-job2:   # This job also runs in the test stage.
     - echo "No lint issues found."
 
 deploy-job:
-
+  only:
+    - main
   stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
   environment: production
   script:
