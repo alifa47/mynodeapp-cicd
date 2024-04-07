@@ -9,14 +9,6 @@ stages:          # List of stages for jobs, and their order of execution
   - build
   - deploy
 
-build-job:
-  only:
-    - main       # This job runs in the build stage, which runs first.
-  stage: build
-  script:
-    - echo "Compiling the code..."
-    - echo "Compile complete."
-
 test-job1:   # This job runs in the test stage.
   stage: test    # It only starts when the job in the build stage completes successfully.
   script:
@@ -30,6 +22,14 @@ test-job2:   # This job also runs in the test stage.
   script:
     - echo "Linting code... This will take about 10 seconds."
     - echo "No lint issues found."
+
+build-job:
+  only:
+    - main       # This job runs in the build stage, which runs first.
+  stage: build
+  script:
+    - echo "Compiling the code..."
+    - echo "Compile complete."
 
 deploy-job:
   only:
