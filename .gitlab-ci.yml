@@ -4,6 +4,9 @@ workflow:
       when: never
     - when: always
 
+variables:
+  var_xxx: "555"
+
 stages:          # List of stages for jobs, and their order of execution
   - test
   - build
@@ -24,6 +27,7 @@ test-job2:   # This job also runs in the test stage.
   script:
     - echo "Linting code... This will take about 10 seconds."
     - echo "No lint issues found."
+    - echo "My var XXX = ${var_xxx}"
 
 build-job:
   only:
