@@ -1,0 +1,47 @@
+workflow:
+  rules:
+    - if:  $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+      when: never
+    - when: always
+
+variables:
+  var_xxx: "555"
+
+stages:          # List of stages for jobs, and their order of execution
+  - test
+  - build
+  - deploy
+
+test-job1:   # This job runs in the test stage.
+  stage: test    # It only starts when the job in the build stage completes successfully.
+  script:
+    - echo "Running unit tests for srv $MICRO_SRV_NAME"
+    - echo "Code coverage is 90%"
+    - echo "Test file variable:"
+    - cat $TEST_FILE
+
+test-job2:   # This job also runs in the test stage.
+  stage: test 
+  needs:
+    - test-job1
+  script:
+    - echo "Linting code... This will take about 10 seconds."
+    - echo "No lint issues found."
+    - echo "My var XXX = ${var_xxx}"
+
+build-job:
+  only:
+    - main       # This job runs in the build stage, which runs first.
+  stage: build
+  script:
+    - echo "Compiling the code..."
+    - echo "Compile complete."
+
+deploy-job:
+  only:
+    - main
+  stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
+  environment: production
+  script:
+    - echo "Deploying application... to $DEPLOYMENT_ENV"
+    - echo "Application successfully deployed."
