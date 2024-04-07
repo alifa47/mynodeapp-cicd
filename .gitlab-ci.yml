@@ -1,8 +1,8 @@
 workflow:
     rules:
-        - if: branch is not fuck
+        - if: branch is not main
           when: never
-        - when: always
+
 
 
 stages:
