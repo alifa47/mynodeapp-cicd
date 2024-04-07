@@ -1,6 +1,6 @@
 workflow:
     rules:
-        - if: $CI_COMMIT_BRANCH != "fuck"
+        - if: $CI_COMMIT_BRANCH != "feature/refactor"
           when: never
         - when: always          
 
