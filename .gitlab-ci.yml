@@ -14,6 +14,8 @@ test-job1:   # This job runs in the test stage.
   script:
     - echo "Running unit tests for srv $MICRO_SRV_NAME"
     - echo "Code coverage is 90%"
+    - echo "Test file variable:"
+    - cat $TEST_FILE
 
 test-job2:   # This job also runs in the test stage.
   stage: test 
