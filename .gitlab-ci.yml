@@ -1,0 +1,18 @@
+run_tests:
+  before script:
+   -echo 'prepare the test data'
+  script:
+   -echo 'run the test data'
+  after script:
+   -echo 'delete temp files'
+
+build_image:
+ script :
+    -echo 'build docker image'
+    -echo 'tag docker image'
+
+push_image:
+ script :
+     -echo 'logging into docker registry'
+     -echo 'push the image into docker registry'
+  
