@@ -1,9 +1,9 @@
 run_tests:
-  before script:
+  before_script:
    -echo 'prepare the test data'
   script:
    -echo 'run the test data'
-  after script:
+  after_script:
    -echo 'delete temp files'
 
 build_image:
