@@ -7,10 +7,14 @@ run_tests:
   test
  before_script:
   - echo "prepare the test data"
+  - pwd
+  - ls
+  - mkdir preetham_cicd
  script:
   - echo "run the test data"
  after_script:  
   - echo "delete temp files"
+  - rm preetham_cicd
 
 build_image:
  stage:
