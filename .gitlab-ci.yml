@@ -7,9 +7,8 @@ run_tests:
   test
  before_script:
   - echo "prepare the test data"
-  - pwd
-  - ls
-  - mkdir preetham_cicd
+  - chmod +x prepare-tests.sh
+  - ./prepare-tests.sh
  script:
   - echo "run the test data"
  after_script:  
