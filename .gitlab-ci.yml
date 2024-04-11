@@ -14,7 +14,7 @@ run_tests:
   - echo "run the test data"
  after_script:  
   - echo "delete temp files"
-  - rm preetham_cicd
+  - rm -r preetham_cicd
 
 build_image:
  stage:
