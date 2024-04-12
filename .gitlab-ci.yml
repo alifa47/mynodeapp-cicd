@@ -25,6 +25,8 @@ build_image:
   - echo "tag docker image"
 
 push_image:
+ only:
+  - main
  stage:
   build
  needs:
