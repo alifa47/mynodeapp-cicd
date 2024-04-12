@@ -16,9 +16,11 @@ run_tests:
   - rm -r preetham_cicd
 
 build_image:
+ only:
+  - main
  stage:
   build
- script :
+ script:
   - echo "build docker image"
   - echo "tag docker image"
 
@@ -32,6 +34,8 @@ push_image:
   - echo "push the image into docker registry"
 
 deploy_image:
+ only:
+  - main
  stage:
   deploy
  script :
