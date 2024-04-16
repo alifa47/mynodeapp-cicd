@@ -4,8 +4,6 @@ stages:
   - deploy
 
 run_unit_tests:
-  only:
-    - main
   stage: test
   before_script:
     - echo "Preparing test data..."
@@ -15,8 +13,6 @@ run_unit_tests:
     - echo "Cleaning up temporary files..."
 
 run_lint_tests:
-  only:
-    - main
   stage: test
   before_script:
     - echo "Preparing test data..."
