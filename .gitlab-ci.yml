@@ -1,0 +1,17 @@
+run_tests:
+  before_script:
+    - echo "learn first"
+  script:
+    - echo "learning"
+  after_script:
+    - echo "naah im up"
+
+build_image:
+  script:
+    - echo "right"
+
+push_image:
+  script:
+    - echo "left"
+
+
