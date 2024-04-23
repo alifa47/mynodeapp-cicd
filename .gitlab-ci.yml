@@ -8,10 +8,8 @@ run_unit_tests:
   stage: test
   before_script:
     - echo "learn first"
-    - pwd
-    - ls 
-    - mkdir test-data
-    - ls 
+    - chmod +x prepare-tests.sh
+    - ./prepare-tests.sh
   script:
     - echo "learning unit"
   after_script:
