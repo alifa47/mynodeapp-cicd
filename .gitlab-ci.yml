@@ -1,6 +1,6 @@
 workflow:
   rules:
-    - if: '$CI_COMMIT_BRANCH != "main" && $CI_COMMIT_BRANCH != "initial_branch"'
+    - if: '$CI_COMMIT_BRANCH != "main" && $CI_COMMIT_BRANCH != "initial_branch" && $CI_PIPELINE_SOURCE != "merge_request_event'
       when: never 
     - when: always 
 stages:
@@ -30,12 +30,17 @@ run_lint_tests:
     - echo "naah im up"
 
 build_image:
+  only: 
+    - initial_branch
+    - main
   stage: build
   script:
     - echo "right"
 
 push_image:
-
+  only: 
+    - initial_branch
+    - main
   stage: build
   needs:
     - build_image
@@ -43,7 +48,9 @@ push_image:
     - echo "left"
 
 deploy_image:
-
+  only: 
+    - initial_branch
+    - main
   stage: deploy 
   script: echo "deploy image"
 
