@@ -28,7 +28,7 @@ build_image:
     - echo "Tagging the docker image..."
     
 push_image:
-  stage: deploy
+  stage: build
   needs:
     - build_image
   script:
