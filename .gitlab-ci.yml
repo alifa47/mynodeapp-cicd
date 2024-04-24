@@ -8,7 +8,7 @@ run_unit_tests:
   before_script:
     - echo "preparing test data..." 
   script:
-     - echo "Running tests..."
+     - echo "Running unit tests..."
   after_script:
      - echo "Cleaning up temporary files..."   
 
@@ -18,7 +18,7 @@ run_lint_tests:
   before_script:
     - echo "preparing test data..." 
   script:
-     - echo "Running tests..."
+     - echo "Running lint tests..."
   after_script:
      - echo "Cleaning up temporary files..."   
 
