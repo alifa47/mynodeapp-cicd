@@ -4,7 +4,6 @@ workflow:
       when: never
     - when: always
 
-
 stages:
   - test
   - build
@@ -29,16 +28,16 @@ run_lint_tests:
     - echo "Cleaning up temporary files..."
 
 build_image:
-  only:
-    - main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
   stage: build
   script:
     - echo "Building the docker image..."
     - echo "Tagging the docker image..."
 
 push_image:
-  only:
-    - main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
   stage: build
   needs:
     - build_image
@@ -47,11 +46,12 @@ push_image:
     - echo "Pushing docker image to registry..."
 
 deploy_image:
-  only:
-    - main
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
   stage: deploy
   script:
-    - echo "deploying new docker in the $DEPLOYMENT_ENVIRONMENT using the following configuration file - $PRROPERTIES_FILE ..."
-    - CAT $PROPERTIES_FILE
+    - echo "Deploying new docker in the $DEPLOYMENT_ENVIRONMENT using the following configuration file - $PROPERTIES_FILE ..."
+    - cat $PROPERTIES_FILE  # Correct use of the 'cat' command
+
 
     
