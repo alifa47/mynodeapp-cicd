@@ -4,7 +4,7 @@ workflow:
       when: never
     - when: always
 
-  stages:    
+stages:    
   - test
   - build
   - deploy   
