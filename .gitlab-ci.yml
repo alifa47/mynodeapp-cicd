@@ -9,6 +9,10 @@ stages:
   - build
   - deploy   
 
+variables:
+  image_repository: docker.io/victor_repo:my-app
+  image_tag: v1.0
+
 
 run_unit_tests:
   stage: test
@@ -38,7 +42,7 @@ build_image:
   stage: build
   script:
     - echo "Building the docker image..."
-    - echo "Tagging the docker image docker.io/victor_repo:my-app:v1.0"
+    - echo "Tagging the docker image $docker.io/victor_repo:my-app:$image_tag"
 
 push_image:
   only:
@@ -48,7 +52,7 @@ push_image:
     - build_image
   script:
     - echo "Logging into the docker registry..."
-    - echo "Pushing docker image docker.io/victor_repo:my-app:v1.0 to registry..."
+    - echo "Pushing docker image  $docker.io/victor_repo:my-app:$image_tag to registry..."
 
 
 
@@ -58,5 +62,5 @@ deploy_image:
     - main
   stage: deploy
   script:
-    - echo "Deploying new docker image docker.io/victor_repo:my-app:v1.0" to DEPLOYMENT_ENVIRONMENT using the following configuration file -  $PROPERTIES_FILE..."
+    - echo "Deploying new docker image  $docker.io/victor_repo:my-app:$image_tag to DEPLOYMENT_ENVIRONMENT using the following configuration file -  $PROPERTIES_FILE..."
     - cat $PROPERTIES_FILE
