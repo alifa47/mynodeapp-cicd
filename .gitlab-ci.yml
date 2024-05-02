@@ -82,4 +82,4 @@ deploy_image:
   stage: deploy
   script:
     - echo "Deploying new docker image  $docker.io/victor_repo:my-app:$image_tag to DEPLOYMENT_ENVIRONMENT using the following configuration file -  $PROPERTIES_FILE..."
-    - cat $PROPERTIES_FILE
+    
