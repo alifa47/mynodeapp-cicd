@@ -19,7 +19,7 @@ variables:
 run_unit_tests:
   tags:
     - ec2
-    - aws
+    - docker
     - remote
   stage: test
   before_script:
@@ -34,7 +34,7 @@ run_unit_tests:
 run_lint_tests:
   tags:
     - ec2
-    - aws
+    - shell
     - remote
   stage: test
   before_script:
