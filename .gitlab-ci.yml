@@ -32,7 +32,7 @@ build_image:
     - shell
     - remote
   script:
-    - docker build -t registry.gitlab.com/chuks-project1/mynodeapp-cicd-project .
+    - docker build -t registry.gitlab.com/chuks-project1/mynodeapp-cicd-project:1.0 .
 
 push_image:
   stage: build
