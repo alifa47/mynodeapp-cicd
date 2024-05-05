@@ -5,8 +5,8 @@ workflow:
     - when: always
 
 variables:
-  IMAGE_NAME: $CI_REGISTRY_IMAGE/microservice/$MICRO_SERVICE
-  IMAGE_TAG: 1.1
+  IMAGE_NAME: $CI_REGISTRY_IMAGE
+  IMAGE_TAG: "1.1"
   DEV_SERVER_HOST: 35.91.73.223
 
 stages:
