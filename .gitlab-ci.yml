@@ -15,7 +15,7 @@ run_unit_tests:
 
 run_lint_tests:
   before_script:
-    - echo "Przygotowanie"
+    - echo "Przygotowanies"
   script:
     - echo "Testy linit"
   after_script:
