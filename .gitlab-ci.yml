@@ -21,13 +21,20 @@ run_lint_tests:
   after_script:
     - echo "Wyczyszczenie"
   
-build:
+build_image:
   stage: build
   script:
     - echo "Budowanie"
     - echo "Tagowanie"
   
 push_image:
-  stage: deploy
+  needs:
+    - build_image
+  stage: build
   script:
     - echo "Push to repo"
+
+deploy_image:
+  stage: deploy
+  script:
+    - echo "deploy to "
