@@ -31,8 +31,6 @@ build_image:
     - ec2
     - shell
     - remote
-  before_script:
-    - chmod aG docker gitlab  
   script:
     - docker build -t registry.gitlab.com/chuks-project1/mynodeapp-cicd-project:1.0 .
   
