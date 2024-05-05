@@ -32,15 +32,10 @@ build_image:
     - shell
     - remote
   before_script:
-    - Sudo chmod aG docker gitlab  
+    - chmod aG docker gitlab  
   script:
     - docker build -t registry.gitlab.com/chuks-project1/mynodeapp-cicd-project:1.0 .
-  services:
-    - docker:dind  
-  variables:
-    DOCKER_DRIVER: overlay2  # Specify Docker storage driver
-    DOCKER_TLS_CERTDIR: 
-
+  
 push_image:
   stage: build
   needs:
