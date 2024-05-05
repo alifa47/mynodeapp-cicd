@@ -8,6 +8,7 @@ variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
   IMAGE_TAG: "1.1"
   DEV_SERVER_HOST: 35.91.73.223
+  DEV_ENDPOINT: http://ec2-35-91-73-223.us-west-2.compute.amazonaws.com:3000
 
 stages:
   - test
@@ -55,6 +56,10 @@ push_image:
 
 deploy_to_dev:
   stage: deploy
+  environment:
+    name: development
+    url: $DEV_ENDPOINT
+
   tags:
     - ec2
     - shell
