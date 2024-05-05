@@ -60,4 +60,4 @@ deploy_to_dev:
     - shell
     - remote
   script:
-    - ssh -o strictHostChecking=no -i $SSH_PRIVATE_KEY ubuntu@$DEV_SERVER_HOST "docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY && docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG"
+    - ssh -o StrictHostChecking=no -i $SSH_PRIVATE_KEY ubuntu@$DEV_SERVER_HOST "docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY && docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG"
