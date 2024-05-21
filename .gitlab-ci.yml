@@ -1,0 +1,16 @@
+test_image:
+  before_script:
+    - echo 'Preparing environment'
+  script:
+    - echo 'Hello world!'
+  after_script:
+    - echo 'Testing image completed!'
+
+build_image:
+  script: 
+    - echo 'image builded successfully'
+
+deploy_image:
+  script:
+    - echo 'connecting to remote server'
+    - echo 'pushed image successfully'
