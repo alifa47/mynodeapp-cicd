@@ -1,0 +1,22 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+      when : never
+    - when : always
+
+run_unit_tests:
+  image : node:22-alpine3.18
+  before_script:
+    - cd app
+    - npm install
+  script:
+    - npm test
+  artifacts:
+    when: always
+    reports:
+      junit: app/junit.xml
+    paths:
+      - "/app/junit.xml"
+    untracked: false
+
+
