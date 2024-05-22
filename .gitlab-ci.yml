@@ -22,11 +22,17 @@ unit_test:
 build_image:
   stage: build
   script:
-    - echo 'Pulled image from Docker registry'
+    - ehco 'Pulled image from Docker registry'
     - echo 'Image has been built and tagged'
+
+push_image:
+  stage: build
+  needs:
+    - build_image
+  script:
+    - echo 'Pushed image to repository'
 
 deploy_image:
   stage: deploy
   script:
-    - echo 'Pushed image to deployment server'
     - echo 'Image runs...'
