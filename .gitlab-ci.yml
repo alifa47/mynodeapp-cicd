@@ -1,16 +1,24 @@
-test_image:
+stages:
+  - build
+  - test
+
+func_test:
+  stage: test
   before_script:
-    - echo 'Preparing environment'
+    - echo 'Preparing environment...'
   script:
-    - echo 'Hello world!'
+    - echo 'Testing functionalities'
   after_script:
-    - echo 'Testing image completed!'
+    - echo 'functionailities tested and are successful'
 
-build_image:
-  script: 
-    - echo 'image builded successfully'
-
-deploy_image:
+unit_test:
+  stage: test
   script:
-    - echo 'connecting to remote server'
-    - echo 'pushed image successfully'
+    - echo 'Testing unit functionalities'
+  after_script:
+    - echo 'Unit tests are successful'
+
+pull_image:
+  stage: build
+  script:
+    - echo 'Husu ayuye'
