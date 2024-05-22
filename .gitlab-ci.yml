@@ -21,12 +21,16 @@ unit_test:
 
 build_image:
   stage: build
+  only:
+    - main
   script:
     - ehco 'Pulled image from Docker registry'
     - echo 'Image has been built and tagged'
 
 push_image:
   stage: build
+  only:
+    - main
   needs:
     - build_image
   script:
@@ -34,5 +38,7 @@ push_image:
 
 deploy_image:
   stage: deploy
+  only:
+    - main
   script:
     - echo 'Image runs...'
