@@ -1,6 +1,7 @@
 stages:
-  - build
   - test
+  - build
+  - deploy
 
 func_test:
   stage: test
@@ -18,7 +19,14 @@ unit_test:
   after_script:
     - echo 'Unit tests are successful'
 
-pull_image:
+build_image:
   stage: build
   script:
-    - echo 'Husu ayuye'
+    - echo 'Pulled image from Docker registry'
+    - echo 'Image has been built and tagged'
+
+deploy_image:
+  stage: deploy
+  script:
+    - echo 'Pushed image to deployment server'
+    - echo 'Image runs...'
