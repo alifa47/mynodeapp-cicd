@@ -1,0 +1,50 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+      when: never
+    - when: always
+
+stages:
+  - test
+  - build
+  - deploy
+
+func_test:
+  stage: test
+  before_script:
+    - echo 'Preparing environment...'
+  script:
+    - echo 'Testing functionalities'
+  after_script:
+    - echo 'functionailities tested and are successful'
+
+unit_test:
+  stage: test
+  script:
+    - echo 'Testing unit functionalities'
+  after_script:
+    - echo 'Unit tests are successful'
+
+build_image:
+  stage: build
+  only:
+    - main
+  script:
+    - ehco 'Pulled image from Docker registry'
+    - echo 'Image has been built and tagged'
+
+push_image:
+  stage: build
+  only:
+    - main
+  needs:
+    - build_image
+  script:
+    - echo 'Pushed image to repository'
+
+deploy_image:
+  stage: deploy
+  only:
+    - main
+  script:
+    - echo 'Image runs...'
