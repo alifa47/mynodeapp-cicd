@@ -55,3 +55,5 @@ Deploy_Image:
   stage: deploy
   script:
     - echo " Deploying image to EKS cluster"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
