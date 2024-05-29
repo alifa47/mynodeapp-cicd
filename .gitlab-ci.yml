@@ -18,6 +18,8 @@ run_unit_tests:
     - echo "Runinng unit Tests......."
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always
+    - when: never
 
   after_script:
     - echo "cleaning up temp file"
@@ -35,6 +37,8 @@ run_lint_tests:
     - echo "Runinng lint Tests......."
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always
+    - when: never
 
   after_script:
     - echo "cleaning up temp file"
@@ -49,11 +53,11 @@ Build_Docker_image:
     - echo "tag the Docker Image....."
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always
+    - when: never
 
 #Job 2 in build stage
 push_image:
-  only:
-    - main
   stage: build
   needs:
     - Build_Docker_image
@@ -63,8 +67,6 @@ push_image:
 
 #Job Deploy Image
 Deploy_Image:
-  only:
-    - main
   stage: deploy
   script:
     - echo " Deploying image to EKS cluster"
