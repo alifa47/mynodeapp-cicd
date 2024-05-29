@@ -1,8 +1,8 @@
 workflow:
   rules:
-    - if: '$CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "alpha" || $CI_COMMIT_BRANCH == "pre-prod"'
-      when: always
-    - when: never
+    - if: '$CI_COMMIT_BRANCH != "main"
+      when: never
+    - when: always
 
 
 stages:
@@ -44,8 +44,6 @@ Build_Docker_image:
   script:
     - echo "Building the Docker Image....."
     - echo "tag the Docker Image....."
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "alpha" || $CI_COMMIT_BRANCH == "pre-prod"'
 
 #Job 2 in build stage
 push_image:
