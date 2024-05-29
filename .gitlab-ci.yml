@@ -1,3 +1,9 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" , "dev"
+      when: never
+    - when: always
+
 stages:
   - test
   - build
