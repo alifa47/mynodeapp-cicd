@@ -4,7 +4,10 @@ stages:
   - deploy
 
 ##Job 1  in test stage 
-run_unit_tests:  
+run_unit_tests:
+  only:
+  - main
+  - dev  
   stage: test
   before_script:
     - echo "preparing test data"
@@ -17,6 +20,9 @@ run_unit_tests:
 
 ##Job 2  in test stage 
 run_lint_tests:  
+  only:
+    - main
+    - dev
   stage: test
   ##define the dependancy stage name here 
   needs: 
@@ -31,6 +37,9 @@ run_lint_tests:
 
 #Job 1 in build stage
 Build_Docker_image:
+  only:
+    - main
+    - dev
   stage: build
   script:
     - echo "Building the Docker Image....."
@@ -38,6 +47,9 @@ Build_Docker_image:
 
 #Job 2 in build stage
 push_image:
+  only:
+    - main
+    - dev
   stage: build
   needs:
     - Build_Docker_image
@@ -47,6 +59,9 @@ push_image:
 
 #Job Deploy Image
 Deploy_Image:
+  only:
+    - main
+    - dev
   stage: deploy
   script:
     - echo " Deploying image to EKS cluster"
