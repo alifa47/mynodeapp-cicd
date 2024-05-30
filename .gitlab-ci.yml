@@ -19,7 +19,7 @@ run_lint_tests:
   script:
     - echo "Running lint tests..."
   after_script:
-    - echo: "Cleaning up temporary files..."
+    - echo "Cleaning up temporary files..."
 
 build_image:
   stage: build
