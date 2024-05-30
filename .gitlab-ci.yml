@@ -32,7 +32,7 @@ build_image:
     - echo "Tagging the docker image"
 
 push_image:
-   only:
+  only:
     - main
   stage: build
   needs:
@@ -42,7 +42,7 @@ push_image:
     - echo "Pushing docker image to registry..."
 
 deploy_image:
-   only:
+  only:
     - main
   stage: deploy
   script:
