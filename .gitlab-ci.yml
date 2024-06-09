@@ -15,9 +15,9 @@ run_unit_tests:
   before_script:
     - echo "preparing test data..."
   script:
-     - echo "Running unit tests for micro service $MICRO_SERVICE_NAME..."
+    - echo "Running unit tests for micro service $MICRO_SERVICE_NAME..."
   after_script:
-     - echo "Cleaning up temporary files..."   
+    - echo "Cleaning up temporary files..."   
 
 
 run_lint_tests:
@@ -25,9 +25,9 @@ run_lint_tests:
   before_script:
     - echo "preparing test data..."
   script:
-     - echo "Running tests..."
+    - echo "Running tests..."
   after_script:
-     - echo "Cleaning up temporary files..."   
+    - echo "Cleaning up temporary files..."   
 
 
 
