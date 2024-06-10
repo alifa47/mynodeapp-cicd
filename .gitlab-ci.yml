@@ -10,16 +10,16 @@ run_unit_test:
   script:
     - echo "Running unit tests"
   after_script:
-    - echo "Clearning up temporary files"
+    - echo "Cleaning up temporary files"
 
-run_test:
+run_lint_test:
   stage: test
   before_script:
     - echo "Preparing test data"
   script:
     - echo "Running tests"
   after_script:
-    - echo "Clearning up temporary files"
+    - echo "Cleaning up temporary files"
 
 build_image:
   stage: build
