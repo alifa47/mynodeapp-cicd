@@ -11,6 +11,7 @@ stages:
   - deploy
 
 run_unit_tests:
+  image: node:17-alpine3.14
   tags:
     - ec2
     - aws
