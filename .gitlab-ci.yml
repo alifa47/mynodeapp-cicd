@@ -1,4 +1,19 @@
+stages:
+  - test
+  - build
+  - deploy
+
+run_unit_test:
+  stage: test
+  before_script:
+    - echo "Preparing test data"
+  script:
+    - echo "Running unit tests"
+  after_script:
+    - echo "Clearning up temporary files"
+
 run_test:
+  stage: test
   before_script:
     - echo "Preparing test data"
   script:
@@ -7,11 +22,18 @@ run_test:
     - echo "Clearning up temporary files"
 
 build_script:
+  stage: build
   script:
     - echo "Building the docker image..."
     - echo "Tagging the docker image"
 
 push_image:
+  stage: build
   script:
     - echo "Logging into docker registry..."
     - echo "Pushing docker image to registry..."
+
+deploy:
+  stage: deploy
+  script: 
+    - echo "Push new docker image to dev server"
