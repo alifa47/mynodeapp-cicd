@@ -21,14 +21,16 @@ run_test:
   after_script:
     - echo "Clearning up temporary files"
 
-build_script:
+build_image:
   stage: build
   script:
-    - echo "Building the docker image..."
+    - wrong commend "Building the docker image..."
     - echo "Tagging the docker image"
 
 push_image:
   stage: build
+  needs:
+    - build_image
   script:
     - echo "Logging into docker registry..."
     - echo "Pushing docker image to registry..."
