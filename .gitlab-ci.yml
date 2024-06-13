@@ -27,11 +27,7 @@ run_unit_tests:
     reports:
       junit: app/junit.xml
 
-build_image:
-  services:
-    - docker:dind
-  variables:
-    DOCKER_DRIVER: overlay2  
+build_image: 
   stage: build
   script:
     - docker build -t registry.gitlab.com/chuks-project/mynodeapp-cicd-project:1.0 .
