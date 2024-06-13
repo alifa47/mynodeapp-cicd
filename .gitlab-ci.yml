@@ -21,6 +21,6 @@ run_unit_tests:
   artifacts:
     when: always
     reports:
-      junit:app/junit.xml
+      junit: app/junit.xml
     
       
