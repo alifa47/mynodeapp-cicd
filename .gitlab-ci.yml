@@ -28,6 +28,10 @@ run_unit_tests:
       junit: app/junit.xml
 
 build_image:
+  services:
+    - docker:dind
+  variables:
+    DOCKER_DRIVER: overlay2  
   stage: build
   tags:
     - ec2
