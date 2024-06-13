@@ -33,10 +33,6 @@ build_image:
   variables:
     DOCKER_DRIVER: overlay2  
   stage: build
-  tags:
-    - ec2
-    - shell
-    - remote
   script:
     - docker build -t registry.gitlab.com/chuks-project/mynodeapp-cicd-project:1.0 .
 
