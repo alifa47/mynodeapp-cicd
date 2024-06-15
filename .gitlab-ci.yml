@@ -29,9 +29,8 @@ run_unit_tests:
 
 build_image: 
   tags:
-    - ec2
-    - shell
-    - remote
+    - docker
+    - dind
   stage: build
   script:
     - docker build -t registry.gitlab.com/chuks-project1/mynodeapp-cicd-project:1.0 .
