@@ -28,6 +28,10 @@ run_unit_tests:
       junit: app/junit.xml
 
 build_image: 
+  tags:
+    - ec2
+    - shell
+    - remote
   stage: build
   script:
     - docker build -t registry.gitlab.com/chuks-project1/mynodeapp-cicd-project:1.0 .
