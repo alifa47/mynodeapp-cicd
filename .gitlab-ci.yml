@@ -1,4 +1,4 @@
-run tests:
+run_tests:
     before_script:
         - echo "Preparing test data..."
     script:
