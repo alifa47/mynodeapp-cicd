@@ -6,7 +6,7 @@ workflow:
 
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE/microservice/$MICRO_SERVICE  
-  IMAGE_TAG:  "1.0"
+  IMAGE_TAG:  "1.1"
 
 stages:
   - test
