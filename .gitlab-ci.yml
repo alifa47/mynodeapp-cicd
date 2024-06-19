@@ -63,11 +63,11 @@ deploy_to_dev:
     - remote 
   before_script:
     - chmod 400 $SSH_PRIVATE_key
-    - sudo apt update &&
+  script:
+      sudo apt update &&
     - sudo apt install -y docker.io &&
     - sudo systemctl start docker &&
     - sudo systemctl enable docker &&
-  script:
     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_key ubuntu@$DEV_SERVER_HOST "
         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY $$ 
         docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG"
