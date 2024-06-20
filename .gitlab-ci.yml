@@ -8,7 +8,7 @@ variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE 
   IMAGE_TAG:  "1.1"
   DEV_SERVER_HOST: 34.220.243.200
-  DEV_ENDPOINT: ec2-34-220-243-200.us-west-2.compute.amazonaws.com:3000
+  DEV_ENDPOINT: http://ec2-34-220-243-200.us-west-2.compute.amazonaws.com:3000
 
 stages:
   - test
