@@ -7,8 +7,8 @@ workflow:
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE 
   IMAGE_TAG:  "1.1"
-  DEV_SERVER_HOST: 34.220.243.200
-  DEV_ENDPOINT: http://ec2-34-220-243-200.us-west-2.compute.amazonaws.com:3000
+  DEV_SERVER_HOST: 35.94.45.166
+  DEV_ENDPOINT: http://ec2-35-94-45-166.us-west-2.compute.amazonaws.com:3000
 
 stages:
   - test
@@ -64,15 +64,10 @@ deploy_to_dev:
     - remote 
   script:
     - chmod 400 $SSH_PRIVATE_key
+    - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_key ./docker-compose.yaml ubuntu@$DEV_SERVER_HOST:/home/ubuntu
     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_key ubuntu@$DEV_SERVER_HOST "
-        sudo apt update &&
-        sudo apt install -y docker.io &&
-        sudo systemctl start docker &&
-        sudo systemctl enable docker &&
-        sudo usermod -aG docker ubuntu &&
         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
-        docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG
-      "
+        docker-compose -f docker-compose.yaml down && docker-compose -f docker-compose.yaml up -d" 
   environment:
     name: development
     url: $DEV_ENDPOINT      
