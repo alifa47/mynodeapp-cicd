@@ -64,7 +64,7 @@ deploy_to_dev:
     - remote 
   script:
     - chmod 400 $SSH_PRIVATE_key
-    - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_key ./docker-compose.yaml ubuntu@$DEV_SERVER_HOST:/home/ubuntu
+    - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_key ./docker-compose.yaml ubuntu@$DEV_SERVER_HOST:/home/ubuntu
     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_key ubuntu@$DEV_SERVER_HOST "
         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
         docker-compose -f docker-compose.yaml down && docker-compose -f docker-compose.yaml up -d" 
