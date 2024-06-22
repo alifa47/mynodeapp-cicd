@@ -22,9 +22,6 @@ run_unit_tests:
     - docker
     - remote
   before_script:
-    - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version)
-    - export VERSION=PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
-    - echo $VERSION > version-file.txt
     - cd app
     - npm install
   script:
@@ -43,8 +40,12 @@ build_image:
       - ec2
       - shell
       - remote
+  before_script:
+    - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version)
+    - export VERSION=PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
+    - echo $VERSION > version-file.txt    
   script:
-    - docker build -t  $IMAGE_NAME:$VERSION .
+    - docker build -t $IMAGE_NAME:$VERSION .
 
 push_image:
   stage: build
