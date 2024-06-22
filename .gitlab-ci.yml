@@ -6,7 +6,6 @@ workflow:
 
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE 
-  IMAGE_TAG:  "1.2"
   DEV_SERVER_HOST: 54.244.205.237
   DEV_ENDPOINT: http://ec2-54-244-205-237.us-west-2.compute.amazonaws.com:3000
 
@@ -23,6 +22,9 @@ run_unit_tests:
     - docker
     - remote
   before_script:
+    - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version)
+    - export VERSION=PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
+    - echo $VERSION > version-file.txt
     - cd app
     - npm install
   script:
@@ -33,27 +35,31 @@ run_unit_tests:
       junit: app/junit.xml
 
 build_image:
+  artifacts:
+    paths: 
+      - version-file.txt
   stage: build
   tags:
       - ec2
       - shell
       - remote
   script:
-  - docker build -t  $IMAGE_NAME:$IMAGE_TAG .
+    - docker build -t  $IMAGE_NAME:$VERSION .
 
 push_image:
   stage: build
   needs:
-    - build_image
+    - build_image 
   tags:
     - ec2
     - shell
     - remote
   before_script:
+    - export VERSION=$(cat version-file.txt)
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD  $CI_REGISTRY
    
   script:
-    - docker push $IMAGE_NAME:$IMAGE_TAG
+    - docker push $IMAGE_NAME:$VERSION
 
   
 deploy_to_dev:
@@ -62,6 +68,8 @@ deploy_to_dev:
     - ec2
     - shell
     - remote 
+  before_script:
+    - export VERSION=$(cat version-file.txt)  
   script:
     - chmod 400 $SSH_PRIVATE_key
     - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_key ./docker-compose.yaml ubuntu@$DEV_SERVER_HOST:/home/ubuntu
@@ -69,7 +77,7 @@ deploy_to_dev:
         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
         
         export DC_IMAGE_NAME=$IMAGE_NAME &&
-        export DC_IMAGE_TAG=$IMAGE_TAG &&
+        export DC_IMAGE_TAG=$VERSION &&
 
         docker-compose down && 
         docker-compose up -d" 
