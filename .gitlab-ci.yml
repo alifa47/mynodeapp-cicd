@@ -6,8 +6,8 @@ workflow:
 
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE 
-  DEV_SERVER_HOST: 54.190.61.32
-  DEV_ENDPOINT: http://ec2-54-190-61-32.us-west-2.compute.amazonaws.com:3000
+  DEV_SERVER_HOST: 35.88.141.59
+  DEV_ENDPOINT: http://ec2-35-88-141-59.us-west-2.compute.amazonaws.com:3000
 
 stages:
   - test
