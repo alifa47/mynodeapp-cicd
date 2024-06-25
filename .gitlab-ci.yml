@@ -6,8 +6,8 @@ workflow:
 
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE 
-  DEV_SERVER_HOST: 54.189.157.182
-  DEV_ENDPOINT: http://ec2-54-189-157-182.us-west-2.compute.amazonaws.com:3000
+  DEV_SERVER_HOST: 35.93.34.48
+  DEV_ENDPOINT: http://ec2-35-93-34-48.us-west-2.compute.amazonaws.com:3000
 
 stages:
   - test
@@ -52,6 +52,9 @@ run_lint_checks:
     - npm install
   script:
     - "echo running lint checks"
+
+sast:
+  stage: test  
 
 build_image:
   artifacts:
@@ -107,6 +110,9 @@ deploy_to_dev:
   environment:
     name: development
     url: $DEV_ENDPOINT      
+
+    include:
+      - template: jobs/SAST.gitlab-ci.yml  
 
 
 
