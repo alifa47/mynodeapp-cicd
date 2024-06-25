@@ -111,8 +111,8 @@ deploy_to_dev:
     name: development
     url: $DEV_ENDPOINT      
 
-    include:
-      - template: jobs/SAST.gitlab-ci.yml  
+include:
+  - template: jobs/SAST.gitlab-ci.yml  
 
 
 
