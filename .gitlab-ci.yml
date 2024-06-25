@@ -8,11 +8,16 @@ variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE 
   DEV_SERVER_HOST: 35.93.34.48
   DEV_ENDPOINT: http://ec2-35-93-34-48.us-west-2.compute.amazonaws.com:3000
+  STAGING_SERVER_HOST: 35.93.34.48
+  STAGING_ENDPOINT: http://ec2-35-93-34-48.us-west-2.compute.amazonaws.com:4000
 
 stages:
   - test
   - build  
   - deploy  
+  - deploy_dev
+  - test_dev
+  - deploy_staging
 
 run_unit_tests:
   image: node:17-alpine3.14
@@ -102,8 +107,10 @@ deploy_to_dev:
     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_key ubuntu@$DEV_SERVER_HOST "
         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
         
+        export COMPOSE_PROJECT_NAME=dev
         export DC_IMAGE_NAME=$IMAGE_NAME &&
         export DC_IMAGE_TAG=$VERSION &&
+        export DC_APP_PORT=3000 &&
 
         docker-compose down && 
         docker-compose up -d" 
@@ -113,6 +120,35 @@ deploy_to_dev:
 
 include:
   - template: Jobs/SAST.gitlab-ci.yml  
+
+
+
+deploy_to_staging:
+  stage: deploy
+  tags:
+    - ec2
+    - shell
+    - remote 
+  before_script:
+    - export VERSION=$(cat version-file.txt)  
+  script:
+    - chmod 400 $SSH_PRIVATE_key
+    - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_key ./docker-compose.yaml ubuntu@$DEV_SERVER_HOST:/home/ubuntu
+    - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_key ubuntu@$DEV_SERVER_HOST "
+        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+        
+        export COMPOSE_PROJECT_NAME=staging
+        export DC_IMAGE_NAME=$IMAGE_NAME &&
+        export DC_IMAGE_TAG=$VERSION &&
+        export DC_APP_PORT=4000 &&
+
+        docker-compose down && 
+        docker-compose up -d" 
+  
+
+  environment:
+    name: staging
+    url: $STAGING_ENDPOINT      
 
 
 
