@@ -5,9 +5,9 @@ workflow:
   rules:
     - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
       when: never
-    - if: '$CI_PIPELINE_SOURCE == "push"'
-      when: never
-    - when: never
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
+      when: always
+    - when: always
   
 
 
@@ -74,3 +74,10 @@ deploy_image:
   script:
     - echo "Deploying to Kubernetes."
     - echo "Application now running on K8 Cluster"
+    - touch ./properties-file.txt
+    - cat ./properties-file.txt
+    - cat $properties
+    - ls -l
+    - cat $properties > ./properties-file.txt
+    - ls -l 
+    - cat ./properties-file.txt
