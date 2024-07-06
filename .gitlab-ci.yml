@@ -10,11 +10,19 @@ Unit_tests:
 # We can use before commands to define some variables for a particular job
   before_script:
     - echo "preparing test data for unit testing"
+    - pwd
+    - ls 
+    - mkdir before-folder
+    - ls 
+
   script:
     - echo "Running unit test"
 # After script eg to reset a particlar data, or to remove logs after a script has been done
   after_script:
     - echo "cleaning up temporary files etc"
+    - ls 
+    -  rm -r before-folder
+    - ls 
 
 lint_tests:
   stage: test
