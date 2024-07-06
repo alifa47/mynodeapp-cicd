@@ -1,19 +1,49 @@
-run_tests:
+# Here we define the stages that dictates how pipelines work
+stages:
+  - test
+  - build
+  - deploy
+
+
+
+Unit_tests:
+  stage: test
 # We can use before commands to define some variables for a particular job
   before_script:
-    - echo "preparing test data"
+    - echo "preparing test data for unit testing"
   script:
-    - echo "Gitlab tutorial...."
+    - echo "Running unit test"
 # After script eg to reset a particlar data, or to remove logs after a script has been done
   after_script:
     - echo "cleaning up temporary files etc"
+
+lint_tests:
+  stage: test
+# We can use before commands to define some variables for a particular job
+  before_script:
+    - echo "preparing test data for lint test"
+  script:
+    - echo "Running linters"
+# After script eg to reset a particlar data, or to remove logs after a script has been done
+  after_script:
+    - echo "cleaning up temporary files etc"
+
+
 build_image:
+  stage: build
   script:
     - echo "Building docker Image...."
     - echo "Tagging docker Image...."
 
 
 push_image:
+  stage: build
   script:
     - echo "Pushing image to registy...."
     - echo "Image Successfully pushed"
+
+deploy_image:
+  stage: deploy
+  script:
+    - echo "Deploying to Kubernetes."
+    - echo "Application now running on K8 Cluster"
