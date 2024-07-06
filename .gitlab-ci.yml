@@ -1,3 +1,15 @@
+# Using the workflow conditions "rules"
+# CI_PIPELINE_SOURCE used for how pipeline is trigerred
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+      when: never
+    - when: always
+  
+
+
+
 # Here we define the stages that dictates how pipelines work
 stages:
   - test
@@ -23,8 +35,8 @@ Unit_tests:
     - ls 
 
 lint_tests:
-  only:
-    - main
+  # only:
+  #   - main
   stage: test
 # We can use before commands to define some variables for a particular job
   before_script:
@@ -37,16 +49,16 @@ lint_tests:
 
 
 build_image:
-  only: 
-    - main
+  # only: 
+  #   - main
   stage: build
   script:
     - echo "Building docker Image...."
     - echo "Tagging docker Image...."
 
 push_image:
-  only: 
-    - main
+  # only: 
+  #   - main
   stage: build
   # Added job dependency
   needs: 
