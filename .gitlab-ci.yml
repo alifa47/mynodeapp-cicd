@@ -32,12 +32,14 @@ lint_tests:
 build_image:
   stage: build
   script:
-    - echo "Building docker Image...."
+    - wrong commands "Building docker Image...."
     - echo "Tagging docker Image...."
-
 
 push_image:
   stage: build
+  # Added job dependency
+  needs: 
+    - build_image
   script:
     - echo "Pushing image to registy...."
     - echo "Image Successfully pushed"
