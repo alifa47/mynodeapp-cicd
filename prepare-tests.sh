@@ -1,5 +1,5 @@
 pwd
 ls
-mkdir "test-data"
+mkdir "before-folder"
 echo "##########################"
 ls

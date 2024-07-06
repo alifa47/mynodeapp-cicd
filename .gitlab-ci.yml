@@ -10,10 +10,8 @@ Unit_tests:
 # We can use before commands to define some variables for a particular job
   before_script:
     - echo "preparing test data for unit testing"
-    - pwd
-    - ls 
-    - mkdir before-folder
-    - ls 
+    - chmod +x prepare-test.sh
+    - ./prepare-tests.sh
 
   script:
     - echo "Running unit test"
