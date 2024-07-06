@@ -1,6 +1,6 @@
 # Using the workflow conditions "rules"
 # CI_PIPELINE_SOURCE used for how pipeline is trigerred
-
+# Check if push on feature is going to main
 workflow:
   rules:
     - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
