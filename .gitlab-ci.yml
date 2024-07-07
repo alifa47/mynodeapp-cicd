@@ -1,0 +1,83 @@
+# Using the workflow conditions "rules"
+# CI_PIPELINE_SOURCE used for how pipeline is trigerred
+# Check if push on feature is going to main
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+      when: never
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"
+      when: always
+    - when: always
+  
+
+
+
+# Here we define the stages that dictates how pipelines work
+stages:
+  - test
+  - build
+  - deploy
+
+
+Unit_tests:
+  stage: test
+# We can use before commands to define some variables for a particular job
+  before_script:
+    - echo "preparing test data for unit testing"
+    - chmod +x prepare-tests.sh
+    - ./prepare-tests.sh
+
+  script:
+    - echo "Running unit test"
+# After script eg to reset a particlar data, or to remove logs after a script has been done
+  after_script:
+    - echo "cleaning up temporary files etc"
+    - ls 
+    -  rm -r before-folder
+    - ls 
+
+lint_tests:
+  # only:
+  #   - main
+  stage: test
+# We can use before commands to define some variables for a particular job
+  before_script:
+    - echo "preparing test data for lint test"
+  script:
+    - echo "Running linters"
+# After script eg to reset a particlar data, or to remove logs after a script has been done
+  after_script:
+    - echo "cleaning up temporary files etc"
+
+
+build_image:
+  # only: 
+  #   - main
+  stage: build
+  script:
+    - echo "Building docker Image...."
+    - echo "Tagging docker Image...."
+
+push_image:
+  # only: 
+  #   - main
+  stage: build
+  # Added job dependency
+  needs: 
+    - build_image
+  script:
+    - echo "Pushing image to registy...."
+    - echo "Image Successfully pushed"
+
+deploy_image:
+  stage: deploy
+  script:
+    - echo "Deploying to Kubernetes."
+    - echo "Application now running on K8 Cluster"
+    - touch ./properties-file.txt
+    - cat ./properties-file.txt
+    - cat $properties
+    - ls -l
+    - cat $properties > ./properties-file.txt
+    - ls -l 
+    - cat ./properties-file.txt
