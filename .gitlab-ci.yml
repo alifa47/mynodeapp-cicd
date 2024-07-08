@@ -8,6 +8,10 @@ run_unit-tests:
   stage: test
   before_script:
     - echo "Preparing test data..."
+    - ls
+    - pwd
+    - mkdir test-data
+    - ls
   script:
     - echo "Running unit test..."
   after_script:
@@ -20,7 +24,9 @@ run_lint-tests:
   script:
     - echo "Running lint test..."
   after_script:
-    - echo "Cleaning up temporary files..."    
+    - echo "Cleaning up temporary files..." 
+    - rm -r test-data
+    - ls    
 
 build_image:
   stage: build 
