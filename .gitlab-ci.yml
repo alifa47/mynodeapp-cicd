@@ -1,3 +1,9 @@
+stages:
+  - test
+  - build
+  - deploy
+
+
 run_tests:
   before_script:
     - echo "Preparing test data..."
