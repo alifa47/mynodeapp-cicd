@@ -1,3 +1,12 @@
+workflow:
+  rules:
+   - if: $CI_COMMIT_BRANCH branch != "main"
+     when: never
+   - always  
+
+
+
+
 stages:
   - test
   - build
@@ -25,16 +34,14 @@ run_lint-tests:
     
 
 build_image:
-  only:
-    - main
+ 
   stage: build 
   script:
     - echo "Building the Docker image..."
     - echo "Tagging the Docker image"
 
 push_image:
-  only:
-    - main
+
   stage: build 
   needs:
     - build_image
@@ -43,8 +50,7 @@ push_image:
     - echo "Pushing Docker image to registry..."
 
 deploy_image:
-  only:
-    - main
+
   stage: deploy
   script:
     - echo "Deploying newdocker image to dev server...." 
