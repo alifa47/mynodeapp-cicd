@@ -29,6 +29,10 @@ run_unit-tests:
     - echo "Cleaning up temporary files..."
 
 run_lint-tests:
+  tags:
+    - ec2
+    - remote
+    - aws
   stage: test
   before_script:
     - echo "Preparing test data..."
@@ -38,6 +42,10 @@ run_lint-tests:
     - echo "Cleaning up temporary files..."
 
 build_image:
+  tags:
+    - ec2
+    - remote
+    - aws
   only:
     - main 
   stage: build
@@ -46,6 +54,10 @@ build_image:
     - echo "Tagging the Docker image $image_repository:$image_tag"
 
 push_image:
+  tags:
+    - ec2
+    - remote
+    - aws
   only:
    - main
   stage: build
@@ -56,6 +68,10 @@ push_image:
     - echo "Pushing Docker image to $image_repository:$image_tag"
 
 deploy_image:
+  tags:
+    - ec2
+    - remote
+    - aws
   only:
    - main
   stage: deploy
