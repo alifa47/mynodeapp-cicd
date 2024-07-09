@@ -15,6 +15,10 @@ variables:
   image_tag: v1.0    
 
 run_unit-tests:
+  tags:
+    - ec2
+    - remote
+    - aws
   stage: test
   before_script:
     - echo "Preparing test data..."
