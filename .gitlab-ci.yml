@@ -50,4 +50,4 @@ deploy_image:
    - main
   stage: deploy
   script:
-    - echo "Deploying new Docker image to dev serverto $test-2.myapp.com"
+    - echo "Deploying new Docker image to dev serverto $Deployment_ENVIRONMENT"
