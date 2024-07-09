@@ -1,23 +1,17 @@
-workflow:
-  rules:
-    - if: $CI_COMMIT_BRANCH branch != "main"
-      when: never
-    - always  
-
-
-
+rules:
+  - if: $CI_COMMIT_BRANCH != "main"
+    when: never
+  - always  
 
 stages:
   - test
   - build
   - deploy
 
-
 run_unit-tests:
   stage: test
   before_script:
     - echo "Preparing test data..."
-
   script:
     - echo "Running unit test..."
   after_script:
@@ -30,19 +24,16 @@ run_lint-tests:
   script:
     - echo "Running lint test..."
   after_script:
-    - echo "Cleaning up temporary files..." 
-    
+    - echo "Cleaning up temporary files..."
 
 build_image:
- 
-  stage: build 
+  stage: build
   script:
     - echo "Building the Docker image..."
     - echo "Tagging the Docker image"
 
 push_image:
-
-  stage: build 
+  stage: build
   needs:
     - build_image
   script:
@@ -50,7 +41,6 @@ push_image:
     - echo "Pushing Docker image to registry..."
 
 deploy_image:
-
   stage: deploy
   script:
-    - echo "Deploying newdocker image to dev server...." 
+    - echo "Deploying new Docker image to dev server..."
