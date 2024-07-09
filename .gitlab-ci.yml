@@ -1,8 +1,8 @@
 workflow:
   rules:
-   - if: $CI_COMMIT_BRANCH branch != "main"
-     when: never
-   - always  
+    - if: $CI_COMMIT_BRANCH branch != "main"
+      when: never
+    - always  
 
 
 
