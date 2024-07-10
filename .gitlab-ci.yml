@@ -13,6 +13,7 @@ run_unit_tests:
   before_script:
     - cd app
     - npm install
+    - npm test
   script:
     # Add your test script commands here
     - echo "Running unit tests" # Example command, replace with actual tests
