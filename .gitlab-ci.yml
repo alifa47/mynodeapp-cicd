@@ -6,75 +6,16 @@ workflow:
       when: never
     - when: always  
 
-stages:
-  - test
-  - build
-  - deploy
-variables:
-  image_repository: docker.io/my-docker-id/myapp
-  image_tag: v1.0    
-
-run_unit-tests:
-  tags:
+run_unit_tests:
+  image: node:17-alpine3.14
+  tag:
     - ec2
     - docker
-    - aws
-  stage: test
-  before_script:
-    - echo "Preparing test data..."
-  script:
-    - echo "Running unit testfor micro service $shopping-cart "
-    # - npm version
-  after_script:
-    - echo "Cleaning up temporary files..."
-
-run_lint-tests:
-  tags:
-    - ec2
     - remote
-    - aws
-  stage: test
-  before_script:
-    - echo "Preparing test data..."
-    # - npm -v
-  script:
-    - echo "Running lint test..."
-  after_script:
-    - echo "Cleaning up temporary files..."
+before_script:
+  - cd app
+  - npm install    
+script:
+    - npm test
 
-build_image:
-  tags:
-    - ec2
-    - remote
-    - aws
-  only:
-    - main 
-  stage: build
-  script:
-    - echo "Building the Docker image..."
-    - echo "Tagging the Docker image $image_repository:$image_tag"
 
-push_image:
-  tags:
-    - ec2
-    - remote
-    - aws
-  only:
-   - main
-  stage: build
-  needs:
-    - build_image
-  script:
-    - echo "Logging into Docker registry..."
-    - echo "Pushing Docker image to $image_repository:$image_tag"
-
-deploy_image:
-  tags:
-    - ec2
-    - remote
-    - aws
-  only:
-   - main
-  stage: deploy
-  script:
-    - echo "Deploying new Docker image $image_repository:$image_tag dev serverto $Deployment_ENVIRONMENT"
