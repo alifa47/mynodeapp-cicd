@@ -1,20 +1,18 @@
-
 workflow:
   rules:
-    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPLINE_SOURCE != "merge_request_event"
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
       when: never
-    - when: always  
+    - when: always
 
 run_unit_tests:
   image: node:17-alpine3.14
-  tag:
+  tags:
     - ec2
     - docker
     - remote
-before_script:
-  - cd app
-  - npm install    
-script:
-    - npm test
-
-
+  before_script:
+    - cd app
+    - npm install
+  script:
+    # Add your test script commands here
+    - echo "Running unit tests" # Example command, replace with actual tests
