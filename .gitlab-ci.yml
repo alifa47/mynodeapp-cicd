@@ -1,0 +1,24 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+      when: never
+    - when: always
+
+run_unit_tests:
+  image: node:17-alpine3.14
+  tags:
+    - ec2
+    - docker
+    - remote
+  before_script:
+    - cd app
+    - npm install
+    - npm test
+  script:
+    # Add your test script commands here
+    - echo "Running unit tests" # Example command, replace with actual tests
+  artifacts:
+    when: always
+    reports:
+      junit: app/junit.xml
+
