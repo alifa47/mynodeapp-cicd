@@ -18,6 +18,7 @@ run_unit_tests:
     # Add your test script commands here
     - echo "Running unit tests" # Example command, replace with actual tests
   artifacts:
+    when: always
     reports:
       junit: app/junit.xml
 
