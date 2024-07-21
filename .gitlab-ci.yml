@@ -30,7 +30,7 @@ build_image:
     - echo "Tagging image"
 
 push_image:
-  stage: push
+  stage: build
   needs:
     - build_image
   script:
