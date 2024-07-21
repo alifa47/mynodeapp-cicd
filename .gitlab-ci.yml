@@ -1,18 +1,25 @@
+stages:
+  - test
+  - build
+  - push
+
 run-tests:
- before_script:
-   - echo "Setting up"
- script:
-   - echo "Running tests"
- after_script:
-   - echo "Tearing down"
-  
+  stage: test
+  before_script:
+    - echo "Setting up"
+  script:
+    - echo "Running tests"
+  after_script:
+    - echo "Tearing down"
 
 build_image:
+  stage: build
   script:
     - echo "Building image"
     - echo "Tagging image"
 
 push_image:
+  stage: push
   script:
     - echo "Pushing image"
     - echo "Done"
