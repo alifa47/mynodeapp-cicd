@@ -17,6 +17,9 @@ run-lint-tests:
   stage: test
   before_script:
     - echo "Setting up"
+    - chmod +x prepare-test.sh
+    - ./prepare-test.sh
+
   script:
     - echo "Running tests"
   after_script:
