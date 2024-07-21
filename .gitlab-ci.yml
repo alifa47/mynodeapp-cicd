@@ -10,7 +10,7 @@ run-tests:
   script:
     - echo "Running tests"
   after_script:
-    - echo "Tearing down"
+    - echo "Tearing down test environment"
 
 
 run-lint-tests:
