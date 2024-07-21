@@ -1,7 +1,7 @@
 stages:
   - test
   - build
-  - push
+  - deploy
 
 run-tests:
   stage: test
@@ -11,6 +11,17 @@ run-tests:
     - echo "Running tests"
   after_script:
     - echo "Tearing down"
+
+
+run-lint-tests:
+  stage: test
+  before_script:
+    - echo "Setting up"
+  script:
+    - echo "Running tests"
+  after_script:
+    - echo "Tearing down"
+
 
 build_image:
   stage: build
@@ -23,3 +34,8 @@ push_image:
   script:
     - echo "Pushing image"
     - echo "Done"
+
+deployDockerImage:
+  stage: deploy
+  script:
+    - echo "Deploying image to k8s and dev server" 
