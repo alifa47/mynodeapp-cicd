@@ -26,11 +26,13 @@ run-lint-tests:
 build_image:
   stage: build
   script:
-    - echo "Building image"
+    - worng-command "Building the docker image"
     - echo "Tagging image"
 
 push_image:
   stage: push
+  needs:
+    - build_image
   script:
     - echo "Pushing image"
     - echo "Done"
