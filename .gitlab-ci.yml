@@ -22,7 +22,7 @@ run_lint_tests:
   after_script:
     - echo "cleaning up temporary files..."
 
-build_images:
+build_image:
   stage: build
   script:
     - Wrong CMD "Building the docker iamge ..."
@@ -30,6 +30,8 @@ build_images:
   
 push_image:
   stage: build
+  needs:
+    - build_image
   script:
     - echo "Logging into docker registry..."
     - echo "Pushing the docker image to registry..."
