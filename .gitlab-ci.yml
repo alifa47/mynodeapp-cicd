@@ -25,7 +25,7 @@ run_lint_tests:
 build_images:
   stage: build
   script:
-    - echo "Building the docker iamge ..."
+    - Wrong CMD "Building the docker iamge ..."
     - echo "Tagging the docker image..."
   
 push_image:
