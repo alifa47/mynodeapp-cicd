@@ -1,0 +1,17 @@
+run_tests:
+  befor_script:
+    - echo "prepaing tast data..."
+  script:
+    - echo "running test..."
+  after_script:
+    - echo "cleang up temporary files..."
+
+buid_image:
+   script:
+     - echo "buiding the docker image..."
+     - echo "taging the docke image..."
+     
+push_image:
+  script:
+    - echo "logiing into docker registry..."     
+    - echo "pushing docker image to registry..."
