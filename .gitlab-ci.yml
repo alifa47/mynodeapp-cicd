@@ -1,5 +1,5 @@
 run_tests:
-  befor_script:
+  before_script:
     - echo "prepaing tast data..."
   script:
     - echo "running test..."
