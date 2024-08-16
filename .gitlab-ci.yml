@@ -13,5 +13,5 @@ build_image:
 
 push_image:
   script:
-    -echo "Logging into doker registry..."
-    -echo "Pushing docker image to registry"
+    - echo "Logging into doker registry..."
+    - echo "Pushing docker image to registry"
