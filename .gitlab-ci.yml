@@ -51,3 +51,6 @@ deploy_image:
   stage: deploy
   script:
     - echo "Deploying new docker image to dev server..."
+
+
+#some changes
