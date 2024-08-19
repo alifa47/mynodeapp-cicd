@@ -1,18 +1,18 @@
 run_tests:
-before_script:
-           - echo "Preparing tests data here..."
-        script:
-          - echo "Running tests...."
+    before_script:
+    - echo "preparing test data..."
+    script:
+    - echo " Running tests..."
+    after_script:
+    - echo "Cleanning up temporary files..."
 
-after_script:
-     - echo "Cleaning up temopary files.."
 
 build_image:
-     script:
-     - echo "Building the docker image.."
-     - echo "Tagging the docker image"
+  script:
+    - echo "Building the docker image..."
+    - echo "Tagging the docker image"   
 
-push_image:
-    script:
+push_iamge:
+  script:
     - echo "Logging into docker registry..."
-    - echo "Pushing docker image to registry.."
+    - echo "Pushing docker image to registry...."
