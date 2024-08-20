@@ -43,6 +43,7 @@ run_functional_tests: After deploying to the development environment, this job r
 deploy_to_staging: This job extends the .deploy template for the staging environment. It sets the necessary variables for the staging server and deploys the application, providing a near-production environment for further testing and validation.
 
 run_performance_tests: After deploying to the staging environment, this job runs performance tests to ensure the application can handle the expected load. This step helps identify and resolve performance issues before the application reaches production.
+## some changes
 
 deploy_to_prod: This job extends the .deploy template for the production environment. It is triggered manually to provide control over production releases, ensuring that only approved changes are deployed to the live environment.
 
