@@ -1,5 +1,6 @@
-pwd
+date
+pwd 
+mkdir tests-data
 ls
-mkdir "test-data"
-echo "##########################"
-ls
+echo "Hello Bash"
+
