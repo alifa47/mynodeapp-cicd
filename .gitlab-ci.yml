@@ -6,10 +6,13 @@ stages:
 run_unit_tests:
   stage: test    # defines the stages mentioned above, under the STAGES SECTION
   before_script:
+    # Instead of putting the lines below, we can pass a bash file.
     - echo "Preparing test data"
-    - pwd
-    - mkdir test-data
-    - ls
+    #- pwd
+    #- mkdir test-data
+    #- ls
+    - chmod +x prep-tests.sh
+    - ./prep-tests.sh
   script:
     - echo "Running tests..."
   after_script:
