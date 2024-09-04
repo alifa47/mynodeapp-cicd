@@ -11,10 +11,8 @@ run_unit_tests:
     #- pwd
     #- mkdir test-data
     #- ls
-    - apt-get install -y dos2unix
-    - dos2unix prep-tests.sh
-    - chmod +x prep-tests.sh
-    - ./prep-tests.sh
+    - chmod +x prepare-tests.sh
+    - ./prepare-tests.sh
   script:
     - echo "Running tests..."
   after_script:
