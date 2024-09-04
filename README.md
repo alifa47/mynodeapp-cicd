@@ -1,4 +1,4 @@
-#### This project is for the GitLab CI/CD for yvalcorp
+#### This project is for the GitLab CI/CD for yvalcorp.
 
 ##### Test
 The project uses jest library for tests. (see "test" script in package.json)
