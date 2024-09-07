@@ -33,7 +33,7 @@ build_image:
 push_image:
   stage: build
   script:
-  - echo "Logging into docker registry"
+  - wrong-code "Logging into docker registry"
   - echo "Pushing docker image to registry..."
 
 deploy_image:
