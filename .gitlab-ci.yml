@@ -27,13 +27,13 @@ run_lint_tests:
 build_image:
   stage: build
   script:
-  - echo "Building the docker image..."
+  - wrong-code "Building the docker image..."
   - echo "Tagging the docker image..."
 
 push_image:
   stage: build
   script:
-  - wrong-code "Logging into docker registry"
+  - echo "Logging into docker registry"
   - echo "Pushing docker image to registry..."
 
 deploy_image:
