@@ -54,4 +54,5 @@ deploy_image:
     - main
   stage: deploy
   script:
-  - echo "Deploy new docker image to $DEPLOYMENT_ENVIRONMENT..."
+  - echo "Deploy new docker image to $DEPLOYMENT_ENVIRONMENT using the following cofiguration file - $PROPERTIES_FILE ..."
+  - cat $PROPERTIES_FILE
