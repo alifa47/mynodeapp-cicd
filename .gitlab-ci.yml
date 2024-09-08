@@ -15,7 +15,9 @@ variables:
 
 run_unit_tests:
   tags:
-    - gitlab-ec2
+    - ec2
+    - aws
+    - remote
 
   stage: test
   before_script:
