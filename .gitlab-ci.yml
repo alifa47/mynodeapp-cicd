@@ -14,7 +14,7 @@ variables:
   image_tag: v1.0
 
 run_unit_tests:
-  image: node:17-alpine:3.14
+  image: node:22-alpine3.19
   stage: test
   before_script:
   - echo "Preparing test data..."
