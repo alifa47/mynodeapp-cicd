@@ -39,4 +39,4 @@ push_image:
 deploy_images:
     stage: deploy
     script:
-        - exho "Deploying new docker images to dev server"   
+        - echo "Deploying new docker images to dev server"   
