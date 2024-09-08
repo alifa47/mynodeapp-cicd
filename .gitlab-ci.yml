@@ -14,7 +14,9 @@ variables:
   image_tag: v1.0
 
 run_unit_tests:
-  image: node:22-alpine3.19
+  tags:
+    - gitlab-ec2
+
   stage: test
   before_script:
   - echo "Preparing test data..."
@@ -28,6 +30,9 @@ run_unit_tests:
 
 
 run_lint_tests:
+  tags:
+    - gitlab-ec2
+
   stage: test
   before_script:
   - echo "Preparing test data..."
@@ -39,6 +44,9 @@ run_lint_tests:
 
 
 build_image:
+  tags:
+    - gitlab-ec2
+
   only:
     - main
   stage: build
@@ -47,6 +55,9 @@ build_image:
   - echo "Tagging the docker image $image_repository:$image_tag"
 
 push_image:
+  tags:
+    - gitlab-ec2
+
   only:
     - main
   stage: build
@@ -57,6 +68,9 @@ push_image:
   - echo "Pushing docker image to $image_repository:$image_tag to registry..."
 
 deploy_image:
+  tags:
+    - gitlab-ec2
+
   only:
     - main
   stage: deploy
