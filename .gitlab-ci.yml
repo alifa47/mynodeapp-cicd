@@ -21,5 +21,7 @@ run_unit_tests:
   
   artifacts:
     when: always
+    paths:
+      - app/junit.xml
     reports:
       junit: app/junit.xml
