@@ -49,6 +49,6 @@ deploy_job:
   stage: deploy
   script:
     - echo "deploy new docker image to dev server"
-
+ 
 
  
