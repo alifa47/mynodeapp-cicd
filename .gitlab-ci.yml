@@ -10,10 +10,16 @@ run_unit_test:
   stage: test
   before_script:
     - echo "preparing test data..."
+    - pwd
+    - ls
+    - mkdir test-data
+    - ls
   script:
     - echo "running unit tests..."
   after_script:
     - echo "cleaning up temporary files..."
+    - rm -r test-data
+    - ls
 
  
 run_lint_test:
