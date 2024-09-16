@@ -28,7 +28,7 @@ run_lint_test:
 build_image:
   stage: build
   script:
-    - echi "building the docker image"
+    - echo "building the docker image"
     - echo "tagging up temporary files..." 
 
 push_image:
