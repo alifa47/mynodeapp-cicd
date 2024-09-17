@@ -32,11 +32,15 @@ run_lint_test:
 
 build_image:
   stage: build
+  only: 
+   - main
   script:
     - echo "building the docker image"
     - echo "tagging up temporary files..." 
 
 push_image:
+  only:
+   - main
   stage: build
   needs: 
     - build_image
@@ -46,6 +50,8 @@ push_image:
 
 
 deploy_job:
+  only:
+    - main
   stage: deploy
   script:
     - echo "deploy new docker image to dev server"
