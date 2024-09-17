@@ -1,17 +1,40 @@
-run_tests:  # jobs 
+stages:
+  - test
+  - build
+  - deploy
+
+run_unit_ests:  # jobs
+  stage: test
   before_script: # keyword
     - echo "Preparing data..."
   script:
-    - echo "Running tests..."
+    - echo "Running UNIT tests..."
+  after_script: #keyword run even after failed jobs
+    - echo "Cleaning tmp file..."
+
+run_lint_ests:  # jobs
+  stage: test
+  before_script: # keyword
+    - echo "Preparing data..."
+  script:
+    - echo "Running LINT tests..."
   after_script: #keyword run even after failed jobs
     - echo "Cleaning tmp file..."
 
 build_image:
+  stage: build
   script:
     - echo "Building the docker..."
     - echo "Tagging the docker..."
 
 push_image:
+  stage: build
   script:
     - echewfewfewfo "loggin into docker registry"
     - echo "Pushing docker to registry"
+
+
+deploy_image:
+  stage: deploy
+  script:
+    - echo "Deploy docker image"
