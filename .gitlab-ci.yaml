@@ -1,0 +1,17 @@
+run_tests:  # jobs 
+  before_script: # keyword
+    - echo "Preparing data..."
+  script:
+    - echo "Running tests..."
+  after_script: #keyword run even after failed jobs
+    - echo "Cleaning tmp file..."
+
+build_image:
+  script:
+    - echo "Building the docker..."
+    - echo "Tagging the docker..."
+
+push_image:
+  script:
+    - echo "loggin into docker registry"
+    - echo "Pushing docker to registry"
