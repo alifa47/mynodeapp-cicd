@@ -7,9 +7,8 @@ run_unit_ests:  # jobs
   stage: test
   before_script: # keyword
     - echo "Preparing data..."
-    - pwd
-    - ls
-    - mkdir test_data
+    - chmod +x prepare-test.sh
+    - ./prepare-test.sh
   script:
     - echo "Running UNIT tests..."
   after_script: #keyword run even after failed jobs
