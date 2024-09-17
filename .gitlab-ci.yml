@@ -7,15 +7,10 @@ run_unit_ests:  # jobs
   stage: test
   before_script: # keyword
     - echo "Preparing data..."
-    - chmod +x prepare-test.sh
-    - ./prepare-test.sh
   script:
     - echo "Running UNIT tests..."
   after_script: #keyword run even after failed jobs
     - echo "Cleaning tmp file..."
-    - rm -r test_data
-    - pwd
-    - ls
 
 run_lint_ests:  # jobs
   stage: test
