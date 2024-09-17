@@ -1,6 +1,6 @@
 workflow:
   rules:
-    - if: $CI_COMMIT_BRANCH != "main"
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
       when: never 
     - when: always 
 
@@ -35,6 +35,8 @@ run_lint_test:
 
 
 build_image:
+  only:
+    - main
   stage: build
  
   script:
@@ -42,6 +44,8 @@ build_image:
     - echo "tagging up temporary files..." 
 
 push_image:
+  only:
+    - main
   
   stage: build
   needs: 
@@ -52,6 +56,8 @@ push_image:
 
 
 deploy_job:
+  only:
+    - main
   
   stage: deploy
   script:
