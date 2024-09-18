@@ -1,0 +1,20 @@
+run-tests: # this is the job name inside the pipeline (yaml file)
+  
+  before_script: # this is the place where we execute the commands and pre-requisites before going to the script command list itself.
+   -echo "Preparing test data..." 
+
+  script: # Here we can write the commands that would be executed
+    - echo "running tests..."
+
+  after_script: # Here we put the commands that we would like to execute them after completion of the main script.
+   - echo "Cleaning up temporary files..."
+
+build_docker_image: # another Job
+  script: # another commands to execute here
+    - echo "Building the docker image..."
+    - echo "Tagging the docker image..."
+
+push_docker_image: # define a new job
+  script: # list commands to be executed in this job
+    - echo "Logging into docker registry..."
+    - echo "Pushing docker image to registry..."
