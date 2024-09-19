@@ -1,4 +1,4 @@
-stages: # Define stages tha tgroup sequence of jobs to be executed 
+stages: # Define stages tha tgroup sequence of jobs to be executed. Stages will let jobs run dependently, so if one job failed, other stages will be skipped insted of running all jobs in parallel. 
   - test   # Stage name
   - build
   - deploy
@@ -41,4 +41,3 @@ deploy_image: # define a new job
   script: # list commands to be executed in this job
     - echo "Deploying new docker image to dev server..."
     
-
