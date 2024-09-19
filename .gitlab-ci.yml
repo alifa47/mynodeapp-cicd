@@ -8,7 +8,7 @@ run-unit_tests: # this is the job name inside the pipeline (yaml file)
   before_script: # this is the place where we execute the commands and pre-requisites before going to the script command list itself.
    - echo "Preparing test data..." 
 
-  Script: # Here we can write the commands that would be executed
+  script: # Here we can write the commands that would be executed
     - echo "running unit tests..."
 
   after_script: # Here we put the commands that we would like to execute them after completion of the main script.
