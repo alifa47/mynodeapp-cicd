@@ -1,7 +1,8 @@
-stages: # Define stages tha tgroup sequence of jobs to be executed. Stages will let jobs run dependently, so if one job failed, other stages will be skipped insted of running all jobs in parallel. 
+stages: # Define stages tha tgroup sequence of jobs to be executed. Stages will let jobs run dependently, so if one job failed, other stages will be skipped insted of running all jobs in parallel in all stages. 
   - test   # Stage name
   - build
   - deploy
+
 
 run-unit_tests: # this is the job name inside the pipeline (yaml file)
   stage: test # Assign the job to specific stage.
@@ -14,16 +15,20 @@ run-unit_tests: # this is the job name inside the pipeline (yaml file)
   after_script: # Here we put the commands that we would like to execute them after completion of the main script.
    - echo "Cleaning up temporary files..."
 
+
 run-lint_tests: # this is the job name inside the pipeline (yaml file)
   stage: test
+  needs: # Here we define the dependency of this job. so it depends on the previous job. if hte previous job failed, then this job will NOT be executed.
+    - run-unit_tests
   before_script: # this is the place where we execute the commands and pre-requisites before going to the script command list itself.
    - echo "Preparing unit test data..." 
 
   script: # Here we can write the commands that would be executed
     - echo "running lint tests..."
 
-  after_script: # Here we put the commands that we would like to execute them after completion of the main script.
+  after_script: # Here we put the commands that we would like to execute them after completion of the main script. we can add more than one job as dependency.
    - echo "Cleaning up temporary files..."
+
 
 build_docker_image: # another Job
   stage: build
@@ -31,11 +36,16 @@ build_docker_image: # another Job
     - echo "Building the docker image..."
     - echo "Tagging the docker image..."
 
+
 push_docker_image: # define a new job
   stage: build
+  needs:
+    - build_docker_image
   script: # list commands to be executed in this job
     - echo "Logging into docker registry..."
     - echo "Pushing docker image to registry..."
+
+
 deploy_image: # define a new job
   stage: deploy
   script: # list commands to be executed in this job
