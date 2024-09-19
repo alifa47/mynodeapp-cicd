@@ -11,10 +11,12 @@ run-unit_tests: # this is the job name inside the pipeline (yaml file)
    - echo "Preparing test data..." 
 
   script: # Here we can write the commands that would be executed
+  
+  # We can reference shell script to be executed instead of writting the whole commands here.
+
     - echo "running unit tests..."
-    - pwd
-    - mkdir test-data
-    - ls 
+    - chmod +x prepare-tests.sh # grant execute permission to the SHELL script file to be run. file already uploaded on gitlab.
+    - ./prepare-tests.sh # Here we reference a SHELL script that contains commands we need to execute in this job. it is already created and uploaded into gitlab project
 
   after_script: # Here we put the commands that we would like to execute them after completion of the main script.
    - echo "Cleaning up temporary files..."
