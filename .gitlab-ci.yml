@@ -18,6 +18,8 @@ run-unit_tests: # this is the job name inside the pipeline (yaml file)
 
   after_script: # Here we put the commands that we would like to execute them after completion of the main script.
    - echo "Cleaning up temporary files..."
+   - rm -r test-data
+   - ls 
 
 
 run-lint_tests: # this is the job name inside the pipeline (yaml file)
@@ -31,8 +33,7 @@ run-lint_tests: # this is the job name inside the pipeline (yaml file)
 
   script: # Here we can write the commands that would be executed
     - echo "running lint tests..."
-    - rm -r test-data
-    - ls  
+     
   after_script: # Here we put the commands that we would like to execute them after completion of the main script. we can add more than one job as dependency.
    - echo "Cleaning up temporary files..."
 
