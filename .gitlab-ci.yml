@@ -36,6 +36,12 @@ run-lint_tests: # this is the job name inside the pipeline (yaml file)
 
 
 build_docker_image: # another Job
+  
+  # we use only to define which branch should this test run for insted on let it running with all branches which is not needed.
+  # Also, we can ue except to exclude specific test from being run in specific branch.
+
+  only:
+   - main
   stage: build
   script: # another commands to execute here
     - echo "Building the docker image..."
@@ -43,6 +49,8 @@ build_docker_image: # another Job
 
 
 push_docker_image: # define a new job
+  only:
+    - main
   stage: build
   needs:
     - build_docker_image
@@ -52,6 +60,8 @@ push_docker_image: # define a new job
 
 
 deploy_image: # define a new job
+  only:
+    - main
   stage: deploy
   script: # list commands to be executed in this job
     - echo "Deploying new docker image to dev server..."
