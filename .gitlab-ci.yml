@@ -1,0 +1,16 @@
+run_test:
+  before_script:
+    - echo "preparin the script"
+  script:
+    - echo "running the test suites"
+  after_script:
+    - echo "cleaning up the script"
+
+build_image:
+  script:
+    - echo "building the image"
+    - echo "Tagging the image"
+
+push_image:
+  script:
+    - echo "pushing the image to the registry"
