@@ -21,7 +21,7 @@ run_lint_test:
     - echo "running the lint test suites"
   after_script:
     - echo "cleaning up the script"
-    - rm -r test-dir
+    - rm -r test-data
     - ls
 
 build_image:
