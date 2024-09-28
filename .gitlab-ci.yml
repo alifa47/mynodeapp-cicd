@@ -16,10 +16,7 @@ run_lint_test:
   stage: test
   before_script:
     - echo "preparin the script"
-    - pwd
-    - ls
-    - mkdir test-dir
-    - ls
+    - ./prepare-tests.sh
   script:
     - echo "running the lint test suites"
   after_script:
