@@ -16,6 +16,7 @@ run_lint_test:
   stage: test
   before_script:
     - echo "preparin the script"
+    - chmod 755 prepare-tests.sh
     - ./prepare-tests.sh
   script:
     - echo "running the lint test suites"
