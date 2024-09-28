@@ -1,17 +1,40 @@
-run_test:
+stages:
+  - test
+  - build
+  - deploy
+
+run_uit_test:
+  stage: test
   before_script:
     - echo "preparin the script"
   script:
-    - echo "running the test suites"
+    - echo "running the unit test suites"
+  after_script:
+    - echo "cleaning up the script"
+
+run_lint_test:
+  stage: test
+  before_script:
+    - echo "preparin the script"
+  script:
+    - echo "running the lint test suites"
   after_script:
     - echo "cleaning up the script"
 
 build_image:
+  stage: build
   script:
     - echo "building the image"
     - echo "Tagging the image"
 
 push_image:
+  stage: build
   script:
     - echo "pushing the image to the registry"
-    - echo "tagging the file"
+
+deploy_image:
+  stage: deploy
+  script:
+    - echo "deploying the image to the server"
+
+ 
