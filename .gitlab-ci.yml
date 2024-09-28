@@ -25,10 +25,12 @@ build_image:
   stage: build
   script:
     - echo "building the image"
-    - echo "Tagging the image"
+    - echo "Tagging the image
 
 push_image:
   stage: build
+  needs:
+    - build_image
   script:
     - echo "pushing the image to the registry"
 
