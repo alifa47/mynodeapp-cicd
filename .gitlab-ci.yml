@@ -1,3 +1,8 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "testing"
+      when: never
+    - when: always  
 stages:
   - test
   - build
@@ -5,8 +10,6 @@ stages:
 
 run_uit_test:
   stage: test
-  only:
-    - testing
   before_script:
     - echo "preparin the script"
   script:
@@ -16,8 +19,6 @@ run_uit_test:
 
 run_lint_test:
   stage: test
-  only:
-    - testing
   before_script:
     - echo "preparin the script"
     - chmod 755 prepare-tests.sh
