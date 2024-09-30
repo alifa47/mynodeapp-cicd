@@ -1,0 +1,51 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "testing"
+      when: never
+    - when: always  
+stages:
+  - test
+  - build
+  - deploy
+
+run_uit_test:
+  stage: test
+  before_script:
+    - echo "preparin the script"
+  script:
+    - echo "running the unit test suites"
+  after_script:
+    - echo "cleaning up the script"
+
+run_lint_test:
+  stage: test
+  before_script:
+    - echo "preparin the script"
+    - chmod 755 prepare-tests.sh
+    - ./prepare-tests.sh
+  script:
+    - echo "running the lint test suites"
+  after_script:
+    - echo "cleaning up the script"
+    - rm -r test-data
+    - ls
+
+build_image:
+  stage: build
+  script:
+    - echo "building the image"
+    - echo "Tagging the image"
+
+push_image:
+  stage: build
+  needs:
+    - build_image
+  script:
+    - echo "pushing the image to the registry"
+
+deploy_image:
+  stage: deploy
+  script:
+    - echo "deploying the image to the server"
+
+ 
