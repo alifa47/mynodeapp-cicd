@@ -13,3 +13,5 @@ build_image:
 push_image:
   script:
     - echo "Logging into docker registry"
+tags:
+    - my-runner1
