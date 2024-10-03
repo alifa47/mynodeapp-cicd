@@ -21,8 +21,15 @@ run_lint_tests:
   after_script:
     - echo "After running lint tests"
 
+build_image:
+  stage: build
+  script:
+    -  echo "Building the image"
+
 push_image:
   stage: build
+  needs:
+    - build_image
   script:
     - echo "Logging into docker registry"
 
