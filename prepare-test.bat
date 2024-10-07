@@ -1,5 +1,5 @@
-@echo off
-rem Zeigt das aktuelle Verzeichnis (entspricht pwd in Unix)
+REM @echo off
+REM Zeigt das aktuelle Verzeichnis entspricht pwd in Unix
 cd
 
 rem Listet den Inhalt des aktuellen Verzeichnisses auf
