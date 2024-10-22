@@ -31,9 +31,8 @@ run_unit_tests:
 
 run_lint_tests:
   tags:
-    - ec2
-    - shell
-    - remote
+    - docker
+    - local
   stage: test
   before_script:
     - echo "Preparing test data..."
