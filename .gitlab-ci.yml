@@ -45,8 +45,6 @@ build_image:
   tags:
     - local
     - shell
-  only:
-    - main
   stage: build
   script: 
     - echo "Building the docker image..."
@@ -56,8 +54,6 @@ push_image:
   tags:
     - local
     - shell
-  only:
-    - main
   stage: build
   needs: 
     - build_image
@@ -69,8 +65,6 @@ deploy_image:
   tags:
     - local
     - shell
-  only:
-    - main
   stage: deploy
   script:
     - echo "Deploying new docker image $image_repository:$image_tag to $DEPLOYMENT_ENVIRONMENT using the following configuration file - $PROPERTIES_FILE ..."
