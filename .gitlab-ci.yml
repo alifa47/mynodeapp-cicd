@@ -4,7 +4,6 @@ workflow:
       when: never
     - when: always
 
-
 runt_unit_test:
   image: node:17-alpine3.14
   tags:
@@ -15,3 +14,7 @@ runt_unit_test:
     - npm install
   script:
     - npm test
+  artifacts:
+    when: always
+    reports:
+      junit: app/junit.xml
