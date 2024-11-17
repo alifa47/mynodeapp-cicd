@@ -1,4 +1,4 @@
-run tests: 
+run_tests: 
   before_script: 
     -echo "Preparind test data..."
   script:
@@ -6,12 +6,12 @@ run tests:
   after_script:
     -echo "Cleaning up temporary files..."
 
-  build image: 
+  build_image: 
     script:
      -echo "RBuilding the docker image..."
      -echo "Taging the docker image..."
 
-  push image: 
+  push_image: 
     script:
      -echo "Logging into docker registry.."
      -echo "Pushingbthe docker image to registry..."
