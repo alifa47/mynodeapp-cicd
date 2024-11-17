@@ -37,5 +37,5 @@ push_image:
 deploy_image:
   stage: deploy
   script: 
-    - echo" deploying new image to dev server"
+    - echo "deploying new image to dev server"
   
