@@ -43,3 +43,4 @@ deploy_image:
   script: 
     - echo "Deploying new image to dev server"
   
+ 
