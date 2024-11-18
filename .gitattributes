@@ -1,5 +1,0 @@
-# For shell scripts, enforce LF line endings
-*.sh text eol=lf
-
-# For all text files, use LF
-* text=auto
