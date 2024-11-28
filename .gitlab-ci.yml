@@ -36,6 +36,7 @@ run_lint_tests:
   stage: test
   before_script:
     - echo "Prepare test data"
+    - node --version
   script:
     - echo "Running tests.."
   after_script:
