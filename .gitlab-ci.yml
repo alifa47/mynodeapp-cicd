@@ -6,8 +6,8 @@ workflow:
     - when: always
     
 variables:
-  - VAR1: 1
-  - VAR2: 2
+  VAR1: 1
+  VAR2: 2
 
 
 stages:
