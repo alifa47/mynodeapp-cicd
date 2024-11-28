@@ -36,7 +36,7 @@ build_image:
 push_image:
   stage: build
   script:
-    - ech "Pushing to docker"
+    - echo "Pushing to docker"
 
 deploy_image:
   stage: deploy
