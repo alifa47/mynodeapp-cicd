@@ -1,8 +1,5 @@
 
-image: node:17-alpine
-
-
-
+image: alpine:3.15.1
 workflow:
   rules:
     - if: $CI_COMMIT_BRANCH != "main" &&  $CI_PIPELINE_SOURCE != "merge_request_event"
@@ -34,9 +31,11 @@ run_unit_tests:
     
 run_lint_tests:  
   stage: test
+  image: node:17-alpine
+
   before_script:
     - echo "Prepare test data"
-    - node --version
+    - node version
   script:
     - echo "Running tests.."
   after_script:
