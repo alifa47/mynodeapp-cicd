@@ -5,6 +5,10 @@ workflow:
       when: never
     - when: always
     
+variables:
+  - VAR1: 1
+  - VAR2: 2
+
 
 stages:
   - test
@@ -18,9 +22,11 @@ run_unit_tests:
     - chmod +x prepare-test.sh
     - ./prepare-test.sh
   script:
-    - echo "Running tests.."
+    - echo "Running tests.. $DEPLOYMENT_SERVER"
   after_script:
-    - echo "Cleaning up"
+    - echo "Cleaning up "
+    - cat $ENV_FILE
+    - echo "$VAR1/$VAR2"
     
 run_lint_tests:  
   stage: test
