@@ -31,7 +31,7 @@ build_image:
     - main
   stage: build
   script:
-    - echo "building the docker images"
+    - echo "building the docker "
 
 push_image:
   only:
