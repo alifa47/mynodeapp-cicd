@@ -9,7 +9,7 @@ run_unit_tests:
   before_script:
     - echo "Prepare test data"
   script:
-    - echo "Running tests..
+    - echo "Running tests..""
   after_script:
     - echo "Cleaning up"
   
@@ -19,7 +19,6 @@ run_lint_tests:
     - echo "Prepare test data"
   script:
     - echo "Running tests.."
-
   after_script:
     - echo "Cleaning up"
 
