@@ -27,7 +27,7 @@ run_lint_tests:
 build_image:
   stage: build
   script:
-    - ech "building the docker images"
+    - echo "building the docker images"
 
 push_image:
   stage: build
