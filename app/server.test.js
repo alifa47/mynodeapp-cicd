@@ -7,7 +7,7 @@ test('main index.html file exists', () => {
 });
 
 test('Dockerfile exists', () => {
-  const filePath = path.join(__dirname, "..", "Dockerfile")
+  const filePath = path.join(__dirname, "..", "Dockerfil")
   expect(fs.existsSync(filePath)).toBeTruthy();
 });
 
