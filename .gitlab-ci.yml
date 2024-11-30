@@ -10,7 +10,7 @@ workflow:
 stages:
   - test
   - build
-  
+
 run_unit_tests:
   image: node:latest
   stage: test
@@ -34,7 +34,7 @@ build_image:
   tags:
     - local
     - shell
-   script:
+  script:
     - docker build -t registry.gitlab.com/starteja.007/mynodeapp-cicd-project:1.0 .
 
 push_image:
