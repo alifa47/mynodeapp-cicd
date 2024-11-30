@@ -36,7 +36,8 @@ build_image:
     - shell
   script:
     - echo "Image - $CI_REGISTRY_IMAGE"
-    - docker build --tag $CI_REGISTRY_IMAGE:1.0 .
+    - export DOCKER_BUILDKIT=0
+    - docker build -t $CI_REGISTRY_IMAGE:1.0 .
 
 push_image:
   stage: build
