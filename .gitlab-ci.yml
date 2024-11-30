@@ -11,23 +11,23 @@ stages:
   - test
   - build
 
-# run_unit_tests:
-#   image: node:latest
-#   stage: test
-#   tags:
-#     - local
-#     - docker
-#   before_script:
-#     - cd app
-#     - npm install
-#   script:
-#     - npm test
-#   artifacts:
-#     when: always
-#     paths:
-#       - app/junit.xml
-#     reports:
-#       junit: app/junit.xml
+run_unit_tests:
+  image: node:latest
+  stage: test
+  tags:
+    - local
+    - docker
+  before_script:
+    - cd app
+    - npm install
+  script:
+    - npm test
+  artifacts:
+    when: always
+    paths:
+      - app/junit.xml
+    reports:
+      junit: app/junit.xml
 
 build_image:
   stage: build
@@ -52,6 +52,6 @@ push_image:
     - echo "Image - $CI_REGISTRY_IMAGE"
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
-    - docker push $CI_REGISTRY_IMAGE:1.0
+    - docker push registry.gitlab.com/starteja.007/mynodeapp-cicd-project:1.0
   
 
