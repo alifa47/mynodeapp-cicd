@@ -35,7 +35,7 @@ build_image:
     - local
     - shell
   script:
-    - docker build -t registry.gitlab.com/starteja.007/mynodeapp-cicd-project:1.0 .
+    - docker build -t $CI_REGISTRY_IMAGE:1.0 .
 
 push_image:
   stage: build
@@ -45,8 +45,12 @@ push_image:
     - local
     - shell
   before_script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com
+    - echo "Username - $CI_REGISTRY_USER"
+    - echo "Password - $CI_REGISTRY_PASSWORD"
+    - echo "Registry - $CI_REGISTRY"
+    - echo "Image - $CI_REGISTRY_IMAGE"
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
-    - docker push registry.gitlab.com/starteja.007/mynodeapp-cicd-project:1.0
+    - docker push $CI_REGISTRY_IMAGE:1.0
   
 
