@@ -16,3 +16,8 @@ run_unit_tests:
     - npm install
   script:
     - npm test
+  artificats:
+    when: always
+    reports:
+      junit: app/junit.xml
+
