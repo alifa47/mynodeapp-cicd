@@ -17,6 +17,10 @@ stages:
   - deploy
 
 run_unit_tests:  
+  tags:
+    - aws
+    - ubuntu
+    - ec2
   stage: test
   before_script:
     - echo "Prepare test data"
@@ -43,6 +47,9 @@ run_lint_tests:
 
 
 build_image:
+  tags:
+    - local
+    - windows
   only:
     - main
   stage: build
