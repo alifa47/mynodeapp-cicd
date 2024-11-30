@@ -7,9 +7,10 @@ workflow:
     - when: always
     
 
-stage:
+stages:
   - test
   - build
+  
 run_unit_tests:
   image: node:latest
   stage: test
