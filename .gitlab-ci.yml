@@ -1,0 +1,70 @@
+
+image: alpine:3.15.1
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" &&  $CI_PIPELINE_SOURCE != "merge_request_event"
+      when: never
+    - when: always
+    
+
+stages:
+  - test
+  - build
+  - deploy
+
+# run_unit_tests:
+#   image: node:latest
+#   stage: test
+#   tags:
+#     - local
+#     - docker
+#   before_script:
+#     - cd app
+#     - npm install
+#   script:
+#     - npm test
+#   artifacts:
+#     when: always
+#     paths:
+#       - app/junit.xml
+#     reports:
+#       junit: app/junit.xml
+
+# build_image:
+#   stage: build
+#   tags:
+#     - local
+#     - shell
+#   script:
+#     - echo "Image - $CI_REGISTRY_IMAGE"
+#     - docker build -t registry.gitlab.com/starteja.007/mynodeapp-cicd-project:1.0 .
+
+# push_image:
+#   stage: build
+#   needs:
+#     - build_image
+#   tags:
+#     - local
+#     - shell
+#   before_script:
+#     - echo "Username - $CI_REGISTRY_USER"
+#     - echo "Password - $CI_REGISTRY_PASSWORD"
+#     - echo "Registry - $CI_REGISTRY"
+#     - echo "Image - $CI_REGISTRY_IMAGE"
+#     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+#   script:
+#     - docker push registry.gitlab.com/starteja.007/mynodeapp-cicd-project:1.0
+
+
+delpoy_image:
+  stage: deploy
+  tags:
+    - local
+    - shell
+  before_script:
+    - chmod 400 $DEPLOYMENT_SSH_KEY 
+  script:
+    - ssh -o StrictHostKeyChecking=no -i $DEPLOYMENT_SSH_KEY ubuntu@ec2-3-82-36-27.compute-1.amazonaws.com "docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY && docker run -d -p 3000:3000 registry.gitlab.com/starteja.007/mynodeapp-cicd-project:1.0"
+  
+
+
