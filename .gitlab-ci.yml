@@ -59,8 +59,7 @@ push_image:
 delpoy_image:
   stage: deploy
   tags:
-    - ec2
-    - remote
+    - local
     - shell
   before_script:
     - chmod 400 $DEPLOYMENT_SSH_KEY 
