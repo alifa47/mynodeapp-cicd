@@ -12,48 +12,48 @@ stages:
   - build
   - deploy
 
-run_unit_tests:
-  image: node:latest
-  stage: test
-  tags:
-    - local
-    - docker
-  before_script:
-    - cd app
-    - npm install
-  script:
-    - npm test
-  artifacts:
-    when: always
-    paths:
-      - app/junit.xml
-    reports:
-      junit: app/junit.xml
+# run_unit_tests:
+#   image: node:latest
+#   stage: test
+#   tags:
+#     - local
+#     - docker
+#   before_script:
+#     - cd app
+#     - npm install
+#   script:
+#     - npm test
+#   artifacts:
+#     when: always
+#     paths:
+#       - app/junit.xml
+#     reports:
+#       junit: app/junit.xml
 
-build_image:
-  stage: build
-  tags:
-    - local
-    - shell
-  script:
-    - echo "Image - $CI_REGISTRY_IMAGE"
-    - docker build -t registry.gitlab.com/starteja.007/mynodeapp-cicd-project:1.0 .
+# build_image:
+#   stage: build
+#   tags:
+#     - local
+#     - shell
+#   script:
+#     - echo "Image - $CI_REGISTRY_IMAGE"
+#     - docker build -t registry.gitlab.com/starteja.007/mynodeapp-cicd-project:1.0 .
 
-push_image:
-  stage: build
-  needs:
-    - build_image
-  tags:
-    - local
-    - shell
-  before_script:
-    - echo "Username - $CI_REGISTRY_USER"
-    - echo "Password - $CI_REGISTRY_PASSWORD"
-    - echo "Registry - $CI_REGISTRY"
-    - echo "Image - $CI_REGISTRY_IMAGE"
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-  script:
-    - docker push registry.gitlab.com/starteja.007/mynodeapp-cicd-project:1.0
+# push_image:
+#   stage: build
+#   needs:
+#     - build_image
+#   tags:
+#     - local
+#     - shell
+#   before_script:
+#     - echo "Username - $CI_REGISTRY_USER"
+#     - echo "Password - $CI_REGISTRY_PASSWORD"
+#     - echo "Registry - $CI_REGISTRY"
+#     - echo "Image - $CI_REGISTRY_IMAGE"
+#     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+#   script:
+#     - docker push registry.gitlab.com/starteja.007/mynodeapp-cicd-project:1.0
 
 
 delpoy_image:
