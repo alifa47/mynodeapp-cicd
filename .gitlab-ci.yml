@@ -61,8 +61,6 @@ delpoy_image:
   tags:
     - local
     - shell
-  before_script:
-    - chmod 400 $DEPLOYMENT_SSH_KEY 
   script:
     - ssh -o StrictHostKeyChecking=no -i $DEPLOYMENT_SSH_KEY ubuntu@ec2-3-82-36-27.compute-1.amazonaws.com "docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY && docker run -d -p 3000:3000 registry.gitlab.com/starteja.007/mynodeapp-cicd-project:1.0"
   
