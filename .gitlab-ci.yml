@@ -4,6 +4,7 @@ stages:
   - test
   - build
   - push
+  - deploy
 
 run_test:
   stage: test
@@ -22,7 +23,13 @@ build_image:
 
 
 push_image:
-  stage: push
+  stage: build
+  depends_on: build_image
   script:
     - echo "Logging the docker images"
     - echo "Pushing docker images"
+
+deployment:
+  stage: deploy
+  script:
+    - echo "Initializing deployment "
