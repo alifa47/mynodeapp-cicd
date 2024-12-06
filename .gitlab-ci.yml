@@ -24,7 +24,7 @@ build_image:
 
 push_image:
   stage: build
-  depends_on:
+  needs:
     - build_image
   script:
     - echo "Logging the docker images"
