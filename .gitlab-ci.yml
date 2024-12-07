@@ -1,8 +1,9 @@
 ### File name will be ".gitlab-ci.yml"
 workflow:
-  - if: $CI_COMMIT_BRANCH != "main"
-    when: never
-  - when: always
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main"
+      when: never
+    - when: always
 
 
 stages:
