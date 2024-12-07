@@ -1,4 +1,9 @@
 ### File name will be ".gitlab-ci.yml"
+workflow:
+  - if: $CI_COMMIT_BRANCH != "main"
+    when: never
+  - when: always
+
 
 stages:
   - test
@@ -24,7 +29,7 @@ build_image:
 
 push_image:
   stage: build
-  needs:
+  needs:      # depends on. If "build_image" job is failed, "push_image" job is skipped.
     - build_image
   script:
     - echo "Logging the docker images"
