@@ -6,7 +6,7 @@ workflow:
     - when: always
 
 variables:
-  - MICRO_SERVICE: "test"
+  MICRO_SERVICE: "test"
 
 
 stages:
