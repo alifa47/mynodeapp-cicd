@@ -23,6 +23,7 @@ run_test:
   stage: test
   before_script:
     - echo "This job will complete before $MICRO_SERVICE "
+    - npm version
   script:
     - echo "running test"
   after_script:
