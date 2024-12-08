@@ -20,10 +20,11 @@ stages:
   - deploy
 
 run_test:
+  image: nginx
   stage: test
   before_script:
     - echo "This job will complete before $MICRO_SERVICE "
-    - npm version
+    - nginx version
   script:
     - echo "running test"
   after_script:
