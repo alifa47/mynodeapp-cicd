@@ -1,0 +1,15 @@
+run_tests:
+  before_script: # will run before the test data
+    - echo "Preparing the test data"
+  script:
+    - echo "runing test...."
+
+build_image:
+  script:
+    - echo "building the docker image"
+    - echo "tagging the docker image"
+
+push_image:
+  script:
+    - echo "Logging into docker registry"
+    - echo "Pushing docker image to registry"
