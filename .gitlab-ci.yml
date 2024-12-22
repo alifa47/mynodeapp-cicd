@@ -26,6 +26,8 @@ build_image:
   stage: build
   script:
     - echo "building the docker image"
+  only:
+    - main
 
 push_image:
   stage: build
@@ -33,10 +35,14 @@ push_image:
     - build_image 
   script:
     - echo "pushing image"
+  only:
+    - main
   
 
 deploy_image:
   stage: deploy
   script:
     - echo "Logging and pushing into docker registry"
+  only:
+    - main
 
