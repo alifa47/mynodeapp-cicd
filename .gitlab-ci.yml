@@ -47,6 +47,6 @@ deploy_image:
   only:
     - main
   script:
-    - echo "Logging and pushing into docker registry"
+    - echo "Lo0gging and pushing into docker registry"
 
 
