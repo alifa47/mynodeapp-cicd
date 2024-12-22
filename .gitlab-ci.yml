@@ -8,7 +8,7 @@ run_unit_tests:
   before_script: # will run before the test data
     - echo "Preparing the test data"
     - ls
-    - chmod +x prepare-test.sh
+    - chmod +x prepare-tests.sh
     - ./prepare-test.sh
   script:
     - echo "runing test...."
