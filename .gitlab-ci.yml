@@ -7,6 +7,10 @@ run_unit_tests:
   stage: test
   before_script: # will run before the test data
     - echo "Preparing the test data"
+    - pwd
+    - ls 
+    - mkdir test-data
+    - ls
   script:
     - echo "runing test...."
   after_script:
