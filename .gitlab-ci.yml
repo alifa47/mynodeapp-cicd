@@ -9,7 +9,7 @@ run_unit_tests:
     - echo "Preparing the test data"
     - ls
     - chmod +x prepare-tests.sh
-    - ./prepare-test.sh
+    - ./prepare-tests.sh
   script:
     - echo "runing test...."
     - rm -rvf test-data
