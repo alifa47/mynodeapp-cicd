@@ -13,6 +13,7 @@ run_unit_tests:
     - ls
   script:
     - echo "runing test...."
+    - rm -rvf test-data
   after_script:
     - echo "cleaning the data test"
 
