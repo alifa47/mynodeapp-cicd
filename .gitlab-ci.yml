@@ -25,8 +25,8 @@ build_image:
 
 push_image:
   stage: build
-  needs:
-    - build_image
+  needs: # it needs build_image jobs to run before push image runs
+    - build_image 
   script:
     - echo "pushing image"
   
