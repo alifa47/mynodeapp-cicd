@@ -24,6 +24,12 @@ build_image:
     - echo "building the docker image"
     - echo "tagging the docker image"
 
+build_image2:
+  stage: build
+  script:
+    - eco "building the docker image"
+    - echo "tagging the docker image"
+
 push_image:
   stage: deploy
   script:
