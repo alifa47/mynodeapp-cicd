@@ -7,13 +7,10 @@ run_unit_tests:
   stage: test
   before_script:
     - echo "Preparing test data..."
-    - chmod +x prepare-tests.sh
-    - ./prepare-tests.sh
   script:
     - echo "Running Unit Tests..."
   after_script:
     - echo "Cleaning the temporary files..."
-    - rm -r test-data
     
 run_Lint_tests:
   stage: test
@@ -25,12 +22,16 @@ run_Lint_tests:
     - echo "Cleaning the temporary files..."
 
 build_image:
+  only:
+    - main
   stage: build
   script:
     - echo "Building the docker image..."
     - echo "Tagging the docker image..."
 
 push_image:
+  only:
+    - main
   stage: build
   needs:               #new addition
     - build_image      #new addition
@@ -39,6 +40,8 @@ push_image:
     - echo "Pushing docker image to registry..."
     
 deploy_image:
+  only:
+    - main
   stage: deploy
   script:
     - echo "Deploying new docker image to dev server..."
