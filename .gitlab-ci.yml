@@ -1,8 +1,11 @@
 workflow:
   rules:
-    - if: $CI_Commit_BRANCH != main
+    - if: $CI_COMMIT_BRANCH != "main"
       when: never          #dont run this not the main branch
     - when: always   #else block
+
+
+
 
 stages:
   - test
