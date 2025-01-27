@@ -1,4 +1,4 @@
-Stages:
+stages:
     - test
     - build
     - deploy
@@ -37,4 +37,3 @@ deploy_image:
     stage: deploy
     script:
     - echo "deploying new docker image to dev server ..."
-    - echo "Pushing docker image to registry..."
