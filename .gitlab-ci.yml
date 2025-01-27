@@ -36,4 +36,4 @@ push_image:
 deploy_image:
     stage: deploy
     script:
-        - echo "deployinh new docker image to dev server ..."
+    - echo "deployinh new docker image to dev server ..."
