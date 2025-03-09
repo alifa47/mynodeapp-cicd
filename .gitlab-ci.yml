@@ -1,0 +1,54 @@
+stages:
+  - test
+  - build
+  - deploy
+run_unit_test:
+  stage: test
+  before_script:
+   - echo "Preparing test data.."
+   - pwd
+   - mkdir test_data
+  script:
+   - echo "Running Unit tests"
+   - ls test_data
+  after_script:
+   - echo "Cleaning up  test data.."
+   - rm test_data
+
+run_lint_test:
+  stage: test
+  before_script:
+   - echo "Preparing test data.."
+  script:
+   - echo "Running Lint tests"
+  after_script:
+   - echo "Cleaning up  test data.."
+
+
+build_image:
+  stage: build
+  only:
+    - main
+  needs:
+   - run_unit_test
+   - run_lint_test
+  script:
+   - echo "Building the docker image"
+   - echo "Tagging the docker image"
+
+push_image:  
+  stage: build
+  only:
+    - main
+  needs:
+   - build_image
+  script:
+   - echo "Logging in to docker hub"
+   - echo "Pushing the docker image to docker hub"
+
+deploy_app:  
+  stage: deploy
+  only:
+    - main
+  script:
+   - echo "LDeploying application to dev server"
