@@ -44,6 +44,8 @@ build_image:
 
 push_image:  
   stage: build
+  only:
+    - main
   needs:
    - build_image
   script:
@@ -52,5 +54,7 @@ push_image:
 
 deploy_app:  
   stage: deploy
+  only:
+    - main
   script:
    - echo "LDeploying application to dev server"
