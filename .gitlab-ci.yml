@@ -1,3 +1,9 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main"
+      when: never
+    - when: always
+
 stages:
   - test
   - build
@@ -38,8 +44,6 @@ build_image:
 
 push_image:  
   stage: build
-  only:
-    - main
   needs:
    - build_image
   script:
@@ -48,7 +52,5 @@ push_image:
 
 deploy_app:  
   stage: deploy
-  only:
-    - main
   script:
    - echo "LDeploying application to dev server"
