@@ -1,6 +1,6 @@
 workflow:
   rules:
-    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPPELINE_SOURCE != "merge_request_event"
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
       when: never
     - when: always
 
@@ -44,6 +44,8 @@ build_image:
 
 push_image:  
   stage: build
+  only:
+    - main
   needs:
    - build_image
   script:
@@ -52,5 +54,7 @@ push_image:
 
 deploy_app:  
   stage: deploy
+  only:
+    - main
   script:
    - echo "LDeploying application to dev server"
