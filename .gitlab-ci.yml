@@ -11,7 +11,7 @@ Docker_build_job:
  - echo "Build Dcoker Image"
  - echo "Image Buils Successfully"
 
- update_registry:
-   script: 
+update_registry:
+  script: 
    - echo "Logging into registy"
    - echo "Image push to resgistry and updated"
