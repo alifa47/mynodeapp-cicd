@@ -8,6 +8,11 @@ stages:
   - test
   - build
   - deploy
+
+variables:
+  image_repository: "docker.io.papaarthu/mynodeapp"
+  image_tag: "v1.0.0"
+
 run_unit_test:
   stage: test
   before_script:
@@ -15,7 +20,7 @@ run_unit_test:
    - pwd
    - mkdir test_data
   script:
-   - echo "Running Unit tests"
+   - echo "Running Unit tests for $MICROSERVICE_NAME"
    - ls test_data
   after_script:
    - echo "Cleaning up  test data.."
@@ -40,7 +45,7 @@ build_image:
    - run_lint_test
   script:
    - echo "Building the docker image"
-   - echo "Tagging the docker image"
+   - echo "Tagging the docker image $image_repository:$image_tag"
 
 push_image:  
   stage: build
@@ -57,4 +62,4 @@ deploy_app:
   only:
     - main
   script:
-   - echo "LDeploying application to dev server"
+   - echo "Deploying application to $DEPLOYMENT_ENVIRONMENT"
