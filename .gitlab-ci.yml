@@ -1,0 +1,17 @@
+test_job:
+ before_script:
+ - echo "Create A VENV "
+ script:
+ - echo "Run Py test "
+ after_script:
+ - echo "Clean the venv"
+
+Docker_build_job:
+ script:
+ - echo "Build Dcoker Image"
+ - echo "Image Buils Successfully"
+
+ update_registry:
+   script: 
+   - echo "Logging into registy"
+   - echo "Image push to resgistry and updated"
