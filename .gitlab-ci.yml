@@ -1,15 +1,15 @@
 test_job:
   before_script:
-  - echo "Create A VENV "
+   - echo "Create A VENV "
   script:
-  - echo "Run Py test "
+   - echo "Run Py test "
   after_script:
-  - echo "Clean the venv"
+   - echo "Clean the venv"
 
 Docker_build_job:
   script:
-  - echo "Build Dcoker Image"
-  - echo "Image Buils Successfully"
+    - wrong_commnd "Build Dcoker Image"
+    - echo "Image Buils Successfully"
 
 update_registry:
   script: 
