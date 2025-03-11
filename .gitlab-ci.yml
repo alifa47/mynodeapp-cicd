@@ -1,17 +1,38 @@
-test_job:
+stages:
+  - test
+  - build
+  - deploy
+
+Unit_test_job:
+  stage: test
   before_script:
    - echo "Create A VENV "
   script:
-   - echo "Run Py test "
+   - echo "Run unit test "
+  after_script:
+   - echo "Clean the venv"
+Lint_test_job:
+  stage: test
+  before_script:
+   - echo "Create A VENV "
+  script:
+   - echo "Run lint test "
   after_script:
    - echo "Clean the venv"
 
 Docker_build_job:
+  stage: build
   script:
     - echo "Build Dcoker Image"
     - echo "Image Buils Successfully"
 
 update_registry:
+  stage: build
   script: 
     - echo "Logging into registy"
     - echo "Image"
+
+deploy_image:
+  stage: deploy
+  script:
+  - echo "Deployed to dev server..."  
