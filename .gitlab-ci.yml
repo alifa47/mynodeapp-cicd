@@ -13,5 +13,5 @@ Docker_build_job:
 
 update_registry:
   script: 
-  - echo "Logging into registy"
-  - echo "Image push to resgistry and updated"
+    - echo "Logging into registy"
+    - echo "Image"
