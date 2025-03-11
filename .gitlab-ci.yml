@@ -23,11 +23,13 @@ Lint_test_job:
 Docker_build_job:
   stage: build
   script:
-    - echo "Build Dcoker Image"
+    - echowrong "Build Dcoker Image"
     - echo "Image Buils Successfully"
 
 update_registry:
   stage: build
+  needs:
+    - Docker_build_job
   script: 
     - echo "Logging into registy"
     - echo "Image"
