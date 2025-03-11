@@ -8,7 +8,7 @@ test_job:
 
 Docker_build_job:
   script:
-    - wrong_commnd "Build Dcoker Image"
+    - echo "Build Dcoker Image"
     - echo "Image Buils Successfully"
 
 update_registry:
