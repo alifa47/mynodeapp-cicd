@@ -4,7 +4,7 @@ run_tests:
   script:
     - echo "Running Tests.."
   after_script:
-    - echo "Cleaning up temporary files.."  # Fixed indentation (used spaces instead of tabs)
+    - echo "Cleaning up temporary files."  # Fixed indentation (used spaces instead of tabs)
 
 build_image:
   script:
