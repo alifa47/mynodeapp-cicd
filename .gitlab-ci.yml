@@ -4,13 +4,14 @@ run_tests:
   script:
     - echo "Running Tests.."
   after_script:
-	- echo "Cleaning up temporary files.."
+    - echo "Cleaning up temporary files.."  # Fixed indentation (used spaces instead of tabs)
+
 build_image:
   script:
-	- echo "Building the docker image.."
-	- echo "Tagging the docker image.."
-		
+    - echo "Building the docker image.."
+    - echo "Tagging the docker image.."
+
 push_image:
   script:
-	- echo "Logging into the docker registry.."
-	- echo "Pushing docker image to registry.."
+    - echo "Logging into the docker registry.."
+    - echo "Pushing docker image to registry.."
