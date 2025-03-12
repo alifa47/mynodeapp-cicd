@@ -5,7 +5,6 @@ run_tests:
     - echo "Running Tests.."
   after_script:
 	- echo "Cleaning up temporary files.."
-		
 build_image:
   script:
 	- echo "Building the docker image.."
