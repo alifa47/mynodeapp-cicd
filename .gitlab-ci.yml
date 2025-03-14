@@ -25,6 +25,7 @@ run_unit_test:
   script:
    - echo "Running Unit tests for $MICROSERVICE_NAME"
    - ls test_data
+   - npm version
   after_script:
    - echo "Cleaning up  test data.."
    - rm test_data
