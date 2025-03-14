@@ -14,6 +14,9 @@ variables:
   image_tag: "v1.0.0"
 
 run_unit_test:
+  tags:
+    - local
+    - ubuntu
   stage: test
   before_script:
    - echo "Preparing test data.."
@@ -27,6 +30,9 @@ run_unit_test:
    - rm test_data
 
 run_lint_test:
+  tags:
+    - local
+    - ubuntu
   stage: test
   before_script:
    - echo "Preparing test data.."
@@ -37,6 +43,9 @@ run_lint_test:
 
 
 build_image:
+  tags:
+    - local
+    - ubuntu
   stage: build
   only:
     - main
@@ -47,7 +56,10 @@ build_image:
    - echo "Building the docker image"
    - echo "Tagging the docker image $image_repository:$image_tag"
 
-push_image:  
+push_image: 
+  tags:
+    - local
+    - ubuntu 
   stage: build
   only:
     - main
@@ -58,6 +70,9 @@ push_image:
    - echo "Pushing the docker image to docker hub"
 
 deploy_app:  
+  tags:
+    - local
+    - ubuntu
   stage: deploy
   only:
     - main
