@@ -31,8 +31,9 @@ run_unit_test:
 
 run_lint_test:
   tags:
-    - local
-    - ubuntu
+    - aws
+    - ec2
+    - remote
   stage: test
   before_script:
    - echo "Preparing test data.."
@@ -44,8 +45,9 @@ run_lint_test:
 
 build_image:
   tags:
-    - local
-    - ubuntu
+    - aws
+    - ec2
+    - remote
   stage: build
   only:
     - main
@@ -58,8 +60,9 @@ build_image:
 
 push_image: 
   tags:
-    - local
-    - ubuntu 
+    - aws
+    - ec2
+    - remote
   stage: build
   only:
     - main
@@ -71,8 +74,9 @@ push_image:
 
 deploy_app:  
   tags:
-    - local
-    - ubuntu
+    - aws
+    - ec2
+    - remote
   stage: deploy
   only:
     - main
