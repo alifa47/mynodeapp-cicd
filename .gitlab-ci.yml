@@ -14,6 +14,7 @@ variables:
   image_tag: "v1.0.0"
 
 run_unit_test:
+  image: 18.17-alpine3.17
   tags:
     - docker
     - ec2
@@ -33,7 +34,7 @@ run_unit_test:
 
 run_lint_test:
   tags:
-    - aws
+    - docker
     - ec2
     - remote
   stage: test
