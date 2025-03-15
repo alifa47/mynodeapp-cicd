@@ -28,7 +28,7 @@ run_unit_test:
    - npm version
   after_script:
    - echo "Cleaning up  test data.."
-   - rm test_data
+   - rmdir test_data
 
 run_lint_test:
   tags:
