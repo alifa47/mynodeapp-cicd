@@ -15,7 +15,7 @@ variables:
 
 run_unit_test:
   tags:
-    - aws
+    - docker
     - ec2
     - remote
   stage: test
