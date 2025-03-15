@@ -15,8 +15,9 @@ variables:
 
 run_unit_test:
   tags:
-    - local
-    - ubuntu
+    - aws
+    - ec2
+    - remote
   stage: test
   before_script:
    - echo "Preparing test data.."
