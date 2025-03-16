@@ -14,4 +14,4 @@ run_unit_test:
     - cd app
     - npm install
   script:
-    - npm install
+    - npm test
