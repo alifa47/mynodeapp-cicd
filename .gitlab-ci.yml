@@ -3,85 +3,15 @@ workflow:
     - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
       when: never
     - when: always
-
-stages:
-  - test
-  - build
-  - deploy
-
-variables:
-  image_repository: "docker.io.papaarthu/mynodeapp"
-  image_tag: "v1.0.0"
-
 run_unit_test:
-  image: node:18.17-alpine3.17
+  image: node:17-alpine3.4
   tags:
+    - ec2
     - docker
-    - ec2
     - remote
-  stage: test
+  
   before_script:
-   - echo "Preparing test data.."
-   - pwd
-   - mkdir test_data
+    - cd app
+    - npm install
   script:
-   - echo "Running Unit tests for $MICROSERVICE_NAME"
-   - ls test_data
-   - npm version
-  after_script:
-   - echo "Cleaning up  test data.."
-   - rmdir test_data
-
-run_lint_test:
-  tags:
-    - docker
-    - ec2
-    - remote
-  stage: test
-  before_script:
-   - echo "Preparing test data.."
-  script:
-   - echo "Running Lint tests"
-  after_script:
-   - echo "Cleaning up  test data.."
-
-
-build_image:
-  tags:
-    - aws
-    - ec2
-    - remote
-  stage: build
-  only:
-    - main
-  needs:
-   - run_unit_test
-   - run_lint_test
-  script:
-   - echo "Building the docker image"
-   - echo "Tagging the docker image $image_repository:$image_tag"
-
-push_image: 
-  tags:
-    - aws
-    - ec2
-    - remote
-  stage: build
-  only:
-    - main
-  needs:
-   - build_image
-  script:
-   - echo "Logging in to docker hub"
-   - echo "Pushing the docker image to docker hub"
-
-deploy_app:  
-  tags:
-    - aws
-    - ec2
-    - remote
-  stage: deploy
-  only:
-    - main
-  script:
-   - echo "Deploying application to $DEPLOYMENT_ENVIRONMENT"
+    - npm install
