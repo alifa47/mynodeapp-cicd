@@ -19,6 +19,6 @@ run_unit_test:
     reports:
       junit: app/junit.xml
     untracked: false
-    when: on_success
+    when: always
     access: all
     expire_in: 30 days
