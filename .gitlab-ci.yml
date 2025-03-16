@@ -18,6 +18,8 @@ run_unit_test:
   artifacts:
     reports:
       junit: app/junit.xml
+    path:
+      - "app/junit.xml"
     untracked: false
     when: always
     access: all
