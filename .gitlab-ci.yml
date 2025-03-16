@@ -15,3 +15,10 @@ run_unit_test:
     - npm install
   script:
     - npm test
+  artifacts:
+    reports:
+      junit: app/junit.xml
+    untracked: false
+    when: on_success
+    access: all
+    expire_in: 30 days
