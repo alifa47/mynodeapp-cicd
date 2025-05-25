@@ -11,7 +11,7 @@ run_unittest_tests:
   - echo "hello before_script"
   - pwd
   - ls
-  - mdkir khaled
+  - mkdir khaled
   - ls
 
   script:
