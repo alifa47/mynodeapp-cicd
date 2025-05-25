@@ -1,0 +1,21 @@
+run_tests:
+  before_script: 
+  - echo "hello before_script"
+  
+  - echo "hello before_script"
+  script:
+   - echo "hello run_tests"
+  after_script:
+   - echo "hello run_tests"
+
+
+build_image:
+  
+  script:
+   - echo "hello build_image"
+
+
+push_image:
+  
+  script:
+   - echo "hello push_image"
