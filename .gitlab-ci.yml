@@ -9,11 +9,16 @@ run_unittest_tests:
   stage: test
   before_script: 
   - echo "hello before_script"
+  - pwd
+  - ls
+  - mdkir khaled
+  - ls
 
   script:
    - echo "hello run_unittest_tests"
   after_script:
    - echo "hello run_unittest_tests"
+   - ls
 
 
 run_lint_tests:
