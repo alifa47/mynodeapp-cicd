@@ -18,7 +18,7 @@ stages:
 
 run_unittest_tests:
   tags:
-    -  from windows 
+    -  windows 
   stage: test
   before_script: 
   - npm version
@@ -34,7 +34,7 @@ run_unittest_tests:
 
 run_lint_tests:
   tags:
-  -  from windows 
+  -  windows 
   stage: test
   before_script: 
   - echo "hello before_script"
