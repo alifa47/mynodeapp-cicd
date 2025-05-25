@@ -1,3 +1,7 @@
+image: node:17-alpine
+
+
+
 workflow:
    rules:
       - if: $CI_COMMIT_BRANCH != "main" 
