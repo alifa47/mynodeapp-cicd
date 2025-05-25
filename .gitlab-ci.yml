@@ -9,8 +9,8 @@ run_unittest_tests:
   stage: test
   before_script: 
   - echo "hello before_script"
-  - chmod +x  prepare.sh
-  - ./prepare.sh
+  - chmod +x  prepare-tests.sh 
+  - ./prepare-tests.sh 
   script:
    - echo "hello run_unittest_tests"
   after_script:
