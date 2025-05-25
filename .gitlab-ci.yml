@@ -9,11 +9,8 @@ run_unittest_tests:
   stage: test
   before_script: 
   - echo "hello before_script"
-  - pwd
-  - ls
-  - mkdir khaled
-  - ls
-
+  - chmod +x  prepare.sh
+  - ./prepare.sh
   script:
    - echo "hello run_unittest_tests"
   after_script:
