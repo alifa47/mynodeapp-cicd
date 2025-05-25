@@ -18,7 +18,7 @@ stages:
 
 run_unittest_tests:
   tags:
-    -  ec2 
+    -  windows  
   stage: test
   before_script: 
   - npm version
