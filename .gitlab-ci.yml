@@ -18,7 +18,7 @@ run_unittest_tests:
   - chmod +x  prepare-tests.sh 
   - ./prepare-tests.sh 
   script:
-   - echo "hello run_unittest_tests"
+   - echo "hello run_unittest_tests $micro "
   after_script:
    - echo "hello run_unittest_tests"
    - ls
@@ -61,4 +61,4 @@ deploy_image:
  
   stage: deploy
   script:
-   - echo "hello deploy"
+   - echo "hello deploy ti $deploy "
