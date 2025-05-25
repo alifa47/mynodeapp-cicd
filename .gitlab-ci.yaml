@@ -10,7 +10,9 @@ run_tests:
 build_image:
   
   script:
-   - echo "hello build_image"
+  - echo " wrong cmd"
+
+  - echo "hello build_image"
 
 
 push_image:
