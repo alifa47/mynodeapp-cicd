@@ -62,3 +62,6 @@ deploy_image:
   stage: deploy
   script:
    - echo "hello deploy ti $deploy "
+   - echo "using $propfile "
+   -  cat $propfile
+  
