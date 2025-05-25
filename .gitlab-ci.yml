@@ -39,6 +39,8 @@ build_image:
 
 push_image:
   stage: build
+  needs:
+    - build_image
   script:
    - echo "hello push_image"
 
