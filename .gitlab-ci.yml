@@ -1,0 +1,19 @@
+run_tests:
+  before_script:
+    - echo "Prering the tests data.."
+    - echo "Setting up environment for tests"
+    - echo "Installing dependencies"
+  script:
+    - echo "Running tests..."
+  after_script:
+    - echo "Removing temporary files"
+
+build_image:
+  script:
+    - echo "Building the docker image..."
+    - echo "Tagging the docker image"
+
+push_image:
+  script:
+    - echo "Logging in to docker eegistry"
+    - echo "Pushing the docker image with tag"
