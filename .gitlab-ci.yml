@@ -31,6 +31,7 @@ build_image:
 
 push_image:
   stage: build
+  needs: ["build_image"]
   script:
     - echo "Logging in to docker eegistry"
     - echo "Pushing the docker image with tag"
