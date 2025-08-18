@@ -23,6 +23,7 @@ run_unit_tests:
   - ./prepare-tests.sh
  script:
   - echo "Running unit tests for micro service $MICRO_SERVICE_NAME ..."
+  - npm version
  after_script:
   - echo "Cleaning up temporary files..."
   - rm -r test-data
