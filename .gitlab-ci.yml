@@ -1,7 +1,8 @@
 run_tests:
-  image: python:3.12-alpine
+  image: python:3.12-slim
   before_script:
     - apk update
-    - apk add make
+    - apk add --no-cache make gcc musl-dev libc-dev
   script:
     - make test
+
