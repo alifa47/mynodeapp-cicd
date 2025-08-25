@@ -1,5 +1,5 @@
 run_tests:
-    image: python:3.13.7-alpine3.22
+    image: python:3.12-alpine⁠
     before_script:
         - apt-get update && apt-get install make
     script:
