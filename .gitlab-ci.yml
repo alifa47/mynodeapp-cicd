@@ -1,13 +1,7 @@
-stages:
-  - test
-
-run_tests:
-  stage: test
-  image: python:3.12-slim
+run tests:
+  image: python:3.12-alpine⁠
   before_script:
-    - export DEBIAN_FRONTEND=noninteractive
-    - apt-get update
-    - apt-get install -y make
+    - apt-get update && apt-get install make
   script:
     - make test
 
