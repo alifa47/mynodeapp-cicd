@@ -1,5 +1,5 @@
 run tests:
-  image: python:3.12-alpine⁠
+  image: python:3.9-slim-buster
   before_script:
     - apt-get update && apt-get install make
   script:
