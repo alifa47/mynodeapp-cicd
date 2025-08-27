@@ -8,7 +8,7 @@ run_unit_test:
   before_script:
     - echo "Preparing test data..."
     - chmod +x prepare-tests.sh
-    - ./prepare_tests.sh
+    - ./prepare-tests.sh
   script:
     - echo "Running unit tests...."
   after_script:
