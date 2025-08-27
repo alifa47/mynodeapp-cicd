@@ -1,8 +1,8 @@
-workflow :
+workflow:
   rules:
     - if: $CI_COMMIT-BRANCH != "main"
-      when : never
-    - when : always
+      when: never
+    - when: always
 
 stages:
   - test
