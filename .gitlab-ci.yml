@@ -73,8 +73,8 @@ push_image:
 
 deploy_image:
   tags:
-   - windows
-   - local
+    - windows
+    - local
   only: 
     - main
   stage: deploy
