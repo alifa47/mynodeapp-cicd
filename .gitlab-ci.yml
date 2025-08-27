@@ -1,4 +1,4 @@
-workflow:
+workflow :
   rules:
     - if: $CI_COMMIT-BRANCH != "main"
       when : never
