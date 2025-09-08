@@ -1,0 +1,18 @@
+run_tests: # run-tests is a job
+  before_script: # This means that the tasks are going to run before the main play-book.
+    - echo "Preparing test data..."
+
+  script: # A session that helps u to write commands you wan to execute. Any command you can execute on your OS.
+    - echo "Running tests..."
+  after_script: # Inside the scrip u can have a list of volume
+    - echo "Cleaning up temporary files"
+
+build_image:
+  script:
+    - echo "Building the docker image..."
+    - echo "Tagging the docker image"
+
+push_image:
+  script:
+    - echo "Logging into docker registry..."
+    - echo "Pushing docker image to registry..."
