@@ -28,10 +28,14 @@ build_image:
   stage: build
   script:
     - echo "Building the docker image..."
-    - echo "Tagging the docker image"
+    - echo "Tagging the docker image..."
+    - wrong-command "Building docker images..."
 
 push_image:
   stage: build
+  needs:  #### Meaning this job depends onthe build_image job.
+    - build_image # This line will make sure push_image job doesn't run if build_image job fails
+    #- build_app # You can have a list of depending jobs
   script:
     - echo "Logging into docker registry..."
     - echo "Pushing docker image to registry..."
