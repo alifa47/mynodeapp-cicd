@@ -8,7 +8,8 @@ run_unit_tests:
   stage: test
   before_script:
     - echo "Preparing test data..."
-    - ./prepare-test.sh  
+    - chmod +x ./prepare-test.sh ### To make the shell script executable
+    - ./prepare-test.sh ### This is referencing the script file
 
   script:
     - echo "Running tests..."
@@ -30,13 +31,12 @@ build_image:
   script:
     - echo "Building the docker image..."
     - echo "Tagging the docker image..."
-    - echo "Building docker images..."
+    - wrong-command "Building docker images..."
 
 push_image:
   stage: build
-  needs:  #### Meaning this job depends onthe build_image job.
-    - build_image # This line will make sure push_image job doesn't run if build_image job fails
-    #- build_app # You can have a list of depending jobs
+  needs:  
+    - build_image 
   script:
     - echo "Logging into docker registry..."
     - echo "Pushing docker image to registry..."
