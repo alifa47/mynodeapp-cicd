@@ -1,3 +1,9 @@
+workflow:
+  rules: #This rule will define that if it's the main branch execute he pipeline, if it's not, don't execute.
+    - if: $CI_COMMIT_BRANCH != "main" # If the $CI_COMMIT_BRANCH is not equal to main, don't execute the pipeline.
+      when: never
+    - when: always # Always execute the pipeline if the condition above is not met.  
+
 stages:
   - test
   - build
@@ -8,7 +14,7 @@ run_unit_tests:
   stage: test
   before_script:
     - echo "Preparing test data..."
-    - chmod +x ./prepare-test.sh ### To make the shell script executable
+    - chmod +x ./prepare-test.sh 
     - ./prepare-test.sh ### This is referencing the script file
 
   script:
