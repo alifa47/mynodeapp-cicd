@@ -21,6 +21,7 @@ run_unit_tests:
     - echo "Running tests..."
   after_script:
     - echo "Cleaning up temporary files"
+    - echo "Merge Request = Pull Request"  ### Added line for 3.9  ###
 
 run_lint_tests:
   stage: test
