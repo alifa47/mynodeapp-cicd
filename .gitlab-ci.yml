@@ -672,7 +672,7 @@ deploy_to_dev:
     - push_image
   before_script:
     - mkdir -p ~/.ssh
-    - cp "$SSH_PRIVATE_KEY" ~/.ssh/id_rsa
+    - sudo cp "$SSH_PRIVATE_KEY" ~/.ssh/id_rsa
     - chmod 400 ~/.ssh/id_rsa
   script:
     - ssh -o StrictHostKeyChecking=no ubuntu@$DEV_SERVER_HOST "
