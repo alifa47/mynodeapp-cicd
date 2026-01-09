@@ -690,6 +690,7 @@ push_image:
 #     - ssh -o StrictHostKeyChecking=no -i deploy-key.pem ubuntu@$DEV_SERVER_HOST "
 #       docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
 #       docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG"
+
 deploy_to_dev:
   stage: deploy
   needs:
@@ -697,17 +698,14 @@ deploy_to_dev:
     - push_image
   before_script:
     - mkdir -p ~/.ssh
-    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - cp "$SSH_PRIVATE_KEY" ~/.ssh/id_rsa
     - chmod 400 ~/.ssh/id_rsa
     - ssh-keyscan -H "$DEV_SERVER_HOST" >> ~/.ssh/known_hosts
   script:
-    - |
-      ssh -i ~/.ssh/id_rsa ubuntu@$DEV_SERVER_HOST << 'EOF'
-        docker pull registry.gitlab.com/haytham.mo7amed/mynodeapp-cicd-project:1.0
-        docker stop mynodeapp || true
-        docker rm mynodeapp || true
-        docker run -d --name mynodeapp -p 3000:3000 \
-          registry.gitlab.com/haytham.mo7amed/mynodeapp-cicd-project:1.0
-      EOF
+    - ssh -o StrictHostKeyChecking=no ubuntu@$DEV_SERVER_HOST "
+        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+        docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG
+      "
 
-      
+
+
