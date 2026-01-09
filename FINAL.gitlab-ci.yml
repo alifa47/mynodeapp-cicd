@@ -16,3 +16,4 @@ push_image:
   scripts:
     - echo "Loging into docker registry..."
     - echo "Pushing docker image to registry..."
+
