@@ -655,41 +655,13 @@ push_image:
   needs: [build_image]
   stage: build
   before_script:
-    - echo "Docker registery url is $CI_REGISTRY"
-    - echo "Docker registery username is $CI_REGISTRY_USER"
-    - echo "Docker repo imageis $CI_REGISTRY_IMAGE"
+    - echo "Docker registry url is $CI_REGISTRY"
+    - echo "Docker registry username is $CI_REGISTRY_USER"
+    - echo "Docker repo image is $CI_REGISTRY_IMAGE"
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
     - docker push $IMAGE_NAME:$IMAGE_TAG
 
-# deploy_to_dev:
-#   # tags:
-#   #   - local-runner
-#   needs: [build_image,push_image]
-#   stage: deploy
-#   before_script:
-#   - mkdir -p ~/.ssh
-#   - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
-#   - chmod 400 ~/.ssh/id_rsa
-#   - ssh-keyscan -H github.com >> ~/.ssh/known_hosts
-
-#   script:
-#     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@DEV_SERVER_HOST "
-#       docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
-#       docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG"
-    
-# deploy_to_dev:
-#   stage: deploy
-#   needs:
-#     - build_image
-#     - push_image
-#   before_script:
-#     - echo $SSH_PRIVATE_KEY | sed -e "s/-----BEGIN RSA PRIVATE KEY-----/&\n/" -e "s/-----END RSA PRIVATE KEY-----/\n&/" -e "s/\S\{64\}/&\n/g"\ > deploy-key.pem
-#     - chmod 400 deploy-key.pem
-#   script:
-#     - ssh -o StrictHostKeyChecking=no -i deploy-key.pem ubuntu@$DEV_SERVER_HOST "
-#       docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
-#       docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG"
 
 deploy_to_dev:
   stage: deploy
@@ -700,11 +672,12 @@ deploy_to_dev:
     - mkdir -p ~/.ssh
     - cp "$SSH_PRIVATE_KEY" ~/.ssh/id_rsa
     - chmod 400 ~/.ssh/id_rsa
-    - ssh-keyscan -H "$DEV_SERVER_HOST" >> ~/.ssh/known_hosts
   script:
     - ssh -o StrictHostKeyChecking=no ubuntu@$DEV_SERVER_HOST "
         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
-        docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG
+        docker stop \$(docker ps -q --filter 'publish=3000') 2>/dev/null || true &&
+        docker rm \$(docker ps -aq --filter 'publish=3000') 2>/dev/null || true &&
+        docker run -d -p 3000:3000 --name app-container $IMAGE_NAME:$IMAGE_TAG
       "
 
 
