@@ -709,3 +709,4 @@ deploy_to_dev:
         docker run -d --name mynodeapp -p 3000:3000 \
           registry.gitlab.com/haytham.mo7amed/mynodeapp-cicd-project:1.0
       EOF
+      
