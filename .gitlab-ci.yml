@@ -478,8 +478,6 @@ stages:
 
 run_unit_tests:
   image: node:17-alpine3.14
-  tags:
-    - aws-runner
   stage: test
   before_script:
     - cd app
@@ -492,18 +490,13 @@ run_unit_tests:
       junit: app/junit.xml
 
 build_image:
-  tags:
-    - aws-runner
   stage: build
   script:
     - docker build -t registery.gitlab.com/mynodeapp-cicd-project:1.0 .
 
-build_image:
-  tags:
-    - aws-runner
+push_image:
   stage: build
   before_script:
     - docker build -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registery.gitlab.com
   script:
     - docker push registery.gitlab.com/mynodeapp-cicd-project:1.0
-    
