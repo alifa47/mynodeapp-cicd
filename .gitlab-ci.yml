@@ -1,19 +1,27 @@
 ############################ 01 testing jobs ############################
+
+stages:
+  - test
+  - build
+  - push
+
 run_tests:
+  stage: test
   before_script:
     - echo "preparing the data..."
-  scripts:
+  script:
     - echo "Running tests..."
   after_script:
     - echo "Cleaning up temp files..."
 
 build_image:
-  scripts:
+  stage: build
+  script:
     - echo "Building the docker image..."
     - echo "Tagging the docker image..."
 
 push_image:
-  scripts:
-    - echo "Loging into docker registry..."
+  stage: push
+  script:
+    - echo "Logging into docker registry..."
     - echo "Pushing docker image to registry..."
-
