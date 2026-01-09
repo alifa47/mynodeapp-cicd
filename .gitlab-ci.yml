@@ -500,8 +500,6 @@ build_image:
 
 push_image:
   needs: [build_image]
-  tags:
-    - local-runner
   stage: build
   before_script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com
