@@ -558,7 +558,58 @@
 #   script:
 #     - docker push $CI_REGISTRY_IMAGE:1.0
 
-############################ 11.5 Demo project build and push multiplr image repos ############################
+# ############################ 11.5 Demo project build and push multiplr image repos ############################
+# # workflow:
+# #   rules:
+# #     # - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"  
+# #     - if: $CI_COMMIT_BRANCH != "main"
+# #       when: never
+# #     - when: always
+
+# stages:
+#   - test
+#   - build
+#   - deploy
+
+# run_unit_tests:
+#   tags:
+#     - local-runner
+#   image: node:17-alpine3.14
+#   stage: test
+#   before_script:
+#     - cd app
+#     - npm install
+#   script:
+#     - npm test
+#   artifacts:
+#     when: always
+#     reports:
+#       junit: app/junit.xml
+
+# build_image:
+#   tags:
+#     - local-runner
+#   stage: build
+#   script:
+#     - docker build -t $CI_REGISTRY_IMAGE/microservices/$MICRO_SERVICE:1.0 .
+    
+# push_image:
+#   tags:
+#     - local-runner
+#   needs: [build_image]
+#   stage: build
+#   before_script:
+#     - echo "Docker registery url is $CI_REGISTRY"
+#     - echo "Docker registery username is $CI_REGISTRY_USER"
+#     - echo "Docker repo imageis $CI_REGISTRY_IMAGE"
+#     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+#   script:
+#     - docker push $CI_REGISTRY_IMAGE/microservices/$MICRO_SERVICE:1.0
+
+############################ 11.6 Demo project deploy on ec2 ############################
+# 01 create ec2 for deployment
+# 02 install docker on it and do this command "sudo usermod -aG docker ubuntu"
+# 03 create a vraible on gitlab for the SSH_PRIVATE_KEY
 # workflow:
 #   rules:
 #     # - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"  
@@ -570,6 +621,11 @@ stages:
   - test
   - build
   - deploy
+
+variables:
+  IMAGE_NAME: $CI_REGISTRY_IMAGE
+  IMAGE_TAG: "1.1"
+  DEV_SERVER_HOST: 54.90.231.212
 
 run_unit_tests:
   tags:
@@ -591,7 +647,7 @@ build_image:
     - local-runner
   stage: build
   script:
-    - docker build -t $CI_REGISTRY_IMAGE/microservices/$MICRO_SERVICE:1.0 .
+    - docker build -t $IMAGE_NAME:$IMAGE_TAG .
     
 push_image:
   tags:
@@ -604,5 +660,18 @@ push_image:
     - echo "Docker repo imageis $CI_REGISTRY_IMAGE"
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
-    - docker push $CI_REGISTRY_IMAGE/microservices/$MICRO_SERVICE:1.0
+    - docker push $IMAGE_NAME:$IMAGE_TAG
+
+deploy_to_dev:
+  tags:
+    - local-runner
+  needs: [build_image,push_image]
+  stage: deploy
+  before_script:
+    - chmod 400 $SSH_PRIVATE_KEY
+  script:
+    - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@DEV_SERVER_HOST "
+      docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+      docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG
+    "
     
