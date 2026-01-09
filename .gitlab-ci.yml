@@ -504,6 +504,6 @@ push_image:
 
   stage: build
   before_script:
-    - docker build -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registery.gitlab.com
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registery.gitlab.com
   script:
     - docker push registery.gitlab.com/mynodeapp-cicd-project:1.0
