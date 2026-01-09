@@ -499,6 +499,8 @@ build_image:
     - docker build -t registery.gitlab.com/mynodeapp-cicd-project:1.0 .
 
 push_image:
+  tags:
+    - local-runner
   needs: [build_image]
   stage: build
   before_script:
