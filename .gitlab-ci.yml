@@ -291,10 +291,64 @@
 #    - echo "Deploying a new docker image to ..."
 
 
-############################ 07 environment ############################
-# setting ==> cicd ==> environment 
-# MICRO_SERVICE_NAME => shopping-cart
-# DEPLOYMENT_ENVIRONMANT => test-2.myapp.com
+# ############################ 07 environment ############################
+# # setting ==> cicd ==> environment 
+# # MICRO_SERVICE_NAME => shopping-cart
+# # DEPLOYMENT_ENVIRONMANT => test-2.myapp.com
+# workflow:
+#   rules:
+#     - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"  
+#       when: never
+#     - when: always
+
+# stages:
+#   - test
+#   - build
+#   - deploy
+
+# run_unit_tests:
+#   stage: test
+#   before_script:
+#     - echo "preparing the data..."
+#   script:
+#     - echo "Running tests for $MICRO_SERVICE_NAME ..."
+#   after_script:
+#     - echo "Cleaning up temp files..."
+
+# run_lint_tests:
+#   stage: test
+#   before_script:
+#     - echo "preparing the data..."
+#   script:
+#     - echo "Running tests..."
+#   after_script:
+#     - echo "Cleaning up temp files..."
+
+# build_image:
+#   only:
+#     - main
+#   stage: build
+#   script:
+#     - echo "Building the docker image..."
+#     - echo "Tagging the docker image..."
+
+# push_image:
+#   only:
+#     - main
+#   stage: build
+#   needs: [build_image]
+#   script:
+#     - echo "Logging into docker registry..."
+#     - echo "Pushing docker image to registry..."
+
+# deploy_image:
+#   only:
+#     - main
+#   stage: deploy
+#   script:
+#     - echo "Deploying a new docker image to $DEPLOYMENT_ENVIRONMANT"
+
+############################ 10 job with local and aws runner ############################
 workflow:
   rules:
     - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"  
@@ -307,6 +361,9 @@ stages:
   - deploy
 
 run_unit_tests:
+  image: node:17-alpine3.14
+  tags:
+    - aws-runner
   stage: test
   before_script:
     - echo "preparing the data..."
@@ -316,6 +373,8 @@ run_unit_tests:
     - echo "Cleaning up temp files..."
 
 run_lint_tests:
+  tags:
+    - local-runner
   stage: test
   before_script:
     - echo "preparing the data..."
