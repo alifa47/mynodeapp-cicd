@@ -663,8 +663,8 @@ push_image:
     - docker push $IMAGE_NAME:$IMAGE_TAG
 
 deploy_to_dev:
-  tags:
-    - local-runner
+  # tags:
+  #   - local-runner
   needs: [build_image,push_image]
   stage: deploy
   before_script:
