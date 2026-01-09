@@ -196,7 +196,7 @@ workflow:
   rules:
     - if: $CI_COMMIT_BRANCH != "main" #branch is not main 
       when: never
-    - when: alyaws
+    - when: always
 
 stages:
   - test
