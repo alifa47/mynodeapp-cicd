@@ -491,15 +491,19 @@ run_unit_tests:
     reports:
       junit: app/junit.xml
 
-build_and_push:
-  image: docker:24
-  services:
-    - docker:24-dind
-  variables:
-    DOCKER_TLS_CERTDIR: ""
+build_image:
+  tags:
+    - local-runner
+  stage: build
   script:
-    - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY \
-        -u "$CI_REGISTRY_USER" --password-stdin
-    - docker build -t $CI_REGISTRY_IMAGE:latest .
-    - docker push $CI_REGISTRY_IMAGE:latest
+    - docker build -t registery.gitlab.com/mynodeapp-cicd-project:1.0 .
 
+push_image:
+  needs: [build_image]
+  tags:
+    - local-runner
+  stage: build
+  before_script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com
+  script:
+    - docker push registery.gitlab.com/mynodeapp-cicd-project:1.0
