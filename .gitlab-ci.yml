@@ -668,11 +668,14 @@ deploy_to_dev:
   needs: [build_image,push_image]
   stage: deploy
   before_script:
-    - chmod 400 $SSH_PRIVATE_KEY
+  - mkdir -p ~/.ssh
+  - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+  - chmod 400 ~/.ssh/id_rsa
+  - ssh-keyscan -H github.com >> ~/.ssh/known_hosts
+
   script:
     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@DEV_SERVER_HOST "
       docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
       docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG"
-    
     
     
