@@ -664,8 +664,6 @@ push_image:
 
 
 deploy_to_dev:
-  tags:
-    - local-runner
   stage: deploy
   needs:
     - build_image
