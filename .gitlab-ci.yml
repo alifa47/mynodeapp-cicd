@@ -669,16 +669,11 @@ deploy_to_dev:
     - build_image
     - push_image
   before_script:
-    - mkdir -p ~/.ssh
-    - sudo cp "$SSH_PRIVATE_KEY" ~/.ssh/id_rsa
-    - chmod 400 ~/.ssh/id_rsa
+    - chmod 400 $SSH_PRIVATE_KEY
   script:
-    - ssh -o StrictHostKeyChecking=no ubuntu@$DEV_SERVER_HOST "
+    - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$DEV_SERVER_HOST "
         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
-        docker stop \$(docker ps -q --filter 'publish=3000') 2>/dev/null || true &&
-        docker rm \$(docker ps -aq --filter 'publish=3000') 2>/dev/null || true &&
-        docker run -d -p 3000:3000 --name app-container $IMAGE_NAME:$IMAGE_TAG
-      "
+        docker run -d -p 3000:3000  $IMAGE_NAME:$IMAGE_TAG"
 
 
 
