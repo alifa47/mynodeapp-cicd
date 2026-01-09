@@ -591,7 +591,7 @@ build_image:
     - local-runner
   stage: build
   script:
-    - docker build -t $CI_REGISTRY_IMAGE/microservices/payment:1.0 .
+    - docker build -t $CI_REGISTRY_IMAGE/microservices/$MICRO_SERVICE:1.0 .
     
 push_image:
   tags:
@@ -604,5 +604,5 @@ push_image:
     - echo "Docker repo imageis $CI_REGISTRY_IMAGE"
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
-    - docker push $CI_REGISTRY_IMAGE/microservices/payment:1.0
+    - docker push $CI_REGISTRY_IMAGE/microservices/$MICRO_SERVICE:1.0
     
