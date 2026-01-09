@@ -1,6 +1,6 @@
 version: "3.3"
 services:
   app:
-    image: registry.gitlab.com/haytham.mo7amed/mynodeapp-cicd-project:1.2
+    image: registry.gitlab.com/haytham.mo7amed/mynodeapp-cicd-project:1.1
     ports:
       - 3000:3000
