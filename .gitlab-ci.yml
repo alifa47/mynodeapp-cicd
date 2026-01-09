@@ -690,3 +690,4 @@ deploy_to_dev:
     - ssh -o StrictHostKeyChecking=no -i deploy-key.pem ubuntu@$DEV_SERVER_HOST "
       docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
       docker run -d -p 3000:3000 $IMAGE_NAME:$IMAGE_TAG"
+      
