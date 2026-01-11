@@ -1,16 +1,16 @@
 run_tests:
   before_script:
-  - echo "prepare test data"
+    - echo "prepare test data"
   script:
-  - echo "running test with data"
+    - echo "running test with data"
   after_script:
-  - echo "clearing test data"
+    - echo "clearing test data"
 
 build_Image:
   script:
-  - echo "building docker image"
+    - echo "building docker image"
 
 push_image:
   script:
-  - echo "pushing image"
+    - echo "pushing image"
 
