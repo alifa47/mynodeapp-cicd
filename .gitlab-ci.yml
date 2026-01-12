@@ -1,0 +1,33 @@
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"
+      when: never
+    - when: always
+
+stages:
+  - test
+  - build
+  - deploy
+run_tests:
+  stage: test
+  before_script:
+    - echo "prepare test data"
+  script:
+    - echo "running test with data"
+  after_script:
+    - echo "clearing test data"
+
+build_Image:
+  stage: build
+  script:
+    - echo "building docker image"
+
+push_image:
+  stage: deploy
+  needs:
+    - build_Image
+  script:
+    - echo "pushing image"
+deploy:
+  script:
+    - echo "Deployed"
