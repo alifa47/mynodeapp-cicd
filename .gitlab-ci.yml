@@ -1,6 +1,7 @@
 stages:
   - test
   - build
+  - deploy
 run_tests:
   stage: test
   before_script:
@@ -16,7 +17,7 @@ build_Image:
     - hi "building docker image"
 
 push_image:
-  stage: build
+  stage: deploy
   needs:
     - build_Image
   script:
