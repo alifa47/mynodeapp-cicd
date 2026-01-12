@@ -19,6 +19,6 @@ build_Image:
 push_image:
   stage: deploy
   needs:
-    - build
+    - build_Image
   script:
     - echo "pushing image"
