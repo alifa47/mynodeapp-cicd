@@ -1185,8 +1185,8 @@ variables:
 
 
 run_unit_tests:
-  tags:
-    - local-runner
+  # tags:
+  #   - local-runner
   image: node:17-alpine3.14
   stage: test
   cache:                      ### added cach block
@@ -1206,8 +1206,8 @@ run_unit_tests:
 
 
 run_lint_checks:
-  tags:
-    - local-runner
+  # tags:
+  #   - local-runner
   image: node:17-alpine3.14
   stage: test
   cache:                      ### added cach block
@@ -1223,15 +1223,15 @@ run_lint_checks:
 
 
 build_image:
-  tags:
-    - local-runner
+  # tags:
+  #   - local-runner
   stage: build
   script:
     - docker build -t $IMAGE_NAME:$IMAGE_TAG .
     
 push_image:
-  tags:
-    - local-runner
+  # tags:
+  #   - local-runner
   needs: [build_image]
   stage: build
   before_script:
