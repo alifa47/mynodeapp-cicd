@@ -1031,21 +1031,84 @@
 #   environment:
 #     name: development
 #     url: $DEV_ENDPOINT
-############################ 12 Dynamic versioning ############################
-# 01 install jq at the server apt install jq
+# ############################ 12 Dynamic versioning  didnt work ############################
+# # 01 install jq at the server apt install jq
 
-# 02 get the app version using jq 
-# build_image:
+# # 02 get the app version using jq 
+# # build_image:
+# #   tags:
+# #     - local-runner
+# #   stage: build
+# #   before_script:
+# #     - export PACKAGE_JSON_VERSION=$(cat package.json | jq -r .version)
+# #     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
+# #   script:
+# #     - docker build -t $IMAGE_NAME:$VERSION .
+
+# # 03 export the version to a file and upload it as artifact 
+# # build_image:
+# #   tags:
+# #     - local-runner
+# #   stage: build
+# #   before_script:
+# #     - export PACKAGE_JSON_VERSION=$(cat package.json | jq -r .version)
+# #     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
+# #     - echo $VERSION > version-file.txt
+# #   script:
+# #     - docker build -t $IMAGE_NAME:$VERSION .
+# #   artifacts:
+# #     paths:
+# #       - version-file.txt
+
+# # 04 for push job to use it, use dependencies 
+# # push_image:
+# #   tags:
+# #     - local-runner
+# #   needs: [build_image]
+# #   dependencies:
+# #     - build_image
+# #   stage: build
+# #   before_script:
+# #     - export VERSION=$(cat version-file.txt)
+# #     - echo "Docker registry url is $CI_REGISTRY"
+# #     - echo "Docker registry username is $CI_REGISTRY_USER"
+# #     - echo "Docker repo image is $CI_REGISTRY_IMAGE"
+# #     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+# #   script:
+# #     - docker push $IMAGE_NAME:$VERSION
+# # workflow:
+# #   rules:
+# #     # - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"  
+# #     - if: $CI_COMMIT_BRANCH != "main"
+# #       when: never
+# #     - when: always
+
+# stages:
+#   - test
+#   - build
+#   - deploy
+
+# variables:
+#   IMAGE_NAME: $CI_REGISTRY_IMAGE
+#   IMAGE_TAG: "1.1"
+#   DEV_SERVER_HOST: 54.90.231.212
+#   DEV_ENDPOINT: http://ec2-54-90-231-212.compute-1.amazonaws.com:3000
+
+# run_unit_tests:
 #   tags:
 #     - local-runner
-#   stage: build
+#   image: node:17-alpine3.14
+#   stage: test
 #   before_script:
-#     - export PACKAGE_JSON_VERSION=$(cat package.json | jq -r .version)
-#     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
+#     - cd app
+#     - npm install
 #   script:
-#     - docker build -t $IMAGE_NAME:$VERSION .
+#     - npm test
+#   artifacts:
+#     when: always
+#     reports:
+#       junit: app/junit.xml
 
-# 03 export the version to a file and upload it as artifact 
 # build_image:
 #   tags:
 #     - local-runner
@@ -1060,7 +1123,6 @@
 #     paths:
 #       - version-file.txt
 
-# 04 for push job to use it, use dependencies 
 # push_image:
 #   tags:
 #     - local-runner
@@ -1076,6 +1138,33 @@
 #     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
 #   script:
 #     - docker push $IMAGE_NAME:$VERSION
+
+
+# deploy_to_dev:
+#   stage: deploy
+#   needs:
+#     - build_image
+#     - push_image
+#   before_script:
+#     - chmod 400 $SSH_PRIVATE_KEY
+#     - export VERSION=$(cat version-file.txt)
+
+#   script:
+#     - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY  ./docker-compose.yaml  ubuntu@$DEV_SERVER_HOST:/home/ubuntu
+#     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$DEV_SERVER_HOST "
+#         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+
+#         export DC_IMAGE_NAME=$IMAGE_NAME && 
+#         export DC_IMAGE_TAG=$VERSION &&
+#         docker-compose down &&
+#         docker-compose up -d"
+#   environment:
+#     name: development
+#     url: $DEV_ENDPOINT
+
+############################ 13 caching ############################
+
+
 # workflow:
 #   rules:
 #     # - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"  
@@ -1091,8 +1180,8 @@ stages:
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
   IMAGE_TAG: "1.1"
-  DEV_SERVER_HOST: 54.90.231.212
-  DEV_ENDPOINT: http://ec2-54-90-231-212.compute-1.amazonaws.com:3000
+  DEV_SERVER_HOST: 54.167.55.220
+  DEV_ENDPOINT: ec2-54-167-55-220.compute-1.amazonaws.com
 
 run_unit_tests:
   tags:
@@ -1113,31 +1202,21 @@ build_image:
   tags:
     - local-runner
   stage: build
-  before_script:
-    - export PACKAGE_JSON_VERSION=$(cat package.json | jq -r .version)
-    - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
-    - echo $VERSION > version-file.txt
   script:
-    - docker build -t $IMAGE_NAME:$VERSION .
-  artifacts:
-    paths:
-      - version-file.txt
-
+    - docker build -t $IMAGE_NAME:$IMAGE_TAG .
+    
 push_image:
   tags:
     - local-runner
   needs: [build_image]
-  dependencies:
-    - build_image
   stage: build
   before_script:
-    - export VERSION=$(cat version-file.txt)
     - echo "Docker registry url is $CI_REGISTRY"
     - echo "Docker registry username is $CI_REGISTRY_USER"
     - echo "Docker repo image is $CI_REGISTRY_IMAGE"
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
-    - docker push $IMAGE_NAME:$VERSION
+    - docker push $IMAGE_NAME:$IMAGE_TAG
 
 
 deploy_to_dev:
@@ -1147,15 +1226,13 @@ deploy_to_dev:
     - push_image
   before_script:
     - chmod 400 $SSH_PRIVATE_KEY
-    - export VERSION=$(cat version-file.txt)
-
   script:
     - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY  ./docker-compose.yaml  ubuntu@$DEV_SERVER_HOST:/home/ubuntu
     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$DEV_SERVER_HOST "
         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
 
         export DC_IMAGE_NAME=$IMAGE_NAME && 
-        export DC_IMAGE_TAG=$VERSION &&
+        export DC_IMAGE_TAG=$IMAGE_TAG &&
         docker-compose down &&
         docker-compose up -d"
   environment:
