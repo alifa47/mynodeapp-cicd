@@ -1181,7 +1181,7 @@ variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
   IMAGE_TAG: "1.1"
   DEV_SERVER_HOST: 54.167.55.220
-  DEV_ENDPOINT: ec2-54-167-55-220.compute-1.amazonaws.com:3000
+  DEV_ENDPOINT: http://ec2-54-167-55-220.compute-1.amazonaws.com:3000
 
 
 run_unit_tests:
