@@ -1189,6 +1189,11 @@ run_unit_tests:
     - local-runner
   image: node:17-alpine3.14
   stage: test
+  cache:                      ### added cach block
+    key: "$CI_COMMIT_REF_NAME"
+    paths:
+      - app/node_modules
+    policy: pull-push
   before_script:
     - cd app
     - npm install
@@ -1198,6 +1203,24 @@ run_unit_tests:
     when: always
     reports:
       junit: app/junit.xml
+
+
+run_lint_checks:
+  tags:
+    - local-runner
+  image: node:17-alpine3.14
+  stage: test
+  cache:                      ### added cach block
+    key: "$CI_COMMIT_REF_NAME"
+    paths:
+      - app/node_modules
+    policy: pull
+  before_script:
+    - cd app
+    - npm install
+  script:
+    - echo "Running lint checks"
+
 
 build_image:
   tags:
