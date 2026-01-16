@@ -1477,38 +1477,38 @@ deploy_to_dev:
     name: development
     url: $DEV_ENDPOINT
 
-run_functional_tests:
-  tags:
-    - local-runner
-  stage: deploy_dev
-  needs:
-    - deploy_to_dev
-    - push_image
-  before_script:
-    - chmod 400 $SSH_PRIVATE_KEY
-  script:
-    - echo "running functional tests"
+# run_functional_tests:
+#   tags:
+#     - local-runner
+#   stage: deploy_dev
+#   needs:
+#     - deploy_to_dev
+#     - push_image
+#   before_script:
+#     - chmod 400 $SSH_PRIVATE_KEY
+#   script:
+#     - echo "running functional tests"
 
-deploy_to_staging:
-  tags:
-    - local-runner
-  stage: deploy_staging
-  needs:
-    - build_image
-    - push_image
-  before_script:
-    - chmod 400 $SSH_PRIVATE_KEY
-  script:
-    - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY  ./docker-compose.yaml  ubuntu@$STAGING_SERVER_HOST:/home/ubuntu
-    - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$STAGING_SERVER_HOST "
-        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+# deploy_to_staging:
+#   tags:
+#     - local-runner
+#   stage: deploy_staging
+#   needs:
+#     - build_image
+#     - push_image
+#   before_script:
+#     - chmod 400 $SSH_PRIVATE_KEY
+#   script:
+#     - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY  ./docker-compose.yaml  ubuntu@$STAGING_SERVER_HOST:/home/ubuntu
+#     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$STAGING_SERVER_HOST "
+#         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
 
-        export DC_IMAGE_NAME=$IMAGE_NAME && 
-        export DC_IMAGE_TAG=$IMAGE_TAG &&
-        export DC_APP_PORT=4000 &&
+#         export DC_IMAGE_NAME=$IMAGE_NAME && 
+#         export DC_IMAGE_TAG=$IMAGE_TAG &&
+#         export DC_APP_PORT=4000 &&
         
-        docker-compose down &&
-        docker-compose up -d"
-  environment:
-    name: staging
-    url: $STAGING_ENDPOINT
+#         docker-compose down &&
+#         docker-compose up -d"
+#   environment:
+#     name: staging
+#     url: $STAGING_ENDPOINT
