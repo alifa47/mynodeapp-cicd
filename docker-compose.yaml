@@ -4,5 +4,7 @@ services:
     image: ${DC_IMAGE_NAME}:${DC_IMAGE_TAG}
     ports:
       # - 3000:3000
-      - ${DC_APP_PORT}:3000
+      - ${DC_APP_DEV_PORT}:3000
+      - ${DC_APP_STAGING_PORT}:3000
+      
 
