@@ -1477,7 +1477,6 @@ deploy_to_dev:
     name: development
     url: $DEV_ENDPOINT
 
-
 run_functional_tests:
   tags:
     - local-runner
