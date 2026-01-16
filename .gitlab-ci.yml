@@ -1530,5 +1530,5 @@ deploy_to_staging:
         docker-compose down &&
         docker-compose up -d"
   environment:
-    name: development
-    url: $DEV_ENDPOINT
+    name: staging
+    url: $STAGING_ENDPOINT
