@@ -1183,7 +1183,6 @@ variables:
   DEV_SERVER_HOST: 54.225.14.207
   DEV_ENDPOINT: http://ec2-54-225-14-207.compute-1.amazonaws.com:3000
 
-
 run_unit_tests:
   tags:
     - local-runner
