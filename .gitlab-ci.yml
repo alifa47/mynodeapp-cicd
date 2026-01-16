@@ -1324,7 +1324,7 @@ run_lint_checks:
 
 sast:
   stage: test 
-  
+
 build_image:
   tags:
     - local-runner
@@ -1369,4 +1369,5 @@ deploy_to_dev:
     url: $DEV_ENDPOINT
 
 include:
-  - template: Jobs/SAST.gitlab.yml
+  - template: Jobs/SAST.gitlab-ci.yml # Securities/xxx before version 14.0
+
