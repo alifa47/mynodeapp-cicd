@@ -1526,9 +1526,9 @@ deploy_to_staging:
         export DC_IMAGE_NAME=$IMAGE_NAME && 
         export DC_IMAGE_TAG=$VERSION &&
         export DC_APP_PORT=4000 &&
-        docker-compose up -d"
 
-        # docker-compose down &&
+        docker-compose down &&
+        docker-compose up -d"
   environment:
     name: staging
     url: $STAGING_ENDPOINT
