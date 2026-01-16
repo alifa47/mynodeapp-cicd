@@ -1273,122 +1273,8 @@
 #   environment:
 #     name: development
 #     url: $DEV_ENDPOINT
-############################ 14 job templates ############################
-# here the job teplates url https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Jobs/SAST.gitlab-ci.yml
-
-# workflow:
-#   rules:
-#     # - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"  
-#     - if: $CI_COMMIT_BRANCH != "main"
-#       when: never
-#     - when: always
-
-stages:
-  - test
-  - build
-  - deploy
-
-variables:
-  IMAGE_NAME: $CI_REGISTRY_IMAGE
-  IMAGE_TAG: "1.1"
-  DEV_SERVER_HOST: 54.225.14.207
-  DEV_ENDPOINT: http://ec2-54-225-14-207.compute-1.amazonaws.com:3000
-
-run_unit_tests:
-  tags:
-    - local-runner
-  image: node:17-alpine3.14
-  stage: test
-  cache:                      ### added cach block
-    key: "$CI_COMMIT_REF_NAME"
-    paths:
-      - app/node_modules
-    policy: pull-push
-  before_script:
-    - cd app
-    - npm install
-  script:
-    - npm test
-  artifacts:
-    when: always
-    reports:
-      junit: app/junit.xml
-
-
-run_lint_checks:
-  tags:
-    - local-runner
-  image: node:17-alpine3.14
-  stage: test
-  cache:                      ### added cach block
-    key: "$CI_COMMIT_REF_NAME"
-    paths:
-      - app/node_modules
-    policy: pull
-  before_script:
-    - cd app
-    - npm install
-  script:
-    - echo "Running lint checks"
-
-sast:
-  stage: test 
-
-build_image:
-  stage: build
-  tags:
-    - local-runner
-
-  before_script:
-    - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version)
-    - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
-    - echo $VERSION > version-file.txt
-  script:
-    - docker build -t $IMAGE_NAME:$VERSION .
-  artifacts:
-    paths:
-    - version-file.txt
-    
-
-push_image:
-  stage: build
-  needs:
-    - build_image
-  tags:
-    - local-runner
-
-  before_script:
-    - export VERSION=$(cat version-file.txt)
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-  script:
-    - docker push $IMAGE_NAME:$VERSION
-
-deploy_to_dev:
-  stage: deploy
-  tags:
-    - local-runner
-
-  before_script:
-    - export VERSION=$(cat version-file.txt)  
-    - chmod 400 $SSH_PRIVATE_KEY
-  script:
-    - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ./docker-compose.yaml ubuntu@$DEV_SERVER_HOST:/home/ubuntu
-    - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$DEV_SERVER_HOST "
-        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
-
-        export DC_IMAGE_NAME=$IMAGE_NAME && 
-        export DC_IMAGE_TAG=$VERSION &&
-
-        docker-compose down &&
-        docker-compose up -d"
-  environment:
-    name: development
-    url: $DEV_ENDPOINT
-
-include:
-  - template: Jobs/SAST.gitlab-ci.yml # Securities/xxx before version 14.0
-
-# ############################ 15 promot staging and prod ############################
+# ############################ 14 job templates ############################
+# # here the job teplates url https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Jobs/SAST.gitlab-ci.yml
 
 # # workflow:
 # #   rules:
@@ -1400,16 +1286,13 @@ include:
 # stages:
 #   - test
 #   - build
-#   - deploy_dev
-#   - deploy_staging
+#   - deploy
 
 # variables:
 #   IMAGE_NAME: $CI_REGISTRY_IMAGE
 #   IMAGE_TAG: "1.1"
 #   DEV_SERVER_HOST: 54.225.14.207
 #   DEV_ENDPOINT: http://ec2-54-225-14-207.compute-1.amazonaws.com:3000
-#   STAGING_SERVER_HOST: 54.225.14.207
-#   STAGING_ENDPOINT: http://ec2-54-225-14-207.compute-1.amazonaws.com:4000
 
 # run_unit_tests:
 #   tags:
@@ -1448,82 +1331,204 @@ include:
 #   script:
 #     - echo "Running lint checks"
 
+# sast:
+#   stage: test 
 
 # build_image:
+#   stage: build
 #   tags:
 #     - local-runner
-#   stage: build
-#   script:
-#     - docker build -t $IMAGE_NAME:$IMAGE_TAG .
-    
-# push_image:
-#   tags:
-#     - local-runner
-#   needs: [build_image]
-#   stage: build
+
 #   before_script:
-#     - echo "Docker registry url is $CI_REGISTRY"
-#     - echo "Docker registry username is $CI_REGISTRY_USER"
-#     - echo "Docker repo image is $CI_REGISTRY_IMAGE"
-#     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+#     - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version)
+#     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
+#     - echo $VERSION > version-file.txt
 #   script:
-#     - docker push $IMAGE_NAME:$IMAGE_TAG
+#     - docker build -t $IMAGE_NAME:$VERSION .
+#   artifacts:
+#     paths:
+#     - version-file.txt
+    
 
-
-# deploy_to_dev:
-#   tags:
-#     - local-runner
-#   stage: deploy_dev
+# push_image:
+#   stage: build
 #   needs:
 #     - build_image
-#     - push_image
+#   tags:
+#     - local-runner
+
 #   before_script:
+#     - export VERSION=$(cat version-file.txt)
+#     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+#   script:
+#     - docker push $IMAGE_NAME:$VERSION
+
+# deploy_to_dev:
+#   stage: deploy
+#   tags:
+#     - local-runner
+
+#   before_script:
+#     - export VERSION=$(cat version-file.txt)  
 #     - chmod 400 $SSH_PRIVATE_KEY
 #   script:
-#     - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY  ./docker-compose.yaml  ubuntu@$DEV_SERVER_HOST:/home/ubuntu
+#     - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ./docker-compose.yaml ubuntu@$DEV_SERVER_HOST:/home/ubuntu
 #     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$DEV_SERVER_HOST "
 #         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
 
 #         export DC_IMAGE_NAME=$IMAGE_NAME && 
-#         export DC_IMAGE_TAG=$IMAGE_TAG &&
-#         export DC_APP_PORT=3000 &&
-        
+#         export DC_IMAGE_TAG=$VERSION &&
+
 #         docker-compose down &&
 #         docker-compose up -d"
 #   environment:
 #     name: development
 #     url: $DEV_ENDPOINT
 
-# run_functional_tests:
-#   tags:
-#     - local-runner
-#   stage: deploy_dev
-#   needs:
-#     - deploy_to_dev
-#   script:
-#     - echo "running functional tests"
+# include:
+#   - template: Jobs/SAST.gitlab-ci.yml # Securities/xxx before version 14.0
 
-# deploy_to_staging:
-#   tags:
-#     - local-runner
-#   stage: deploy_staging
-#   needs:
-#     - build_image
-#     - push_image
-#   before_script:
-#     - chmod 400 $SSH_PRIVATE_KEY
-#   script:
-#     - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY  ./docker-compose.yaml  ubuntu@$STAGING_SERVER_HOST:/home/ubuntu
-#     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$STAGING_SERVER_HOST "
-#         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+############################ 15 promot staging and prod ############################
 
-#         export DC_IMAGE_NAME=$IMAGE_NAME && 
-#         export DC_IMAGE_TAG=$IMAGE_TAG &&
-#         export DC_APP_PORT=4000 &&
+# workflow:
+#   rules:
+#     # - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"  
+#     - if: $CI_COMMIT_BRANCH != "main"
+#       when: never
+#     - when: always
 
-#         docker-compose down &&
-#         docker-compose up -d"
-#   environment:
-#     name: staging
-#     url: $STAGING_ENDPOINT
+stages:
+  - test
+  - build
+  - deploy_dev
+  - deploy_staging
 
+variables:
+  IMAGE_NAME: $CI_REGISTRY_IMAGE
+  IMAGE_TAG: "1.1"
+  DEV_SERVER_HOST: 54.225.14.207
+  DEV_ENDPOINT: http://ec2-54-225-14-207.compute-1.amazonaws.com:3000
+  STAGING_SERVER_HOST: 54.225.14.207
+  STAGING_ENDPOINT: http://ec2-54-225-14-207.compute-1.amazonaws.com:4000
+
+run_unit_tests:
+  tags:
+    - local-runner
+  image: node:17-alpine3.14
+  stage: test
+  cache:                      ### added cach block
+    key: "$CI_COMMIT_REF_NAME"
+    paths:
+      - app/node_modules
+    policy: pull-push
+  before_script:
+    - cd app
+    - npm install
+  script:
+    - npm test
+  artifacts:
+    when: always
+    reports:
+      junit: app/junit.xml
+
+
+run_lint_checks:
+  tags:
+    - local-runner
+  image: node:17-alpine3.14
+  stage: test
+  cache:                      ### added cach block
+    key: "$CI_COMMIT_REF_NAME"
+    paths:
+      - app/node_modules
+    policy: pull
+  before_script:
+    - cd app
+    - npm install
+  script:
+    - echo "Running lint checks"
+
+
+build_image:
+  stage: build
+  tags:
+    - local-runner
+
+  before_script:
+    - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version)
+    - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
+    - echo $VERSION > version-file.txt
+  script:
+    - docker build -t $IMAGE_NAME:$VERSION .
+  artifacts:
+    paths:
+    - version-file.txt
+    
+
+push_image:
+  stage: build
+  needs:
+    - build_image
+  tags:
+    - local-runner
+
+  before_script:
+    - export VERSION=$(cat version-file.txt)
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - docker push $IMAGE_NAME:$VERSION
+
+deploy_to_dev:
+  stage: deploy-dev
+  tags:
+    - local-runner
+
+  before_script:
+    - export VERSION=$(cat version-file.txt)  
+    - chmod 400 $SSH_PRIVATE_KEY
+  script:
+    - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ./docker-compose.yaml ubuntu@$DEV_SERVER_HOST:/home/ubuntu
+    - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$DEV_SERVER_HOST "
+        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+
+        export DC_IMAGE_NAME=$IMAGE_NAME && 
+        export DC_IMAGE_TAG=$VERSION &&
+        export DC_APP_PORT=3000 &&
+
+        docker-compose down &&
+        docker-compose up -d"
+  environment:
+    name: development
+    url: $DEV_ENDPOINT
+
+run_functional_tests:
+  tags:
+    - local-runner
+  stage: deploy_dev
+  needs:
+    - deploy_to_dev
+  script:
+    - echo "running functional tests"
+
+deploy_to_staging:
+  stage: deploy-staging
+  tags:
+    - local-runner
+
+  before_script:
+    - export VERSION=$(cat version-file.txt)  
+    - chmod 400 $SSH_PRIVATE_KEY
+  script:
+    - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ./docker-compose.yaml ubuntu@$STAGING_SERVER_HOST:/home/ubuntu
+    - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$STAGING_SERVER_HOST "
+        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+
+        export DC_IMAGE_NAME=$IMAGE_NAME && 
+        export DC_IMAGE_TAG=$VERSION &&
+        export DC_APP_PORT=4000 &&
+        
+        docker-compose down &&
+        docker-compose up -d"
+  environment:
+    name: development
+    url: $DEV_ENDPOINT
