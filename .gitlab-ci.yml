@@ -1479,7 +1479,7 @@ push_image:
     - docker push $IMAGE_NAME:$VERSION
 
 deploy_to_dev:
-  stage: deploy-dev
+  stage: deploy_dev
   tags:
     - local-runner
 
@@ -1511,7 +1511,7 @@ run_functional_tests:
     - echo "running functional tests"
 
 deploy_to_staging:
-  stage: deploy-staging
+  stage: deploy_staging
   tags:
     - local-runner
 
