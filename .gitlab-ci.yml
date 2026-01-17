@@ -1537,7 +1537,156 @@
 #     name: staging
 #     url: $STAGING_ENDPOINT
 
-############################ 16 fail functional tests job to stop promotion ############################
+# ############################ 16 fail functional tests job to stop promotion ############################
+
+# # workflow:
+# #   rules:
+# #     # - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"  
+# #     - if: $CI_COMMIT_BRANCH != "main"
+# #       when: never
+# #     - when: always
+
+# stages:
+#   - test
+#   - build
+#   - deploy_dev
+#   - deploy_staging
+
+# variables:
+#   IMAGE_NAME: $CI_REGISTRY_IMAGE
+#   IMAGE_TAG: "1.1"
+#   DEV_SERVER_HOST: 54.226.240.155
+#   DEV_ENDPOINT: http://ec2-54-226-240-155.compute-1.amazonaws.com:3000
+#   STAGING_SERVER_HOST: 54.226.240.155
+#   STAGING_ENDPOINT: http://ec2-54-226-240-155.compute-1.amazonaws.com:4000
+
+# run_unit_tests:
+#   tags:
+#     - local-runner
+#   image: node:17-alpine3.14
+#   stage: test
+#   cache:                      ### added cach block
+#     key: "$CI_COMMIT_REF_NAME"
+#     paths:
+#       - app/node_modules
+#     policy: pull-push
+#   before_script:
+#     - cd app
+#     - npm install
+#   script:
+#     - npm test
+#   artifacts:
+#     when: always
+#     reports:
+#       junit: app/junit.xml
+
+
+# run_lint_checks:
+#   tags:
+#     - local-runner
+#   image: node:17-alpine3.14
+#   stage: test
+#   cache:                      ### added cach block
+#     key: "$CI_COMMIT_REF_NAME"
+#     paths:
+#       - app/node_modules
+#     policy: pull
+#   before_script:
+#     - cd app
+#     - npm install
+#   script:
+#     - echo "Running lint checks"
+
+
+# build_image:
+#   stage: build
+#   tags:
+#     - local-runner
+
+#   before_script:
+#     - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version)
+#     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
+#     - echo $VERSION > version-file.txt
+#   script:
+#     - docker build -t $IMAGE_NAME:$VERSION .
+#   artifacts:
+#     paths:
+#     - version-file.txt
+    
+
+# push_image:
+#   stage: build
+#   needs:
+#     - build_image
+#   tags:
+#     - local-runner
+
+#   before_script:
+#     - export VERSION=$(cat version-file.txt)
+#     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+#   script:
+#     - docker push $IMAGE_NAME:$VERSION
+
+# deploy_to_dev:
+#   stage: deploy_dev
+#   tags:
+#     - local-runner
+
+#   before_script:
+#     - export VERSION=$(cat version-file.txt)  
+#     - chmod 400 $SSH_PRIVATE_KEY
+#   script:
+#     - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ./docker-compose.yaml ubuntu@$DEV_SERVER_HOST:/home/ubuntu
+#     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$DEV_SERVER_HOST "
+#         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+
+#         export COMPOSE_PROJECT_NAME=staging && 
+
+#         export DC_IMAGE_NAME=$IMAGE_NAME && 
+#         export DC_IMAGE_TAG=$VERSION &&
+#         export DC_APP_PORT=3000 &&
+
+#         docker-compose down &&
+#         docker-compose up -d"
+#   environment:
+#     name: development
+#     url: $DEV_ENDPOINT
+
+# run_functional_tests:
+#   tags:
+#     - local-runner
+#   stage: deploy_dev
+#   needs:
+#     - deploy_to_dev
+#   script:
+#     - wrong_command "running functional tests"
+ 
+# deploy_to_staging:
+#   stage: deploy_staging
+#   tags:
+#     - local-runner
+
+#   before_script:
+#     - export VERSION=$(cat version-file.txt)  
+#     - chmod 400 $SSH_PRIVATE_KEY
+#   script:
+#     - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ./docker-compose.yaml ubuntu@$STAGING_SERVER_HOST:/home/ubuntu
+#     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$STAGING_SERVER_HOST "
+#         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+
+#         export COMPOSE_PROJECT_NAME=staging && 
+        
+#         export DC_IMAGE_NAME=$IMAGE_NAME && 
+#         export DC_IMAGE_TAG=$VERSION &&
+#         export DC_APP_PORT=4000 &&
+
+#         docker-compose down &&
+#         docker-compose up -d"
+#   environment:
+#     name: staging
+#     url: $STAGING_ENDPOINT
+
+############################ 17 use extends to reuse the code ############################
 
 # workflow:
 #   rules:
@@ -1627,30 +1776,46 @@ push_image:
   script:
     - docker push $IMAGE_NAME:$VERSION
 
-deploy_to_dev:
-  stage: deploy_dev
+
+.deploy:
   tags:
     - local-runner
+  variables:
+    SSH_KEY: ""
+    SERVER_HOST: ""
+    DEPLOY_ENV: ""
+    APP_PORT: ""
+    ENDPOINT: ""
 
   before_script:
+    - echo $SSH_KEY | sed -e "s/-----BEGIN RSA PRIVATE KEY-----/&\n/" -e "s/-----END RSA PRIVATE KEY-----/\n&/" -e "s/\S\{64\}/&\n/g"\ > deploy-key.pem
     - export VERSION=$(cat version-file.txt)  
     - chmod 400 $SSH_PRIVATE_KEY
   script:
-    - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ./docker-compose.yaml ubuntu@$DEV_SERVER_HOST:/home/ubuntu
-    - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$DEV_SERVER_HOST "
+    - scp -o StrictHostKeyChecking=no -i deploy-key.pem ./docker-compose.yaml ubuntu@$SERVER_HOST:/home/ubuntu
+    - ssh -o StrictHostKeyChecking=no -i deploy-key.pem ubuntu@$SERVER_HOST "
         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
 
-        export COMPOSE_PROJECT_NAME=staging && 
-
+        export COMPOSE_PROJECT_NAME=$DEPLOY_ENV &&
         export DC_IMAGE_NAME=$IMAGE_NAME && 
         export DC_IMAGE_TAG=$VERSION &&
-        export DC_APP_PORT=3000 &&
+        export DC_APP_PORT=$APP_PORT &&
 
         docker-compose down &&
         docker-compose up -d"
   environment:
-    name: development
-    url: $DEV_ENDPOINT
+    name: $DEPLOY_ENV
+    url: $ENDPOINT
+
+deploy_to_dev:
+  extends: .deploy
+  stage: deploy_dev
+  variables:
+    SSH_KEY: $SSH_PRIVATE_KEY
+    SERVER_HOST: $DEV_SERVER_HOST
+    DEPLOY_ENV: development
+    APP_PORT: 3000
+    ENDPOINT: $DEV_ENDPOINT
 
 run_functional_tests:
   tags:
@@ -1659,29 +1824,16 @@ run_functional_tests:
   needs:
     - deploy_to_dev
   script:
-    - wrong_command "running functional tests"
+    - echo "running functional tests"
  
+
 deploy_to_staging:
+  extends: .deploy
   stage: deploy_staging
-  tags:
-    - local-runner
+  variables:
+    SSH_KEY: $SSH_PRIVATE_KEY
+    SERVER_HOST: $STAGING_SERVER_HOST
+    DEPLOY_ENV: staging
+    APP_PORT: 4000
+    ENDPOINT: $STAGING_ENDPOINT
 
-  before_script:
-    - export VERSION=$(cat version-file.txt)  
-    - chmod 400 $SSH_PRIVATE_KEY
-  script:
-    - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ./docker-compose.yaml ubuntu@$STAGING_SERVER_HOST:/home/ubuntu
-    - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ubuntu@$STAGING_SERVER_HOST "
-        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
-
-        export COMPOSE_PROJECT_NAME=staging && 
-        
-        export DC_IMAGE_NAME=$IMAGE_NAME && 
-        export DC_IMAGE_TAG=$VERSION &&
-        export DC_APP_PORT=4000 &&
-
-        docker-compose down &&
-        docker-compose up -d"
-  environment:
-    name: staging
-    url: $STAGING_ENDPOINT
