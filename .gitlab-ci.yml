@@ -1085,8 +1085,8 @@
 
 # variables:
 #   IMAGE_NAME: $CI_REGISTRY_IMAGE
-#   DEV_SERVER_HOST: 54.226.240.155
-#   DEV_ENDPOINT: http://ec2-54-226-240-155.compute-1.amazonaws.com:3000
+#   DEV_SERVER_HOST: 3.238.205.164
+#   DEV_ENDPOINT: http://ec2-3-238-205-164.compute-1.amazonaws.com:3000
 
 # stages:
 #   - test
@@ -1181,8 +1181,8 @@
 # variables:
 #   IMAGE_NAME: $CI_REGISTRY_IMAGE
 #   IMAGE_TAG: "1.1"
-#   DEV_SERVER_HOST: 54.226.240.155
-#   DEV_ENDPOINT: http://ec2-54-226-240-155.compute-1.amazonaws.com:3000
+#   DEV_SERVER_HOST: 3.238.205.164
+#   DEV_ENDPOINT: http://ec2-3-238-205-164.compute-1.amazonaws.com:3000
 
 # run_unit_tests:
 #   tags:
@@ -1291,8 +1291,8 @@
 # variables:
 #   IMAGE_NAME: $CI_REGISTRY_IMAGE
 #   IMAGE_TAG: "1.1"
-#   DEV_SERVER_HOST: 54.226.240.155
-#   DEV_ENDPOINT: http://ec2-54-226-240-155.compute-1.amazonaws.com:3000
+#   DEV_SERVER_HOST: 3.238.205.164
+#   DEV_ENDPOINT: http://ec2-3-238-205-164.compute-1.amazonaws.com:3000
 
 # run_unit_tests:
 #   tags:
@@ -1406,10 +1406,10 @@
 # variables:
 #   IMAGE_NAME: $CI_REGISTRY_IMAGE
 #   IMAGE_TAG: "1.1"
-#   DEV_SERVER_HOST: 54.226.240.155
-#   DEV_ENDPOINT: http://ec2-54-226-240-155.compute-1.amazonaws.com:3000
-#   STAGING_SERVER_HOST: 54.226.240.155
-#   STAGING_ENDPOINT: http://ec2-54-226-240-155.compute-1.amazonaws.com:4000
+#   DEV_SERVER_HOST: 3.238.205.164
+#   DEV_ENDPOINT: http://ec2-3-238-205-164.compute-1.amazonaws.com:3000
+#   STAGING_SERVER_HOST: 3.238.205.164
+#   STAGING_ENDPOINT: http://ec2-3-238-205-164.compute-1.amazonaws.com:4000
 
 # run_unit_tests:
 #   tags:
@@ -1555,10 +1555,10 @@
 # variables:
 #   IMAGE_NAME: $CI_REGISTRY_IMAGE
 #   IMAGE_TAG: "1.1"
-#   DEV_SERVER_HOST: 54.226.240.155
-#   DEV_ENDPOINT: http://ec2-54-226-240-155.compute-1.amazonaws.com:3000
-#   STAGING_SERVER_HOST: 54.226.240.155
-#   STAGING_ENDPOINT: http://ec2-54-226-240-155.compute-1.amazonaws.com:4000
+#   DEV_SERVER_HOST: 3.238.205.164
+#   DEV_ENDPOINT: http://ec2-3-238-205-164.compute-1.amazonaws.com:3000
+#   STAGING_SERVER_HOST: 3.238.205.164
+#   STAGING_ENDPOINT: http://ec2-3-238-205-164.compute-1.amazonaws.com:4000
 
 # run_unit_tests:
 #   tags:
@@ -1705,13 +1705,12 @@ stages:
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
   IMAGE_TAG: "1.1"
-  DEV_SERVER_HOST: 54.226.240.155
-  DEV_ENDPOINT: http://ec2-54-226-240-155.compute-1.amazonaws.com:3000
-  STAGING_SERVER_HOST: 54.226.240.155
-  STAGING_ENDPOINT: http://ec2-54-226-240-155.compute-1.amazonaws.com:4000
-  PROD_SERVER_HOST:  54.226.240.155
-  PROD_ENDPOINT: http://ec2-54-226-240-155.compute-1.amazonaws.com:5000
-
+  DEV_SERVER_HOST: 3.238.205.164
+  DEV_ENDPOINT: http://ec2-3-238-205-164.compute-1.amazonaws.com:3000
+  STAGING_SERVER_HOST: 3.238.205.164
+  STAGING_ENDPOINT: http://ec2-3-238-205-164.compute-1.amazonaws.com:4000
+  PROD_SERVER_HOST:  3.238.205.164
+  PROD_ENDPOINT: http://ec2-3-238-205-164.compute-1.amazonaws.com:5000
 
 run_unit_tests:
   tags:
