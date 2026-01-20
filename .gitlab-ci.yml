@@ -1700,6 +1700,7 @@ stages:
   - build
   - deploy_dev
   - deploy_staging
+  - deploy_prod
 
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
@@ -1708,6 +1709,9 @@ variables:
   DEV_ENDPOINT: http://ec2-54-226-240-155.compute-1.amazonaws.com:3000
   STAGING_SERVER_HOST: 54.226.240.155
   STAGING_ENDPOINT: http://ec2-54-226-240-155.compute-1.amazonaws.com:4000
+  PROD_SERVER_HOST:  54.226.240.155
+  PROD_ENDPOINT: http://ec2-54-226-240-155.compute-1.amazonaws.com:5000
+
 
 run_unit_tests:
   tags:
@@ -1810,6 +1814,8 @@ push_image:
 deploy_to_dev:
   extends: .deploy
   stage: deploy_dev
+  needs: 
+    - build_image
   variables:
     SSH_KEY: $SSH_PRIVATE_KEY
     SERVER_HOST: $DEV_SERVER_HOST
@@ -1830,6 +1836,9 @@ run_functional_tests:
 deploy_to_staging:
   extends: .deploy
   stage: deploy_staging
+  needs: 
+    - build_image
+    - run_functional_tests
   variables:
     SSH_KEY: $SSH_PRIVATE_KEY
     SERVER_HOST: $STAGING_SERVER_HOST
@@ -1837,3 +1846,23 @@ deploy_to_staging:
     APP_PORT: 4000
     ENDPOINT: $STAGING_ENDPOINT
 
+run_performance_tests:
+  stage: deploy_staging
+  needs:
+    - deploy_to_staging
+  script: 
+    - echo "Running performance tests"
+
+deploy_to_prod:
+  extends: .deploy
+  stage: deploy_prod
+  needs:
+    - build_image
+    - run_performance_tests
+  variables:
+    SSH_KEY: $SSH_PRIVATE_KEY
+    SERVER_HOST: $PROD_SERVER_HOST
+    DEPLOY_ENV: production
+    APP_PORT: 5000
+    ENDPOINT: $PROD_ENDPOINT
+  when: manual
