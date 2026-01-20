@@ -1733,7 +1733,6 @@ run_unit_tests:
     reports:
       junit: app/junit.xml
 
-
 run_lint_checks:
   tags:
     - local-runner
