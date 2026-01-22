@@ -2,7 +2,7 @@ run_tests:
   before_script:
     - echo "Preparing test data ..."
   script:
-    - echo "Running tests..."
+    - echo "Running tests..." # Changes made to the pipeline
   after_script:
     - echo "Clearing temporary files..."
 
