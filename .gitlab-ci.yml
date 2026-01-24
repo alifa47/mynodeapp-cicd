@@ -1,7 +1,7 @@
 stages:
-  -test
-  -build
-  -deploy
+  - test
+  - build
+  - deploy
 run_testrun_tests:
   stage: test
   before_script:
@@ -25,4 +25,4 @@ push_image:
 deploy-image:
   stage: deploy
   script:
-    -echo "deploying new docker image to dev server."
+    - echo "deploying new docker image to dev server."
