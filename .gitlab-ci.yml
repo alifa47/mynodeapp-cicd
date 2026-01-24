@@ -1,6 +1,6 @@
 workflow:
   rules:
-    - if: BRANCH2 is not main
+    - if: $CI_COMMIT_BRANCH !="main"
       when: never
     - when: always
 stages:
