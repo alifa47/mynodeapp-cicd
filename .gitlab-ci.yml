@@ -1,7 +1,7 @@
 stages:
-  -test
-  -build
-  -deploy
+  - test
+  - build
+  - deploy
 run_testrun_tests:
   stage: test
   before_script:
@@ -14,7 +14,7 @@ run_testrun_tests:
 build_image:
   stage: build
   script:
-    - ewgjhg"Building the docker image..."
+    - wrong "Building the docker image..."
     - echo "Tagging the docker image"
 
 push_image:
