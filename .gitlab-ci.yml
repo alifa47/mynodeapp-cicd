@@ -1,6 +1,6 @@
 workflow:
   rules:
-    - if: branch is not main
+    - if: BRANCH2 is not main
       when: never
     - when: always
 stages:
