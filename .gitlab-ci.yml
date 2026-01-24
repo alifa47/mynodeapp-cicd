@@ -1,4 +1,4 @@
-run_tests:
+run_testrun_tests:
   before_script:
     - echo "Preparing test data..."
   script:
@@ -12,6 +12,6 @@ build_image:
     - echo "Tagging the docker image"
 
 push_image:
-  script:
+  script:H
     - echo "Logging into docker registry..."
     - echo "Pushing docker image to registry..."
