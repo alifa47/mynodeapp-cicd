@@ -14,7 +14,7 @@ run_testrun_tests:
 build_image:
   stage: build
   script:
-    - wrong "Building the docker image..."
+    - echo "Building the docker image..."
     - echo "Tagging the docker image"
 
 push_image:
