@@ -21,7 +21,7 @@ run_lint_tests:
   after_script:
     - echo "Cleaning temp file"
 
-build_imgae:
+build_image:
   stage: build
   script:
     - echo "Building docker image"
@@ -29,6 +29,8 @@ build_imgae:
 
 push_image:
   stage: build
+  needs:
+    - build_image
   script:
     - echo "Logging into docker registry..."
     - echo "Pushing  docker image to  registry..."
