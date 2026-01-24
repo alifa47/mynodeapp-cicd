@@ -24,6 +24,6 @@ push_image:
     - echo "Pushing docker image to registry..."
 
 deploy_image:
-  stage: desploy
+  stage: deploy
   script:
     - echo "deploying new docker image to dev server."
