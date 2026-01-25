@@ -9,6 +9,10 @@ stages:
   - build
   - deploy
 
+variables:
+  image_repository: docker.io
+  image_tag: v1.0
+
 run_unit_tests:
   stage: test
   before_script:
