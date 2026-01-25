@@ -14,7 +14,7 @@ run_unit_tests:
   before_script:
     - echo "Preparing test data..."
   script:
-    - echo "Running unit test..."
+    - echo "Running unit test for micro service $MICRO_SERVICE_NAME..."
   after_script:
     - echo "Cleaning temp file"
 
