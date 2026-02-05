@@ -16,10 +16,11 @@ variables:
   image_tag: v1.0
 
 run_unit_tests:
+  image: node:17-alpine3.14
   tags:
     - ec2
     - remote
-    - shell
+    - docker
   stage: test
   before_script:
     - echo "Preparing test data..."
