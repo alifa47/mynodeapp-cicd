@@ -7,7 +7,7 @@ stages:
 
 variables:
   variables:
-  IMAGE_TAG: "$DOCKER_USERNAME/hptest:$CI_COMMIT_SHORT_SHA"
+  IMAGE_TAG: "hospigram1980runc/hptest:$CI_COMMIT_SHORT_SHA"
 
 build:
   stage: build
