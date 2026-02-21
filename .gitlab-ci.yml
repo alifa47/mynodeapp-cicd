@@ -1,9 +1,9 @@
 image: docker:latest
 
 stages:
-  build
-  test
-  deploy
+  - build
+  - test
+  - deploy
 
 variables:
   IMAGE_TAS: $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
@@ -12,7 +12,7 @@ build:
   stage: build
   services:
     - docker:dind
-  before script:
+  before_script:
     - echo "Logging in to Docker Hub..." 
     - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
   script:
