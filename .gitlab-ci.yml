@@ -10,8 +10,8 @@ variables:
 
 build:
   stage: build
-  # services:
-  #   - docker:dind
+  services:
+    - docker:dind
   before_script:
     - echo $IMAGE_TAG
     - echo "Logging in to Docker Hub..." 
