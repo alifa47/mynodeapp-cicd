@@ -19,7 +19,7 @@ build:
   script:
     - echo "Building Docker image with tag $IMAGE_TAG..."
     - docker build -t $IMAGE_TAG .
-    - echo "Pushing Docker image to Docker Hub...
+    - echo "Pushing Docker image to Docker Hub..."
     - docker push $IMAGE_TAG 
 
 sast:
