@@ -28,6 +28,8 @@ build_image:
         - echo "Tagging the docker image..."
 push_image:
     stage: build
+    needs: 
+        - build_image
     script:
         - echo "Logging into Docker Registry..."
         - echo "Pushing Docker Image to Registry..."
