@@ -1,0 +1,64 @@
+stages: # Define stages tha tgroup sequence of jobs to be executed. Stages will let jobs run dependently, so if one job failed, other stages will be skipped insted of running all jobs in parallel in all stages. 
+  - test   # Stage name
+  - build
+  - deploy
+
+
+run-unit_tests: # this is the job name inside the pipeline (yaml file)
+  stage: test # Assign the job to specific stage.
+
+  before_script: # this is the place where we execute the commands and pre-requisites before going to the script command list itself.
+   - echo "Preparing test data..." 
+
+  script: # Here we can write the commands that would be executed
+  
+  # We can reference shell script to be executed instead of writting the whole commands here.
+
+    - echo "running unit tests..."
+    - chmod +x prepare-tests.sh # grant execute permission to the SHELL script file to be run. file already uploaded on gitlab.
+    - ./prepare-tests.sh # Here we reference a SHELL script that contains commands we need to execute in this job. it is already created and uploaded into gitlab project.
+
+  after_script: # Here we put the commands that we would like to execute them after completion of the main script.
+   - echo "Cleaning up temporary files..."
+   - rm -r test-data
+   - ls 
+
+
+run-lint_tests: # this is the job name inside the pipeline (yaml file)
+  stage: test
+  needs: # Here we define the dependency of this job. so it depends on the previous job. if hte previous job failed, then this job will NOT be executed.
+    
+    - run-unit_tests
+  
+  before_script: # this is the place where we execute the commands and pre-requisites before going to the script command list itself.
+   - echo "Preparing unit test data..." 
+
+  script: # Here we can write the commands that would be executed
+    - echo "running lint tests..."
+     
+  after_script: # Here we put the commands that we would like to execute them after completion of the main script. we can add more than one job as dependency.
+   - echo "Cleaning up temporary files..."
+
+
+build_docker_image: # another Job
+  stage: build
+  script: # another commands to execute here
+    - echo "Building the docker image..."
+    - echo "Tagging the docker image..."
+
+
+push_docker_image: # define a new job
+  stage: build
+  needs:
+    - build_docker_image
+  script: # list commands to be executed in this job
+    - echo "Logging into docker registry..."
+    - echo "Pushing docker image to registry..."
+
+
+deploy_image: # define a new job
+  stage: deploy
+  script: # list commands to be executed in this job
+    - echo "Deploying new docker image to dev server..."
+    
+
