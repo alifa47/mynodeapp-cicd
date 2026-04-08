@@ -25,12 +25,14 @@ build_image:
   stage: build
   before_script:
   script:
-    - echo "building the docker images"
+    - wrong "building the docker images"
     - echo " tagging the docker image.."
   after_script:
   
 push_image:
   stage: build
+  needs:
+    - build_image
   before_script:
   script:
     - echo "logging into docker registry"
