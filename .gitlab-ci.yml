@@ -15,7 +15,7 @@ run_unit_tests:
 run_lint_tests:
   stage: test
   before_script:
-    - wrong "Preparing test data"
+    - echo "Preparing test data"
   script:
     - echo "Running tests...."
   after_script:
