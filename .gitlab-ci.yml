@@ -3,7 +3,7 @@ run_tests:
   - echo "Preparing test data..."
   script: 
   - echo "Running Test..."
-  after_scripts:
+  after_script:
   - echo "Cleaning up temproray files.."
 
 build_image:
