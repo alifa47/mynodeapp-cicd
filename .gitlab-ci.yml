@@ -12,9 +12,9 @@ stages:
   - build
   - deploy
 
-variables:
-  image repository: docker.io/my-dcoker-id/myapp:v1.0
-  image_tag: v1.0
+##variables:
+## image repository: docker.io/my-dcoker-id/myapp:v1.0
+##  image_tag: v1.0
 
 run_unit_tests:
   stage: test
@@ -40,7 +40,7 @@ build_image:
   stage: build
   script:
   - echo "Building the docker image"
-  - echo "Tagging the docker image $image repository:$image_tag"
+##- echo "Tagging the docker image $image repository:$image_tag"
 
 push_image:
   only:
@@ -50,7 +50,7 @@ push_image:
   - build_image
   script:
   -  echo "Logging into docker registry" 
-  -  echo "Pushing the  docker image $image repository:$image_tag to registry"
+##  -  echo "Pushing the  docker image $image repository:$image_tag to registry"
 
 deploy_image:
   only:
