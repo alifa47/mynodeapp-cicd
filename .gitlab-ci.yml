@@ -1,4 +1,4 @@
-image: node:25-alpine
+##image: node:25-alpine
 
 workflow:
   rules:
