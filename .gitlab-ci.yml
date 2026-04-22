@@ -1,4 +1,4 @@
-##image: node:25-alpine
+image: alpine:3.23.4
 
 workflow:
   rules:
@@ -17,6 +17,7 @@ stages:
 ##  image_tag: v1.0
 
 run_unit_tests:
+  image: node:25-alpine
   stage: test
   before_script: 
   - echo "Preparing test data..."
