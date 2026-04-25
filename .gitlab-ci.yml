@@ -18,7 +18,6 @@ stages:
 
 run_unit_tests:
   tags:
-  - macOS
   - ec2      # Will match EC2 runner only if local runner doesn't have this tag
   - aws
   stage: test
@@ -32,7 +31,6 @@ run_unit_tests:
 
 run_lint_tests:
   tags:
-  - macOS
   - ec2      # Will match EC2 runner only if local runner doesn't have this tag
   - aws
   stage: test
@@ -45,7 +43,6 @@ run_lint_tests:
 
 build_image:
   tags:
-  - macOS
   - ec2      # Will match EC2 runner only if local runner doesn't have this tag
   - aws
   only:
@@ -57,7 +54,6 @@ build_image:
 
 push_image:
   tags:
-  - macOS
   - ec2      # Will match EC2 runner only if local runner doesn't have this tag
   - aws
   only:
@@ -71,7 +67,6 @@ push_image:
 
 deploy_image:
   tags:
-  - macOS
   - ec2      # Will match EC2 runner only if local runner doesn't have this tag
   - aws
   only:
