@@ -17,7 +17,8 @@ stages:
 ##  image_tag: v1.0
 
 run_unit_tests:
-  image: node:25-alpine
+  tags:
+  - macOS
   stage: test
   before_script: 
   - echo "Preparing test data..."
@@ -28,6 +29,8 @@ run_unit_tests:
   - echo "Cleaning up temproray files.."
 
 run_lint_tests:
+  tags:
+  - macOS
   stage: test
   before_script: 
   - echo "Preparing test data..."
@@ -37,6 +40,8 @@ run_lint_tests:
   - echo "Cleaning up temproray files.."
 
 build_image:
+  tags:
+  - macOS
   only:
   - main
   stage: build
@@ -45,6 +50,8 @@ build_image:
 ##- echo "Tagging the docker image $image repository:$image_tag"
 
 push_image:
+  tags:
+  - macOS
   only:
   - main
   stage: build
@@ -55,6 +62,8 @@ push_image:
 ##  -  echo "Pushing the  docker image $image repository:$image_tag to registry"
 
 deploy_image:
+  tags:
+  - macOS
   only:
   - main
   stage: deploy
