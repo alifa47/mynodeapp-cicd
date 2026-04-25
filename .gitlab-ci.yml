@@ -17,9 +17,11 @@ stages:
 ##  image_tag: v1.0
 
 run_unit_tests:
+  image: node:25-alpine 
   tags:
+  - docker
   - ec2      # Will match EC2 runner only if local runner doesn't have this tag
-  - aws
+  - remote
   stage: test
   before_script: 
   - echo "Preparing test data..."
