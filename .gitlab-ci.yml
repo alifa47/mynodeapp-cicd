@@ -16,7 +16,8 @@ run_unit_tests:
   stage: test
   tags:
   - ec2
-  - aws
+  - docker
+  - remote
   before_script:
   - cd app
   - npm install
@@ -34,8 +35,7 @@ build_image:
   stage: build
   tags:
   - ec2
-  - docker
-  - remote
+  - aws
 ##  before_script:
 ##    - echo "Linux user is $USER"
 ##    - echo "Docker registry user is $CI_REGISTRY_USER"
@@ -52,8 +52,7 @@ push_image:
   - build_image 
   tags:
   - ec2
-  - shell
-  - remote
+  - aws
   before_script:
   - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
