@@ -42,7 +42,7 @@ build_image:
   - echo "Docker registry name is $CI_REGISTRY"
   - echo "Docker registry image is $CI_REGISTRY_IMAGE"
   script:
-  - docker build -t $CI_REGISTRY_IMAGE:1.0 .
+  - docker build -t $CI_REGISTRY_IMAGE/microservice/payment:1.0 .
 
 push_image:
   stage: build
@@ -57,7 +57,7 @@ push_image:
   - echo "Docker image repo is $CI_REGISTRY_IMAGE"
   - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
-  - docker push $CI_REGISTRY_IMAGE:1.0
+  - docker push $CI_REGISTRY_IMAGE/microservice/payment:1.0
 
 
 
