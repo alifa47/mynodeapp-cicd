@@ -16,8 +16,7 @@ run_unit_tests:
   stage: test
   tags:
   - ec2
-  - docker
-  - remote
+  - aws
   before_script:
   - cd app
   - npm install
