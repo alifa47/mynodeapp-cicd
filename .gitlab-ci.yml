@@ -43,7 +43,6 @@ build_image:
 ##    - echo "Docker registry image is $CI_REGISTRY_IMAGE"
   script:
 ##    - docker build -t $IMAGE_NAME:$IMAGE_TAG
-  - docker ps
   - docker build -t registry.gitlab.com/potato4012216/mynodeapp-cicd-project:1.0 .
 
 push_image:
