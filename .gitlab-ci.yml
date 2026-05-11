@@ -45,7 +45,7 @@ build_image:
   before_script:
     - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version)
     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
-    - echo "VERSION=$VERSION >> build.env
+    - echo "VERSION=$VERSION" >> build.env
   script:
 ##  - docker build -t $CI_REGISTRY_IMAGE/microservice/$MICRO_SERVICE:1.0 .
     - docker build -t $IMAGE_NAME:$VERSION .
