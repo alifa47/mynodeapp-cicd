@@ -16,10 +16,21 @@ stages:
 - build
 - deploy
 
+#build_cache:
+#  cache:
+#    key: "$CI_COMMIT_REF_NAME"
+#    paths:
+#      - "app/node_modules"
+#    policy: push
 
 run_unit_tests:
   image: node:25-alpine
   stage: test
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    paths: 
+    - app/node_modules
+#    policy: pull-push --- default
   tags:
   - ec2
   - docker
@@ -36,6 +47,26 @@ run_unit_tests:
     reports:
       junit:
       - app/junit.xml
+
+
+run_lint_checks:
+  image: node:25-alpine
+  stage: test
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    paths: 
+    - app/node_modules
+    policy: pull
+  tags:
+  - ec2
+  - docker
+  - remote
+  before_script:
+  - cd app
+  - npm install
+  script:
+  - echo "Running Lint checks"
+
 
 build_image:
   stage: build
