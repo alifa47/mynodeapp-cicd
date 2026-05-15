@@ -7,8 +7,8 @@ workflow:
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
 ##  IMAGE_TAG: "1.2"
-  DEV_SERVER_HOST: 13.236.184.51
-  DEV_ENDPOINT: http://ec2-13-236-184-51.ap-southeast-2.compute.amazonaws.com:3000
+  DEV_SERVER_HOST: 13.55.180.237
+  DEV_ENDPOINT: http://ec2-13-55-180-237.ap-southeast-2.compute.amazonaws.com:3000
 
 
 stages:
@@ -47,6 +47,9 @@ run_unit_tests:
     reports:
       junit:
       - app/junit.xml
+
+sast:
+  stage: test
 
 
 build_image:
@@ -109,7 +112,8 @@ deploy_to_dev:
     url: $DEV_ENDPOINT
 
 
-
+include:
+- template: Jobs/SAST.gitlab-ci.yml
 
 
 
