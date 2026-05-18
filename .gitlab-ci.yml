@@ -125,8 +125,7 @@ run_functional_tests:
   needs:
     - deploy_to_dev
   script:
-  - echo "running functional tests"
-
+  - wrong "running functional tests"
 
 
 
