@@ -101,9 +101,13 @@ push_image:
   - ec2
   - aws
   before_script:
-  - echo $SSH_KEY > deploy-key.pem
-  - chmod 400 deploy-key.pem
-#  - export VERSION=$(cat version-file.txt)
+      # Write the key with proper newlines
+    - printf "%s\n" "$SSH_KEY" | sed 's/\\n/\n/g' > deploy-key.pem
+    # Or use this method
+    - echo "$SSH_KEY" | tr ' ' '\n' | sed '/^$/d' > deploy-key.pem
+    - chmod 400 deploy-key.pem
+    # Validate the key format
+    - head -1 deploy-key.pem | grep -q "BEGIN.*PRIVATE KEY" || (echo "Invalid key format"; exit 1)
   variables:
     SSH_KEY: ""
     SERVER_HOST: ""
