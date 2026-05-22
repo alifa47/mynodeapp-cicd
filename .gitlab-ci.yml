@@ -101,7 +101,7 @@ push_image:
   - ec2
   - aws
   before_script:
-  - echo $SSH_KEY | sed -e "s/-----BEGIN RSA PRIVATE KEY-----/&\n/" -e "s/-----END RSA PRIVATE KEY-----/\n&/" -e "s/\S\{64\}/&\n/g"\ > deploy-key.pem
+  - echo $SSH_KEY > deploy-key.pem
   - chmod 400 deploy-key.pem
 #  - export VERSION=$(cat version-file.txt)
   variables:
