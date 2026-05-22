@@ -101,13 +101,7 @@ push_image:
   - ec2
   - aws
   before_script:
-      # Write the key with proper newlines
-    - printf "%s\n" "$SSH_KEY" | sed 's/\\n/\n/g' > deploy-key.pem
-    # Or use this method
-    - echo "$SSH_KEY" | tr ' ' '\n' | sed '/^$/d' > deploy-key.pem
-    - chmod 400 deploy-key.pem
-    # Validate the key format
-    - head -1 deploy-key.pem | grep -q "BEGIN.*PRIVATE KEY" || (echo "Invalid key format"; exit 1)
+    - chmod 400 $SSH_KEY
   variables:
     SSH_KEY: ""
     SERVER_HOST: ""
@@ -116,8 +110,8 @@ push_image:
     ENDPOINT: ""
 
   script:
-  - scp -o StrictHostKeyChecking=no -i deploy-key.pem ./docker-compose.yaml ubuntu@$SERVER_HOST:/home/ubuntu
-  - ssh -o StrictHostKeyChecking=no -i deploy-key.pem ubuntu@$SERVER_HOST "
+  - scp -o StrictHostKeyChecking=no -i $SSH_KEY ./docker-compose.yaml ubuntu@$SERVER_HOST:/home/ubuntu
+  - ssh -o StrictHostKeyChecking=no -i $SSH_KEY ubuntu@$SERVER_HOST "
     docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
 
     export COMPOSE_PROJECT_NAME=$DEPLOY_ENV
@@ -142,7 +136,7 @@ deploy_to_dev:
     SERVER_HOST: $DEV_SERVER_HOST
     DEPLOY_ENV: development
     APP_PORT: 3000
-    ENDPOINT: DEV_ENDPOINT
+    ENDPOINT: $DEV_ENDPOINT
 
 
 run_functional_tests:
@@ -157,7 +151,7 @@ deploy_to_stag:
   stage: deploy_stag
   variables:
     SSH_KEY: $SSH_PRIVATE_KEY
-    SERVER_HOST: $STAGING_SERVER_HOST"
+    SERVER_HOST: $STAGING_SERVER_HOST
     DEPLOY_ENV: staging
     APP_PORT: 4000
     ENDPOINT: $STAGING_ENDPOINT
@@ -168,7 +162,7 @@ run_performance_tests:
   needs:
     - deploy_to_stag
   script:
-  - wrong "running performance tests"
+  - echo "running performance tests"
 
 
 deploy_to_prod:
