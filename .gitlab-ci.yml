@@ -34,6 +34,6 @@ push_image:
     - echo "Pushing Docker image to registry..." 
 
 deploy_to_production:
-stage: deploy
-script:
-  - echo "Deploying to production environment..."
+  stage: deploy
+  script:
+    - echo "Deploying to production environment..."
