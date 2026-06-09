@@ -7,9 +7,9 @@ run_unit_tests:
   stage: test
   before_script:
     - echo "Preparing test data..."
-    - pwd
-    - ls
-    - mkdir pickmi-data
+    - chmod +x
+    - ./prepare-test.sh   
+    
 
   script:
     - echo "Running tests..."
