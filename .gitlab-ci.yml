@@ -45,7 +45,7 @@ push_image:
 
 deploy_to_production:
   only:
-    -main
+    - main
   stage: deploy
   script:
     - echo "Deploying to production environment..."
