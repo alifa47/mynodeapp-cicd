@@ -1,5 +1,5 @@
 pwd
 ls
-mkdir "test-data"
+mkdir "pickmi-data"
 echo "##########################"
 ls
