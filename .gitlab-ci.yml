@@ -41,4 +41,3 @@ deploy_image:
   script:
     - echo "Logging into docker registry..."
    - echo "Deploying a new docker image to ..."
-
