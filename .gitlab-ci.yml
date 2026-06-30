@@ -40,4 +40,4 @@ deploy_image:
   stage: deploy
   script:
     - echo "Logging into docker registry..."
-   - echo "Deploying a new docker image to ..."
+    - echo "Deploying a new docker image to ..."
