@@ -705,4 +705,4 @@ deploy_image:
   stage: deploy
   script:
     - echo "Deploying a new docker image using the following configuratopn file $PROPERTIES_FILE"
-    - cat $PROPERTIES_FILE
+    - echo $PROPERTIES_FILE
