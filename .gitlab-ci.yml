@@ -731,7 +731,7 @@ deploy_image:
 
 
 ############################ 10 overide image ############################
-image: node:17-alpine  ### global for all 
+image: node:17-alpine  ### global for all  
 workflow:
   rules:
     - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"  
