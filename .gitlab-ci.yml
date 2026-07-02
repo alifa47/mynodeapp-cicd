@@ -704,5 +704,5 @@ deploy_image:
   #   - main
   stage: deploy
   script:
-    - echo "Deploying a new docker image using the following configuratopn file -  $PROPERTIES_FILE"
+    - echo "Deploying a new docker image using the following configuratopn file $PROPERTIES_FILE"
     - cat $PROPERTIES_FILE
