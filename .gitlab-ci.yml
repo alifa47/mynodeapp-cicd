@@ -949,7 +949,35 @@
 
 
 
-############################ 11.2 Demo project test rreport using artifacts  ############################
+# ############################ 11.2 Demo project test rreport using artifacts  ############################
+# # workflow:
+# #   rules:
+# #     # - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"  
+# #     - if: $CI_COMMIT_BRANCH != "main"
+# #       when: never
+# #     - when: always
+
+# stages:
+#   - test
+#   - build
+#   - deploy
+
+# run_unit_tests:
+#   image: node:17-alpine3.14
+#   tags:
+#     - local-sar-runner
+#   stage: test
+#   before_script:
+#     - cd app
+#     - npm install
+#   script:
+#     - npm test
+#   artifacts:
+#     when: always
+#     reports:
+#       junit: app/junit.xml
+
+############################ 11.3 Demo project build and push using local-runner ############################
 # workflow:
 #   rules:
 #     # - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"  
@@ -963,9 +991,9 @@ stages:
   - deploy
 
 run_unit_tests:
-  image: node:17-alpine3.14
   tags:
     - local-sar-runner
+  image: node:17-alpine3.14
   stage: test
   before_script:
     - cd app
@@ -976,3 +1004,21 @@ run_unit_tests:
     when: always
     reports:
       junit: app/junit.xml
+
+build_image:
+  tags:
+    - local-sar-runner
+  stage: build
+  script:
+    - docker build -t registry.gitlab.com/haytham.mo7amed/mynodeapp-cicd-project:1.0 .
+    
+
+push_image:
+  tags:
+    - local-sar-runner
+  needs: [build_image]
+  stage: build
+  before_script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com
+  script:
+    - docker push registry.gitlab.com/haytham.mo7amed/mynodeapp-cicd-project:1.0
