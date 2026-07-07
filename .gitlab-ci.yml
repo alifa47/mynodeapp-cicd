@@ -1250,7 +1250,7 @@ deploy_to_dev:
   tags:
     - local-sar-runner
   needs:
-    - push_image
+    - build_image
 
   before_script:
     - chmod 400 "$SSH_PRIVATE_KEY"
