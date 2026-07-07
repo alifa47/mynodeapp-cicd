@@ -1092,7 +1092,56 @@
 #     - docker push $CI_REGISTRY_IMAGE:2.0
 
 
-############################ 11.5 Demo project build and push multiple image repos ############################
+# ############################ 11.5 Demo project build and push multiple image repos ############################
+# # workflow:
+# #   rules:
+# #     # - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"  
+# #     - if: $CI_COMMIT_BRANCH != "main"
+# #       when: never
+# #     - when: always
+
+# stages:
+#   - test
+#   - build
+#   - deploy
+
+# run_unit_tests:
+#   tags:
+#     - local-sar-runner
+#   image: node:17-alpine3.14
+#   stage: test
+#   before_script:
+#     - cd app
+#     - npm install
+#   script:
+#     - npm test
+#   artifacts:
+#     when: always
+#     reports:
+#       junit: app/junit.xml
+
+# build_image:
+#   tags:
+#     - local-sar-runner
+#   stage: build
+#   script:
+#     - docker build -t $CI_REGISTRY_IMAGE/microservices/payment:3.3 . ### Added
+    
+# push_image:
+#   tags:
+#     - local-sar-runner
+#   needs: [build_image]
+#   stage: build
+#   before_script:
+#     - echo "Docker registery url is $CI_REGISTRY"
+#     - echo "Docker registery username is $CI_REGISTRY_USER"
+#     - echo "Docker repo imageis $CI_REGISTRY_IMAGE"
+#     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+#   script:
+#     - docker push $CI_REGISTRY_IMAGE/microservices/payment:3.3  ### Added
+
+
+############################ 11.6 Demo project build and push multiple image repos get variable from user ############################
 # workflow:
 #   rules:
 #     # - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"  
@@ -1125,7 +1174,7 @@ build_image:
     - local-sar-runner
   stage: build
   script:
-    - docker build -t $CI_REGISTRY_IMAGE/microservices/payment:3.3 . ### Added
+    - docker build -t $CI_REGISTRY_IMAGE/$MICROSERVICE/payment:3.3 . ### Added
     
 push_image:
   tags:
@@ -1138,5 +1187,5 @@ push_image:
     - echo "Docker repo imageis $CI_REGISTRY_IMAGE"
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
-    - docker push $CI_REGISTRY_IMAGE/microservices/payment:3.3  ### Added
+    - docker push $CI_REGISTRY_IMAGE/$MICROSERVICE/payment:3.3  ### Added
 
