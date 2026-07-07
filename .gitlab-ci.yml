@@ -1271,4 +1271,4 @@ deploy_to_dev:
           -p 3000:3000 \
           --restart unless-stopped \
           $IMAGE_NAME:$IMAGE_TAG
-      "
+      " 
