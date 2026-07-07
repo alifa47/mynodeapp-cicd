@@ -1021,4 +1021,4 @@ push_image:
   before_script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com
   script:
-    - docker push registry.gitlab.com/haytham.mo7amed/mynodeapp-cicd-project:1.0 
+    - docker push registry.gitlab.com/haytham.mo7amed/mynodeapp-cicd-project:7.7.0 
