@@ -1189,7 +1189,92 @@
 #   script:
 #     - docker push $CI_REGISTRY_IMAGE/$MICROSERVICE/payment:3.3  ### Added
 
-############################ 11.6 Demo project deploy_to_dev ############################
+# ############################ 11.6 Demo project deploy_to_dev ############################
+# # 01 create ec2 for deployment
+# # 02 install docker on it and do this command "sudo usermod -aG docker ubuntu"
+#     # apt update
+#     # apt install docker.io docker-compose -y 
+#     # usermod -aG docker ubuntu 
+
+# # # for centos
+# #     # dnf update
+# #     dnf install docker -y
+# #     systemctl enable --now docker
+# #     docker --version
+# #     docker ps
+# #     usermod -aG docker ec2-user
+
+# # 03 create a vraible with file type on gitlab for the SSH_PRIVATE_KEY
+
+# # workflow:
+# #   rules:
+# #     # - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"  
+# #     - if: $CI_COMMIT_BRANCH != "main"
+# #       when: never
+# #     - when: always
+
+# stages:
+#   - test
+#   - build
+#   - deploy
+
+# variables:
+#   IMAGE_NAME: $CI_REGISTRY_IMAGE
+#   IMAGE_TAG: "195.55"
+#   DEV_SERVER_HOST: 100.48.195.55
+
+# run_unit_tests:
+#   tags:
+#     - local-sar-runner
+#   image: node:17-alpine3.14
+#   stage: test
+#   before_script:
+#     - cd app
+#     - npm install
+#   script:
+#     - npm test
+#   artifacts:
+#     when: always
+#     reports:
+#       junit: app/junit.xml
+
+# build_image:
+#   tags:
+#     - local-sar-runner
+#   stage: build
+#   script:
+#     - docker build -t $IMAGE_NAME:$IMAGE_TAG .
+    
+# deploy_to_dev:
+#   stage: deploy
+#   tags:
+#     - local-sar-runner
+#   needs:
+#     - build_image
+
+#   before_script:
+#     - chmod 400 "$SSH_PRIVATE_KEY"
+
+#   script:
+#     - |
+#       ssh -o StrictHostKeyChecking=no -i "$SSH_PRIVATE_KEY" ec2-user@$DEV_SERVER_HOST "
+#         echo '$CI_REGISTRY_PASSWORD' | docker login \
+#           -u '$CI_REGISTRY_USER' \
+#           --password-stdin '$CI_REGISTRY' &&
+
+#         docker pull $IMAGE_NAME:$IMAGE_TAG &&
+
+#         docker rm -f mynodeapp || true &&
+
+#         docker run -d \
+#           --name mynodeapp \
+#           -p 3000:3000 \
+#           --restart unless-stopped \
+#           $IMAGE_NAME:$IMAGE_TAG
+#       " 
+
+
+############################ 11.7 Demo project deploy_to_dev with environment ############################
 # 01 create ec2 for deployment
 # 02 install docker on it and do this command "sudo usermod -aG docker ubuntu"
     # apt update
@@ -1222,6 +1307,7 @@ variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
   IMAGE_TAG: "195.55"
   DEV_SERVER_HOST: 100.48.195.55
+  DEV_ENDPOINT: http://ec2-100-48-195-55.compute-1.amazonaws.com:3000  ### Added
 
 run_unit_tests:
   tags:
@@ -1272,3 +1358,6 @@ deploy_to_dev:
           --restart unless-stopped \
           $IMAGE_NAME:$IMAGE_TAG
       " 
+  environment:
+    name: development
+    url: $DEV_ENDPOINT
