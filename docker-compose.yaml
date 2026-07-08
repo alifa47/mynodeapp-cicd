@@ -1,7 +1,7 @@
+01 create docker-compose.yaml
 version: "3.3"
 services:
   app:
-    image: ${DC_IMAGE_NAME}:${DC_IMAGE_TAG}
+    image: registry.gitlab.com/haytham.mo7amed/mynodeapp-cicd-project:8.7
     ports:
-      # - 3000:3000
-      - ${DC_APP_PORT}:3000
+      - 3000:3000
