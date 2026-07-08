@@ -1390,7 +1390,7 @@ stages:
 
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
-  IMAGE_TAG: "8.7"
+  IMAGE_TAG: "8.7.2"
   DEV_SERVER_HOST: 3.239.150.203
   DEV_ENDPOINT: http://ec2-3-239-150-203.compute-1.amazonaws.com:3000
 
