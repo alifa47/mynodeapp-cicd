@@ -1411,7 +1411,7 @@ run_unit_tests:
 
 build_image:
   tags:
-    - local-runner
+    - local-sar-runner
   stage: build
   script:
     - docker build -t $IMAGE_NAME:$IMAGE_TAG .
