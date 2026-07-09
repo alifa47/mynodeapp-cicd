@@ -1822,8 +1822,7 @@ build_image:
     - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version) 
     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID  
     # - echo $VERSION > version-file.txt   
-    - echo $VERSION > build.env 
-
+    - echo "VERSION=$VERSION" > build.env
   script:
     - docker build -t $IMAGE_NAME:$VERSION . 
   artifacts:    
