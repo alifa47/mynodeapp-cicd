@@ -1548,7 +1548,7 @@
 
 
 
-############################ 11.9 Demo project deploy using dynamic version ############################
+############################ 11.9 Demo project deploy using dynamic version using jq ############################
 # 01 create docker-compose.yaml
 # version: "3.3"
 # services:
@@ -1597,7 +1597,7 @@ build_image:
   stage: build
   before_script:      ###Added
     - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version) ###Added
-    - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE.IID    ###Added
+    - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID    ###Added
 
   script:
     - docker build -t $IMAGE_NAME:$VERSION . ###Added
