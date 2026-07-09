@@ -1,6 +1,6 @@
 version: "3.3"
 services:
   app:
-    image: registry.gitlab.com/haytham.mo7amed/mynodeapp-cicd-project:8.7.2
+    image: ${DC_IMAGE_NAME}:${DC_IMAGE_TAG}
     ports:
-      - 3000:3000
+      - ${DC_APP_PORT}:3000
