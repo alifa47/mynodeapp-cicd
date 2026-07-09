@@ -1642,6 +1642,50 @@
 
 
 ############################ 11.10  Demo project deploy using dynamic version using artifact version  ############################
+# 01 install jq at the server apt install jq
+
+# 02 get the app version using jq 
+# build_image:
+#   tags:
+#     - local-runner
+#   stage: build
+#   before_script:
+#     - export PACKAGE_JSON_VERSION=$(cat package.json | jq -r .version)
+#     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
+#   script:
+#     - docker build -t $IMAGE_NAME:$VERSION .
+
+# 03 export the version to a file and upload it as artifact 
+# build_image:
+#   tags:
+#     - local-runner
+#   stage: build
+#   before_script:
+#     - export PACKAGE_JSON_VERSION=$(cat package.json | jq -r .version)
+#     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
+#     - echo $VERSION > version-file.txt
+#   script:
+#     - docker build -t $IMAGE_NAME:$VERSION .
+#   artifacts:
+#     paths:
+#       - version-file.txt
+
+# 04 for push job to use it, use dependencies 
+# push_image:
+#   tags:
+#     - local-runner
+#   needs: [build_image]
+#   dependencies:
+#     - build_image
+#   stage: build
+#   before_script:
+#     - export VERSION=$(cat version-file.txt)
+#     - echo "Docker registry url is $CI_REGISTRY"
+#     - echo "Docker registry username is $CI_REGISTRY_USER"
+#     - echo "Docker repo image is $CI_REGISTRY_IMAGE"
+#     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+#   script:
+#     - docker push $IMAGE_NAME:$VERSION
 
 
 # workflow:
