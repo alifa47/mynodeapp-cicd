@@ -1641,39 +1641,105 @@
 #     url: $DEV_ENDPOINT
 
 
-############################ 11.10  Demo project deploy using dynamic version using artifact version  ############################
-# 01 install jq at the server apt install jq
+# ############################ 11.10  Demo project deploy using dynamic version using artifact version  ############################
+# # 01 install jq at the server apt install jq
 
-# 02 get the app version using jq 
-# build_image:
-#   tags:
-#     - local-runner
-#   stage: build
-#   before_script:
-#     - export PACKAGE_JSON_VERSION=$(cat package.json | jq -r .version)
-#     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
-#   script:
-#     - docker build -t $IMAGE_NAME:$VERSION .
+# # 02 get the app version using jq 
+# # build_image:
+# #   tags:
+# #     - local-runner
+# #   stage: build
+# #   before_script:
+# #     - export PACKAGE_JSON_VERSION=$(cat package.json | jq -r .version)
+# #     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
+# #   script:
+# #     - docker build -t $IMAGE_NAME:$VERSION .
 
-# 03 export the version to a file and upload it as artifact 
-# build_image:
+# # 03 export the version to a file and upload it as artifact 
+# # build_image:
+# #   tags:
+# #     - local-runner
+# #   stage: build
+# #   before_script:
+# #     - export PACKAGE_JSON_VERSION=$(cat package.json | jq -r .version)
+# #     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
+# #     - echo $VERSION > version-file.txt
+# #   script:
+# #     - docker build -t $IMAGE_NAME:$VERSION .
+# #   artifacts:
+# #     paths:
+# #       - version-file.txt
+
+# # 04 for push job to use it, use dependencies 
+# # push_image:
+# #   tags:
+# #     - local-runner
+# #   needs: [build_image]
+# #   dependencies:
+# #     - build_image
+# #   stage: build
+# #   before_script:
+# #     - export VERSION=$(cat version-file.txt)
+# #     - echo "Docker registry url is $CI_REGISTRY"
+# #     - echo "Docker registry username is $CI_REGISTRY_USER"
+# #     - echo "Docker repo image is $CI_REGISTRY_IMAGE"
+# #     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+# #   script:
+# #     - docker push $IMAGE_NAME:$VERSION
+
+
+# # workflow:
+# #   rules:
+# #     # - if: $CI_COMMIT_BRANCH != "main" && $CI_PIPELINE_SOURCE != "merge_request_event"  
+# #     - if: $CI_COMMIT_BRANCH != "main"
+# #       when: never
+# #     - when: always
+
+# stages:
+#   - test
+#   - build
+#   - deploy
+
+# variables:
+#   IMAGE_NAME: $CI_REGISTRY_IMAGE
+#   IMAGE_TAG: "9.7.1"
+#   DEV_SERVER_HOST: 98.84.114.87
+#   DEV_ENDPOINT: http://ec2-98-84-114-87.compute-1.amazonaws.com:3000
+
+# run_unit_tests:
 #   tags:
-#     - local-runner
-#   stage: build
+#     - local-sar-runner
+#   image: node:17-alpine3.14
+#   stage: test
 #   before_script:
-#     - export PACKAGE_JSON_VERSION=$(cat package.json | jq -r .version)
-#     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
-#     - echo $VERSION > version-file.txt
+#     - cd app
+#     - npm install
 #   script:
-#     - docker build -t $IMAGE_NAME:$VERSION .
+#     - npm test
 #   artifacts:
-#     paths:
-#       - version-file.txt
+#     when: always
+#     reports:
+#       junit: app/junit.xml
 
-# 04 for push job to use it, use dependencies 
+# build_image:
+#   tags:
+#     - local-sar-runner
+#   stage: build
+#   before_script:      
+#     - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version) 
+#     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID  
+#     - echo $VERSION > version-file.txt      ###Added
+
+#   script:
+#     - docker build -t $IMAGE_NAME:$VERSION . 
+#   artifacts:    ###Added
+#     paths:      ###Added
+#       - version-file.txt ###Added
+
+
 # push_image:
 #   tags:
-#     - local-runner
+#     - local-sar-runner
 #   needs: [build_image]
 #   dependencies:
 #     - build_image
@@ -1687,6 +1753,33 @@
 #   script:
 #     - docker push $IMAGE_NAME:$VERSION
 
+
+# deploy_to_dev:
+#   tags:
+#     - local-sar-runner
+
+#   stage: deploy
+#   needs:
+#     - build_image
+#     - push_image
+#   before_script:
+#     - chmod 400 $SSH_PRIVATE_KEY
+#     - export VERSION=$(cat version-file.txt)  
+
+#   script:
+#     - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY  ./docker-compose.yml  ec2-user@$DEV_SERVER_HOST:/home/ec2-user
+#     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ec2-user@$DEV_SERVER_HOST "
+#         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+#         export DC_IMAGE_NAME=$IMAGE_NAME &&
+#         export DC_IMAGE_TAG=$VERSION &&
+#         docker compose  down &&
+#         docker compose  up -d"
+#   environment:
+#     name: development
+#     url: $DEV_ENDPOINT
+
+############################ 11.11  Demo project deploy using build.env  ############################
+# build.env ==> a generic way to produce and share files for the next jobs and stages 
 
 # workflow:
 #   rules:
@@ -1728,27 +1821,27 @@ build_image:
   before_script:      
     - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version) 
     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID  
-    - echo $VERSION > version-file.txt      ###Added
+    # - echo $VERSION > version-file.txt   
+    - echo $VERSION > build.env 
 
   script:
     - docker build -t $IMAGE_NAME:$VERSION . 
-  artifacts:    ###Added
-    paths:      ###Added
-      - version-file.txt ###Added
+  artifacts:    
+    # paths:      
+      # - version-file.txt
+    reports:      
+      dotenv: build.env
 
 
 push_image:
   tags:
     - local-sar-runner
   needs: [build_image]
-  dependencies:
-    - build_image
+  # dependencies:
+  #   - build_image
   stage: build
   before_script:
-    - export VERSION=$(cat version-file.txt)
-    - echo "Docker registry url is $CI_REGISTRY"
-    - echo "Docker registry username is $CI_REGISTRY_USER"
-    - echo "Docker repo image is $CI_REGISTRY_IMAGE"
+    # - export VERSION=$(cat version-file.txt)
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
     - docker push $IMAGE_NAME:$VERSION
@@ -1764,7 +1857,7 @@ deploy_to_dev:
     - push_image
   before_script:
     - chmod 400 $SSH_PRIVATE_KEY
-    - export VERSION=$(cat version-file.txt)  
+    # - export VERSION=$(cat version-file.txt)  
 
   script:
     - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY  ./docker-compose.yml  ec2-user@$DEV_SERVER_HOST:/home/ec2-user
