@@ -1780,6 +1780,7 @@
 
 ############################ 11.11  Demo project deploy using build.env  ############################
 # build.env ==> a generic way to produce and share files for the next jobs and stages 
+# so no need to dependencies 
 
 # workflow:
 #   rules:
