@@ -1600,7 +1600,7 @@ build_image:
     - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE.IID    ###Added
 
   script:
-    - docker build -t $IMAGE_NAME:$APP_VERSION . ###Added
+    - docker build -t $IMAGE_NAME:$VERSION . ###Added
     
 push_image:
   tags:
