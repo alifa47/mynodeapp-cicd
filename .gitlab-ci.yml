@@ -1824,6 +1824,7 @@ build_image:
     # - echo $VERSION > version-file.txt   
     - echo "VERSION=$VERSION" > build.env
   script:
+    - cat build.env
     - docker build -t $IMAGE_NAME:$VERSION . 
   artifacts:    
     # paths:      
