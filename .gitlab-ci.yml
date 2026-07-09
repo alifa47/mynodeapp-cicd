@@ -1596,7 +1596,7 @@ build_image:
     - local-sar-runner
   stage: build
   before_script:      ###Added
-    - export APP_VERSION=$(cat package.json | jq -r .version) ###Added
+    - export APP_VERSION=$(cat app/package.json | jq -r .version) ###Added
   script:
     - docker build -t $IMAGE_NAME:$APP_VERSION . ###Added
     
