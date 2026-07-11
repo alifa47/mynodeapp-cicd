@@ -2014,7 +2014,7 @@ run_unit_tests:
     - local-sar-runner
   image: node:17-alpine3.14
   stage: test
-  cache:                      ### added cach block
+  cache:                     
     key: "$CI_COMMIT_REF_NAME"
     paths:
       - app/node_modules
@@ -2035,7 +2035,7 @@ run_lint_checks:
     - local-sar-runner
   image: node:17-alpine3.14
   stage: test
-  cache:                      ### added cach block
+  cache:                     
     key: "$CI_COMMIT_REF_NAME"
     paths:
       - app/node_modules
@@ -2046,7 +2046,7 @@ run_lint_checks:
   script:
     - echo "Running lint checks"
 
-sast:
+sast:       ##Added
   stage: test 
 
 build_image:
@@ -2100,5 +2100,6 @@ deploy_to_dev:
     name: development
     url: $DEV_ENDPOINT
 
-include:
+include:  ### Added
   - template: Jobs/SAST.gitlab-ci.yml # Securities/xxx before version 14.0
+ 
