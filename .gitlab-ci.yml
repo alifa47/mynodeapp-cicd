@@ -2005,20 +2005,21 @@ stages:
 
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
-  IMAGE_TAG: "1.1"
-  DEV_SERVER_HOST: 54.198.143.106
-  DEV_ENDPOINT: http://ec2-54-198-143-106.compute-1.amazonaws.com:3000
+  IMAGE_TAG: "9.7.1"
+  DEV_SERVER_HOST: 3.91.201.5
+  DEV_ENDPOINT: http://ec2-3-91-201-5.compute-1.amazonaws.com:3000
 
 run_unit_tests:
   tags:
     - local-sar-runner
   image: node:17-alpine3.14
   stage: test
-  cache:                     
+  cache:                      ### added cach block
     key: "$CI_COMMIT_REF_NAME"
     paths:
       - app/node_modules
     policy: pull-push
+
   before_script:
     - cd app
     - npm install
@@ -2029,13 +2030,12 @@ run_unit_tests:
     reports:
       junit: app/junit.xml
 
-
-run_lint_checks:
+run_lint_checks:  ## Added 
   tags:
     - local-sar-runner
   image: node:17-alpine3.14
   stage: test
-  cache:                     
+  cache:                      ### added cach block
     key: "$CI_COMMIT_REF_NAME"
     paths:
       - app/node_modules
@@ -2046,37 +2046,43 @@ run_lint_checks:
   script:
     - echo "Running lint checks"
 
+
 sast:       ##Added
   stage: test 
 
+
 build_image:
-  stage: build
   tags:
     - local-sar-runner
-
-  before_script:
-    - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version)
-    - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
-    - echo $VERSION > version-file.txt
+  stage: build
+  before_script:      
+    - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version) 
+    - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID  
+    # - echo $VERSION > version-file.txt   
+    - echo "VERSION=$VERSION" > build.env
   script:
-    - docker build -t $IMAGE_NAME:$VERSION .
-  artifacts:
-    paths:
-    - version-file.txt
-    
+    - cat build.env
+    - docker build -t $IMAGE_NAME:$VERSION . 
+  artifacts:    
+    # paths:      
+      # - version-file.txt
+    reports:      
+      dotenv: build.env
+
 
 push_image:
-  stage: build
-  needs:
-    - build_image
   tags:
     - local-sar-runner
-
+  needs: [build_image]
+  # dependencies:
+  #   - build_image
+  stage: build
   before_script:
-    - export VERSION=$(cat version-file.txt)
+    # - export VERSION=$(cat version-file.txt)
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
     - docker push $IMAGE_NAME:$VERSION
+
 
 deploy_to_dev:
   tags:
@@ -2104,4 +2110,3 @@ deploy_to_dev:
 
 include:  ### Added
   - template: Jobs/SAST.gitlab-ci.yml # Securities/xxx before version 14.0
- 
