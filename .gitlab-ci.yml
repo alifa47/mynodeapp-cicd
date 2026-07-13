@@ -2392,7 +2392,6 @@ deploy_to_stage: ### Added
         export DC_IMAGE_TAG=$VERSION &&
         export DC_APP_PORT=4000 &&  
 
-        docker compose  down &&
         docker compose  up -d"
   environment:
     name: stage
