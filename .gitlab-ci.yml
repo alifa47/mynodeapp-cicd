@@ -2415,8 +2415,8 @@
 stages:
   - test
   - build
-  - deploy_dev
-  - deploy_stage
+  - deploy_to_dev
+  - deploy_to_stage
 
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
@@ -2509,7 +2509,7 @@ deploy_to_dev:
   tags:
     - local-sar-runner
 
-  stage: deploy
+  stage: deploy_to_dev
   needs:
     - build_image
     - push_image
@@ -2535,7 +2535,7 @@ deploy_to_dev:
 run_functional_tests: ### Added
   tags:
     - local-sar-runner
-  stage: deploy_dev
+  stage: deploy_to_dev
   needs:
     - deploy_to_dev
   script:
@@ -2546,7 +2546,7 @@ deploy_to_stage:
   tags:
     - local-sar-runner
 
-  stage: deploy_stage
+  stage: deploy_to_stage
   needs:
     - build_image
     - push_image
