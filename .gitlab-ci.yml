@@ -2308,6 +2308,9 @@ run_lint_checks:
     - echo "Running lint checks"
 
 
+include:  
+  - template: Jobs/SAST.gitlab-ci.yml # Securities/xxx before version 14.0
+
 sast:      
   stage: test 
 
@@ -2396,6 +2399,3 @@ deploy_to_dev:
 #   environment:
 #     name: stage
 #     url: $STAGE_ENDPOINT
-
-# include:  
-#   - template: Jobs/SAST.gitlab-ci.yml # Securities/xxx before version 14.0
