@@ -2429,7 +2429,8 @@ variables:
 
 run_unit_tests:
   tags:
-    - local-sar-runner
+    # - local-sar-runner
+    - local-mac-runner
   image: node:17-alpine3.14
   stage: test
   cache:                     
