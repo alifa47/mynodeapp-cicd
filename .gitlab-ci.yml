@@ -2450,7 +2450,8 @@ run_unit_tests:
 
 run_lint_checks:  
   tags:
-    - local-sar-runner
+    # - local-sar-runner
+    - local-mac-runner
   image: node:17-alpine3.14
   stage: test
   cache:                      
@@ -2474,7 +2475,8 @@ sast:
 
 build_image:
   tags:
-    - local-sar-runner
+    # - local-sar-runner
+    - local-mac-runner
   stage: build
   before_script:      
     - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version) 
@@ -2493,7 +2495,8 @@ build_image:
 
 push_image:
   tags:
-    - local-sar-runner
+    # - local-sar-runner
+    - local-mac-runner
   needs: [build_image]
   # dependencies:
   #   - build_image
@@ -2534,7 +2537,8 @@ deploy_to_dev:
 
 run_functional_tests: ### Added
   tags:
-    - local-sar-runner
+    # - local-sar-runner
+    - local-mac-runner
   stage: deploy_to_dev
   needs:
     - deploy_to_dev
