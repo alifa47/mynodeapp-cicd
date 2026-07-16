@@ -2556,6 +2556,7 @@ deploy_to_stage:
   needs:
     - build_image
     - push_image
+    - run_functional_tests
   before_script:
     - chmod 400 $SSH_PRIVATE_KEY
     # - export VERSION=$(cat version-file.txt)  
