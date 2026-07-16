@@ -2574,7 +2574,9 @@
 #   environment:
 #     name: stage
 #     url: $STAGE_ENDPOINT
-############################ 11.17 compose variable ############################
+############################ 11.17 add compose variable ############################
+# 01 added this (        export COMPOSE_PROJECT_NAME=dev &&  )to deploy_dev
+# 02 added this (        export COMPOSE_PROJECT_NAME=stage &&  )to deploy_stage
 
 # workflow:
 #   rules:
@@ -2739,7 +2741,7 @@ deploy_to_stage:
     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ec2-user@$STAGE_SERVER_HOST "
         docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
 
-        export COMPOSE_PROJECT_NAME=stage &&  
+        export COMPOSE_PROJECT_NAME=staging &&  
         export DC_IMAGE_NAME=$IMAGE_NAME &&
         export DC_IMAGE_TAG=$VERSION &&
         export DC_APP_PORT=4000 &&  
