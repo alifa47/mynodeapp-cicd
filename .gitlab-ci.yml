@@ -3077,7 +3077,7 @@ push_image:
 
 
 deploy_to_dev:
-  extends: deploy
+  extends: .deploy
   stage: deploy_to_dev
   variables:
     SSH_KEY: $SSH_PRIVATE_KEY
@@ -3098,7 +3098,7 @@ run_functional_tests: ### Added
     - echo "running functional tests"  
 
 deploy_to_stage:
-  extends: deploy
+  extends: .deploy
   stage: deploy_to_stage
   variables:
     SSH_KEY: $SSH_PRIVATE_KEY
