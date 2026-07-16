@@ -3073,7 +3073,7 @@ push_image:
     name: $DEPLOY_ENV
     url: $ENDPOINT
 
-    ENDPOINT: ""
+
 
 
 deploy_to_dev:
