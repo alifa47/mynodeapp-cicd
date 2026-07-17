@@ -3410,7 +3410,6 @@ push_image:
 
 
 
-
 .deploy:
   tags:
     - local-sar-runner
