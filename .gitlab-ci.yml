@@ -2421,10 +2421,10 @@
 # variables:
 #   IMAGE_NAME: $CI_REGISTRY_IMAGE
 #   IMAGE_TAG: "9.7.1"
-#   DEV_SERVER_HOST: 54.161.38.90
-#   DEV_ENDPOINT: http://ec2-54-161-38-90.compute-1.amazonaws.com:3000
-#   STAGE_SERVER_HOST: 54.161.38.90
-#   STAGE_ENDPOINT: http://ec2-54-161-38-90.compute-1.amazonaws.com:4000   ### Added
+#   DEV_SERVER_HOST: 54.234.223.231
+#   DEV_ENDPOINT: http://ec2-54-234-223-231.compute-1.amazonaws.com:3000
+#   STAGE_SERVER_HOST: 54.234.223.231
+#   STAGE_ENDPOINT: http://ec2-54-234-223-231.compute-1.amazonaws.com:4000   ### Added
 
 
 # run_unit_tests:
@@ -2595,10 +2595,10 @@
 # variables:
 #   IMAGE_NAME: $CI_REGISTRY_IMAGE
 #   IMAGE_TAG: "9.7.1"
-#   DEV_SERVER_HOST: 54.161.38.90
-#   DEV_ENDPOINT: http://ec2-54-161-38-90.compute-1.amazonaws.com:3000
-#   STAGE_SERVER_HOST: 54.161.38.90
-#   STAGE_ENDPOINT: http://ec2-54-161-38-90.compute-1.amazonaws.com:4000   ### Added
+#   DEV_SERVER_HOST: 54.234.223.231
+#   DEV_ENDPOINT: http://ec2-54-234-223-231.compute-1.amazonaws.com:3000
+#   STAGE_SERVER_HOST: 54.234.223.231
+#   STAGE_ENDPOINT: http://ec2-54-234-223-231.compute-1.amazonaws.com:4000   ### Added
 
 
 # run_unit_tests:
@@ -2773,10 +2773,10 @@
 # variables:
 #   IMAGE_NAME: $CI_REGISTRY_IMAGE
 #   IMAGE_TAG: "9.7.1"
-#   DEV_SERVER_HOST: 54.161.38.90
-#   DEV_ENDPOINT: http://ec2-54-161-38-90.compute-1.amazonaws.com:3000
-#   STAGE_SERVER_HOST: 54.161.38.90
-#   STAGE_ENDPOINT: http://ec2-54-161-38-90.compute-1.amazonaws.com:4000   ### Added
+#   DEV_SERVER_HOST: 54.234.223.231
+#   DEV_ENDPOINT: http://ec2-54-234-223-231.compute-1.amazonaws.com:3000
+#   STAGE_SERVER_HOST: 54.234.223.231
+#   STAGE_ENDPOINT: http://ec2-54-234-223-231.compute-1.amazonaws.com:4000   ### Added
 
 
 # run_unit_tests:
@@ -2953,10 +2953,10 @@
 # variables:
 #   IMAGE_NAME: $CI_REGISTRY_IMAGE
 #   IMAGE_TAG: "9.7.1"
-#   DEV_SERVER_HOST: 54.161.38.90
-#   DEV_ENDPOINT: http://ec2-54-161-38-90.compute-1.amazonaws.com:3000
-#   STAGE_SERVER_HOST: 54.161.38.90
-#   STAGE_ENDPOINT: http://ec2-54-161-38-90.compute-1.amazonaws.com:4000   ### Added
+#   DEV_SERVER_HOST: 54.234.223.231
+#   DEV_ENDPOINT: http://ec2-54-234-223-231.compute-1.amazonaws.com:3000
+#   STAGE_SERVER_HOST: 54.234.223.231
+#   STAGE_ENDPOINT: http://ec2-54-234-223-231.compute-1.amazonaws.com:4000   ### Added
 
 
 # run_unit_tests:
@@ -3130,12 +3130,12 @@
 # variables:
 #   IMAGE_NAME: $CI_REGISTRY_IMAGE
 #   IMAGE_TAG: "9.7.1"
-#   DEV_SERVER_HOST: 54.161.38.90
-#   DEV_ENDPOINT: http://ec2-54-161-38-90.compute-1.amazonaws.com:3000
-#   STAGE_SERVER_HOST: 54.161.38.90
-#   STAGE_ENDPOINT: http://ec2-54-161-38-90.compute-1.amazonaws.com:4000   
-#   PROD_SERVER_HOST: 54.161.38.90                                        ### Added
-#   PROD_ENDPOINT: http://ec2-54-161-38-90.compute-1.amazonaws.com:5000   ### Added
+#   DEV_SERVER_HOST: 54.234.223.231
+#   DEV_ENDPOINT: http://ec2-54-234-223-231.compute-1.amazonaws.com:3000
+#   STAGE_SERVER_HOST: 54.234.223.231
+#   STAGE_ENDPOINT: http://ec2-54-234-223-231.compute-1.amazonaws.com:4000   
+#   PROD_SERVER_HOST: 54.234.223.231                                        ### Added
+#   PROD_ENDPOINT: http://ec2-54-234-223-231.compute-1.amazonaws.com:5000   ### Added
 
 
 # run_unit_tests:
@@ -3319,12 +3319,12 @@ stages:
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
   IMAGE_TAG: "9.7.1"
-  DEV_SERVER_HOST: 54.161.38.90
-  DEV_ENDPOINT: http://ec2-54-161-38-90.compute-1.amazonaws.com:3000
-  STAGE_SERVER_HOST: 54.161.38.90
-  STAGE_ENDPOINT: http://ec2-54-161-38-90.compute-1.amazonaws.com:4000   
-  PROD_SERVER_HOST: 54.161.38.90                                        ### Added
-  PROD_ENDPOINT: http://ec2-54-161-38-90.compute-1.amazonaws.com:5000   ### Added
+  DEV_SERVER_HOST: 54.234.223.231
+  DEV_ENDPOINT: http://ec2-54-234-223-231.compute-1.amazonaws.com:3000
+  STAGE_SERVER_HOST: 54.234.223.231
+  STAGE_ENDPOINT: http://ec2-54-234-223-231.compute-1.amazonaws.com:4000   
+  PROD_SERVER_HOST: 54.234.223.231                                        ### Added
+  PROD_ENDPOINT: http://ec2-54-234-223-231.compute-1.amazonaws.com:5000   ### Added
 
 
 run_unit_tests:
