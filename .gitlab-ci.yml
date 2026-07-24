@@ -10,6 +10,7 @@ run_unit_test:
     - pwd
     - ls
     - mkdir test-data
+    - ls
   script:
     - echo "Running lint tests...."
   after_script:
